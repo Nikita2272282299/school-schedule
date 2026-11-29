@@ -6,7 +6,7 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1795949217,
+  "updated": 1795978530,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
     {
@@ -23,16 +23,16 @@ self.SCHEDULE_SNAPSHOT = {
         {
           "n": 2,
           "time": "8:50-9:30",
-          "subject": "истор",
-          "room": "303",
-          "raw": "истор 303"
+          "subject": "алгебр",
+          "room": "409",
+          "raw": "алгебр 409"
         },
         {
           "n": 3,
           "time": "9:45-10:25",
-          "subject": "алгебр",
-          "room": "409",
-          "raw": "алгебр 409"
+          "subject": "РоВ",
+          "room": "323",
+          "raw": "РоВ    323"
         },
         {
           "n": 4,
@@ -45,8 +45,8 @@ self.SCHEDULE_SNAPSHOT = {
           "n": 5,
           "time": "11:35-12:15",
           "subject": "алгебра",
-          "room": "310",
-          "raw": "алгебра 310"
+          "room": "117",
+          "raw": "алгебра 117"
         },
         {
           "n": 6,
@@ -54,18 +54,11 @@ self.SCHEDULE_SNAPSHOT = {
           "subject": "русск",
           "room": "409",
           "raw": "русск 409"
-        },
-        {
-          "n": 7,
-          "time": "13:15-13:55",
-          "subject": "РоВ",
-          "room": "323",
-          "raw": "РоВ 323"
         }
       ],
       "first": 0,
       "changed": 0
     }
   ],
-  "saved_at": 1795949217
+  "saved_at": 1795978530
 };
