@@ -6,59 +6,9 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1796302622,
+  "updated": 1796372192,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
-    {
-      "date": "2026-12-03",
-      "weekday": "Четверг",
-      "lessons": [
-        {
-          "n": 1,
-          "time": "8:00-8:40",
-          "subject": "Росс.-м.г.",
-          "room": "323",
-          "raw": "Росс.-м.г.323"
-        },
-        {
-          "n": 2,
-          "time": "8:50-9:30",
-          "subject": "физкульт",
-          "room": "",
-          "raw": "физкульт"
-        },
-        {
-          "n": 3,
-          "time": "9:45-10:25",
-          "subject": "алгебра",
-          "room": "308",
-          "raw": "алгебра 308"
-        },
-        {
-          "n": 4,
-          "time": "10:40-11:20",
-          "subject": "англ",
-          "room": "319/113",
-          "raw": "англ319/113"
-        },
-        {
-          "n": 5,
-          "time": "11:35-12:15",
-          "subject": "географ",
-          "room": "326",
-          "raw": "географ326"
-        },
-        {
-          "n": 6,
-          "time": "12:25-13:05",
-          "subject": "литер",
-          "room": "409",
-          "raw": "литер 409"
-        }
-      ],
-      "first": 0,
-      "changed": 0
-    },
     {
       "date": "2026-12-04",
       "weekday": "Пятница",
@@ -117,5 +67,5 @@ self.SCHEDULE_SNAPSHOT = {
       "changed": 0
     }
   ],
-  "saved_at": 1796302622
+  "saved_at": 1796372192
 };
