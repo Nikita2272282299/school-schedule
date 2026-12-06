@@ -6,7 +6,7 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1796528330,
+  "updated": 1796560783,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
     {
@@ -38,8 +38,8 @@ self.SCHEDULE_SNAPSHOT = {
           "n": 4,
           "time": "10:40-11:20",
           "subject": "англ",
-          "room": "319/307",
-          "raw": "англ319/307"
+          "room": "319/117",
+          "raw": "англ319/117"
         },
         {
           "n": 5,
@@ -60,5 +60,5 @@ self.SCHEDULE_SNAPSHOT = {
       "changed": 0
     }
   ],
-  "saved_at": 1796528330
+  "saved_at": 1796560783
 };
