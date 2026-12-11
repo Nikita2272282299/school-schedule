@@ -491,16 +491,22 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .mega .hero{border:1.5px solid rgba(226,184,96,.48);background:linear-gradient(90deg,rgba(6,22,20,.78) 0%,rgba(6,22,20,.44) 60%,rgba(6,22,20,.62) 100%),url('assets/nalim-card.jpg') center/cover no-repeat;box-shadow:0 22px 52px -22px rgba(0,0,0,.85),inset 0 1px 0 rgba(253,230,138,.38)}
 .mega .hero .hbg{opacity:.38}
 .mega .hero .h-big,.mega .hero .h-sub{text-shadow:0 1px 8px rgba(0,0,0,.85)}
-.mega .ls{position:relative}
-.mega .card{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(90deg,rgba(5,18,17,.80) 0%,rgba(5,18,17,.42) 48%,rgba(5,18,17,.74) 100%),url('assets/nalim-card.jpg') center/cover no-repeat;border:1.5px solid rgba(226,184,96,.38);box-shadow:0 12px 28px -14px rgba(0,0,0,.88),inset 0 1px 0 rgba(253,230,138,.26)}
-.mega .card .sj,.mega .card .mt,.mega .card .rm b{text-shadow:0 1px 6px rgba(0,0,0,.95)}
-.mega .card .mt{color:rgba(246,245,251,.82)}
-.mega .card .rm{background:rgba(5,18,17,.72);border:1px solid rgba(226,184,96,.32)}
+.mega .ls{position:relative;margin:4px 0}
+.mega .ls.done{opacity:1!important}
+.mega .card{position:relative;overflow:visible;min-height:132px;padding:22px 28px 22px 38px;border-radius:0;background:url('assets/nalim-cutout.webp') center / 100% 100% no-repeat!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:drop-shadow(0 10px 18px rgba(0,0,0,.8))}
+.mega .card::before,.mega .card::after{display:none!important}
+.mega .card .sj{color:#FFFDF5;text-shadow:0 2px 5px #000,0 0 12px rgba(0,0,0,.95),1px 1px 0 rgba(0,0,0,.9)}
+.mega .card .mt{color:#FDE68A;font-weight:800;text-shadow:0 1px 4px #000,0 0 8px rgba(0,0,0,.95)}
+.mega .card .rm{background:rgba(0,0,0,.52);border:1px solid rgba(253,230,138,.42);border-radius:12px;padding:4px 8px;margin-right:10px}
+.mega .card .rm b{color:#FFFDF5;text-shadow:0 1px 4px #000}
 .mega .card .rm small{color:#FDE68A}
-.mega .ic{border-radius:14px!important;background:rgba(5,18,17,.68)!important;border:1.5px solid rgba(226,184,96,.42)!important}
-.mega .ls.done .card{opacity:.82}
-.mega .ls.done .ic{filter:none}
-.mega .ls.now .card{border-color:rgba(253,230,138,.88);box-shadow:0 0 28px -8px rgba(226,184,96,.75)}
+.mega .ic{width:36px!important;height:36px!important;font-size:19px!important;border-radius:50%!important;background:rgba(0,0,0,.42)!important;border:1px solid rgba(253,230,138,.4)!important}
+.mega .ls.done .card{opacity:1!important}
+.mega .ls.done .ic{filter:none!important;opacity:1!important}
+.mega .ls.done .ic::after{bottom:-3px;right:-3px}
+.mega .ls.now .card{filter:drop-shadow(0 0 18px rgba(253,230,138,.9)) drop-shadow(0 10px 18px rgba(0,0,0,.85))}
+.mega .ls.now .pg{left:28px;right:34px;bottom:16px;border-radius:999px;overflow:hidden}
+@media (max-width:420px){.mega .card{min-height:114px;padding:18px 20px 18px 26px;grid-template-columns:34px 1fr auto;gap:7px}.mega .card .rm{margin-right:6px}}
 .mega .br{opacity:.72}
 .mega .br .bt{background:rgba(5,18,17,.62);padding:2px 9px;border-radius:999px;color:rgba(236,254,255,.78)}
 .mega .btn.pri{color:#121006;font-weight:800}
