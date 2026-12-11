@@ -14,8 +14,6 @@ SHIPPED = [
     "sw.js",
     "config.js",
     "manifest.json",
-    "pa-dist/index.html",
-    "pa-dist/sw.js",
 ]
 
 ES2020 = [
@@ -42,7 +40,7 @@ class CompatibilityTests(unittest.TestCase):
 
     def test_old_browser_fallback_present(self):
         """Если основной скрипт не запустился, пользователь видит сообщение, а не пустоту."""
-        for rel in ("index.html", "pa-dist/index.html"):
+        for rel in ("index.html",):
             path = ROOT / rel
             if not path.exists():
                 continue
@@ -63,7 +61,7 @@ class CompatibilityTests(unittest.TestCase):
 
     def test_api_base_read_without_optional_chaining(self):
         """Адрес API должен читаться так, чтобы работало и без ES2020."""
-        for rel in ("index.html", "pa-dist/index.html"):
+        for rel in ("index.html",):
             path = ROOT / rel
             if not path.exists():
                 continue

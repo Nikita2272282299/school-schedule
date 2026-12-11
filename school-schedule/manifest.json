@@ -3,6 +3,7 @@
   "short_name": "Расписание",
   "description": "Уроки, кабинеты и изменения расписания",
   "lang": "ru",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

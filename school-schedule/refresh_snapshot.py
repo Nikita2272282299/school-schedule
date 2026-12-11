@@ -23,8 +23,8 @@ import urllib.request
 BOOT_RE = re.compile(r"/\*BOOT:SNAPSHOT\*/.*?/\*BOOT:SNAPSHOT:END\*/", re.S)
 
 BASE = pathlib.Path(__file__).resolve().parent
-DEFAULT_API = "https://nassda.pythonanywhere.com/api/schedule"
-TARGETS = (".", "pa-dist", "hf-dist", "pages-dist")
+DEFAULT_API = ""
+TARGETS = (".", "pages-dist")
 
 
 def from_api(url):

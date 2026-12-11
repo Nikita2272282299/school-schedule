@@ -41,7 +41,7 @@ const THEMES=[
 ];
 const SET_KEY='sched-settings-v1';
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S={theme:'aurora',anim:!REDUCED,fx:!REDUCED,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false};
+let S={theme:'aurora',anim:!REDUCED,fx:!REDUCED,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false,notifMin:5,notifBreak:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(SET_KEY)||'{}'));}catch(e){}
 const QS=new URLSearchParams(location.search);
 const QA_THEME=QS.get('theme');
@@ -376,6 +376,42 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
 .web-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .web-btns .btn{padding:8px 12px;font-size:13px;background:var(--card);border:1px solid var(--line)}
 .row.clickable{width:100%;text-align:left;cursor:pointer}
+.donate-btn{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;transition:transform .25s var(--spring),color .2s,border-color .2s}
+.donate-btn:hover{color:var(--text)}
+.donate-btn:active{transform:scale(.94)}
+.btn.danger{color:#fff;background:linear-gradient(135deg,#EF4444,#DC2626)!important;border-color:transparent!important}
+.min-pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.min-pills button{padding:6px 10px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);transition:transform .2s var(--spring),background .2s,color .2s}
+.min-pills button:active{transform:scale(.92)}
+.min-pills button.on{color:#fff;background:var(--sel);border-color:transparent}
+.hw-tag{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;background:var(--pill);border:1px solid var(--line);color:var(--muted);vertical-align:1px}
+.hw-tag.rem{color:var(--acc);border-color:var(--acc)}
+[data-mode=light] .hw-tag.rem{color:var(--live);border-color:var(--live)}
+.hw-tag.done{opacity:.6;text-decoration:line-through}
+.hw-bar{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.hw-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 13px;border-radius:16px;font-size:13.5px;font-weight:700;color:var(--text);transition:transform .2s var(--spring)}
+.hw-item:active{transform:scale(.98)}
+.hw-item .hw-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.hw-item .hw-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hw-item .hw-tx small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.hw-item .hw-tm{flex:none;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:10px;background:var(--pill);color:var(--muted)}
+.hw-item.due .hw-tm{background:var(--sel);color:#fff}
+.dt-hw{margin-top:12px;padding:14px;border-radius:20px;background:var(--pill);border:1px solid var(--line);animation:fadeUp .5s var(--ease) both .2s}
+.dt-hw-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dt-hw-head small{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.dt-hw-st{font-size:12px;font-weight:700;color:var(--muted)}
+.dt-hw textarea{width:100%;min-height:74px;resize:vertical;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:14px;font-weight:600;line-height:1.4;outline:none}
+.dt-hw textarea:focus{border-color:var(--live)}
+.hw-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hw-presets button{padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);transition:transform .2s var(--spring),background .2s,color .2s}
+.hw-presets button:active{transform:scale(.93)}
+.hw-presets button.on{color:#fff;background:var(--sel);border-color:transparent}
+.hw-dt-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.hw-dt-row label{font-size:12.5px;font-weight:700;color:var(--muted);flex:none}
+.hw-dt-row input{flex:1;min-width:0;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13.5px;font-weight:700}
+.hw-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hw-actions .btn{flex:1;min-width:100px;justify-content:center;padding:10px 12px;font-size:13.5px;background:var(--card);border:1px solid var(--line)}
+.hw-actions .btn.pri{background:var(--sel);border:0}
 @media (max-width:420px){
   .app{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 28px)}
   .head{margin:18px 2px 14px}
@@ -427,6 +463,7 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
     <section class="hero" id="hero" aria-live="polite"><span class="hbg"></span><span class="hdeco" id="hdeco"></span><span class="snowcap"></span><span class="shine"></span><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span><div id="heroIn"></div></section>
     <div class="sec"><h2>Уроки</h2><span id="summary"></span></div>
     <div id="dayNotes"></div>
+    <div id="hwBar"></div>
     <ol id="lessons"></ol>
   </main>
 
@@ -434,6 +471,7 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
     <div class="sync glass" id="meta"><i></i><span></span></div>
     <div class="links"><a class="btn glass" id="sheetLink" target="_blank" rel="noopener">📄 Открыть таблицу</a><button class="btn pri" id="setBtn2">🎨 Темы и настройки</button></div>
     <p>Свайпай влево-вправо, чтобы листать дни</p>
+    <a class="donate-btn glass" id="donateBtn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">☕ Поддержать</a>
   </footer>
 </div>
 
@@ -456,7 +494,7 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
     <div class="row"><span>Размер</span><div class="seg" id="seg"><span class="si"></span><button data-size="s">Мельче</button><button data-size="m">Обычный</button><button data-size="l">Крупнее</button></div></div>
   </div></div>
   <div class="grp" id="appGrp" style="--g:4"><div class="gl">📲 Ярлык на экран</div><div class="box"><button type="button" class="row clickable" id="pwaInstallBtn"><span>Добавить ярлык<small id="pwaInstallHint">На весь экран, своя иконка, работает без интернета</small></span><span class="apk-ic" id="pwaInstallIc">📲</span></button></div></div>
-  <div class="grp" id="notifGrp" style="--g:5"><div class="gl">🔔 Уведомления</div><div class="box"><div id="notifApp" style="display:none"><label class="row"><span>Новое расписание<small>Когда вышло или изменилось</small></span><input type="checkbox" class="sw" id="nNew"></label><label class="row"><span>Перед уроком<small>За 5 минут до начала</small></span><input type="checkbox" class="sw" id="nLes"></label><a class="row" id="nTest" href="#"><span>Проверить<small id="nState">Пришлём тестовое уведомление</small></span><span class="apk-ic">🔔</span></a></div><div id="notifWeb"><label class="row"><span>Новое расписание<small>Когда вышло новое или изменились уроки</small></span><input type="checkbox" class="sw" id="wNew"></label><label class="row"><span>Перед уроком<small>Напоминание за 5 минут до звонка</small></span><input type="checkbox" class="sw" id="wLes"></label><button type="button" class="row clickable" id="wTest"><span>Проверить уведомление<small id="webState">Нажми переключатель выше, чтобы включить</small></span><span class="apk-ic">🔔</span></button></div></div></div>
+  <div class="grp" id="notifGrp" style="--g:5"><div class="gl">🔔 Уведомления</div><div class="box"><div id="notifApp" style="display:none"><label class="row"><span>Новое расписание<small>Когда вышло или изменилось</small></span><input type="checkbox" class="sw" id="nNew"></label><label class="row"><span>Перед уроком<small>За 5 минут до начала</small></span><input type="checkbox" class="sw" id="nLes"></label><a class="row" id="nTest" href="#"><span>Проверить<small id="nState">Пришлём тестовое уведомление</small></span><span class="apk-ic">🔔</span></a></div><div id="notifWeb"><label class="row"><span>Новое расписание<small>Когда вышло новое или изменились уроки</small></span><input type="checkbox" class="sw" id="wNew"></label><label class="row"><span>Перед уроком<small id="wLesHint">Напоминание за 5 минут до звонка</small></span><input type="checkbox" class="sw" id="wLes"></label><div class="row"><span>За сколько минут<small>До начала урока</small></span><div class="min-pills" id="wMinPills"><button type="button" data-min="3">3</button><button type="button" data-min="5">5</button><button type="button" data-min="10">10</button><button type="button" data-min="15">15</button></div></div><label class="row"><span>Конец урока<small>Напомнить, когда начинается перемена</small></span><input type="checkbox" class="sw" id="wBrk"></label><button type="button" class="row clickable" id="wTest"><span>Проверить уведомление<small id="webState">Нажми переключатель выше, чтобы включить</small></span><span class="apk-ic">🔔</span></button></div></div></div>
    <div class="grp" style="--g:6"><div class="gl">🔄 Данные</div><div class="box">
     <div class="row"><span>Последняя проверка</span><span class="val" id="setLast">—</span></div>
     <div class="row"><span>Сохранено дней</span><span class="val" id="setDays">—</span></div>
@@ -478,7 +516,7 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
 const SHEET_ID='1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE';
 const DEFAULT_CLASS='8Г';
 const SNAPSHOT=",,,,9 ноября,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n,,5А,5Б,5В,5Г,5Д,5Е,5 3,7Ф,8А,8Б,8В,8Г,8Ф,9А,9Б,9В,9Г,9Ф,10А,10Е,10Ф,11А,11Ф,,,,,,,,,,,,\n1,8.00-8.40,РоВ 305,,РоВ 309,РоВ 326,матем 144,РоВ 144,РоВ 308,ВиС 407,,музык 106,,химия 205,русск 307,русск 410,РоВ 409,РоВ 313,РоВ 423,РоВ 128,ВиС Б 408,Всероссийский,РоВ   305,алгебр П,информ Б,1,,,,,,,,,,,\n2,8.50-9.30,русск 308,РоВ  207,русск 307,музык 106,англ113/128,матем 144,физкульт,физ310/алг 407,биолог 323,инф/труд 423,алгебр 409,истор 326,физ305/алг 209,англ221/208,русск 410,инф/труд,истор 313,русский 309,РоВ   305,налоговый,химия 205,алгебр П Б,,2,,,,,,,,,,,\n3,9.45-10.25,литер 308,литер 307,матем 207,истор 326,биолог 323,географ 323,матем 144,физ310/алг 407,алгебра 408,инф/труд 423,физкульт,алгебр 409,физ305/алг 209,литер 410,англ201/308,инф/труд,физкульт,истор 313,англ208/319,марафон,алгебр 208,истор П Б,русск 309,3 4Б,,,,,,,,,,,\n4,10.40-11.20,труд144/---,матем 207,ш.Ньют 313,физкульт,истор 326,биолог 323,русск 308,англ 113/308,англ221/208,алгебр 409,географ326,англ319/307,проект 310,инф/труд,литер 410,алгебра 408,алгебр 209,физ305/алг 407,географ 323,химия 205,алгебр 208,истор П Б,русск 309,4 4Г,,,,,,,,,,,\n5,11.35-12.15,матем 208,русск 410,труд144/---,матем 207,русск 308,русск 307,биолог 323,физкульт,истор 306,русск 243,инф/труд 423,алгебр 409,географ326,инф/труд,истор 313,англ201/308,географ 323,физ305/алг 407,физкульт,англ208/319,история 305,русск 309,химия 205,5 4Д,,,,,,,,,,,\n6,12.25-13.05,труд144/---,биолог 323,труд144/---,русск 307,РоВ 308,англ128/207,истор 326,русск 243,ВиС 408,ОБЗР 302,инф/труд 423,,англ113/319,алгебр 407,физика 324,истор 313,русск 410,географ 323,химия 205,физкульт,история 305,русск 309,алгебр 208,6,,,,,,,,,,,\n7,13.15-13.55,алгорит405,англ128/207,,,,,литер 308,РоВ 306,РоВ 106,РоВ 303,РоВ   302,РоВ 323,РоВ   204,истор 313,алгебр 407,,литер 410,ОБЗР 302,история П,РоВ 323/ВиС Б,физкульт,англП/химП,алгебр 208,7,,,,,,,,,,,\n8,14.00-14.40,,,,,,,,,,,,,,\"В/Д  география (9А, 9Б, 9Ф), физика (9А, 9Б, 9В, 9Г) 323, 324\",,,,,история П,химия (эл) 205,,англ П 208,,8,,,,,,,,,,,\n9,,,,,,,,,,,,,,,,,,,,,,,,,9,,,,,,,,,,,\n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n,,6А,6Б,6В,6Г,6Д,6Е,7А,7Б,7В,7Г,,,,,,,,,,,,,,,,,,,,,,,,,\n0,13.15-13.55,,алгорит 114,РоВ 307,РоВ 113,русск 243,труд 144,англ221/308,,русский 409,,7,,,,,,,,,,,,,,,,,,,,,,,,\n1,14.00-14.40,РоВ 305,РоВ 302,англ221/128,русск 308,РоВ 209,труд 144,РоВ 306,англ303/308,РоВ 408,РоВ 113,1,,,,,,,,,,,,,,,,,,,,,,,, \n2,14.55-15.35,русск 309,музыка 106,русск 243,истор 306,матем 209,англ221/128,русск 308,русский 410,англ303/инф,русский 307,2 2А,,,,,,,,,,,,,,,,,,,,,,,,\n3,15.50-16.30,англ113/128,истор 306,литерат 243,литерат 308,история 326,матем 209,ИЗО 117,истор 408,англ308/инф,физика 305,3 2Д,,,,,,,,,,,,,,,,,,,,,,,,\n4,16.45-17.25,литерат 309,матем 208,физкульт,англ113/128,литерат 243,эврика 209,истор 306,литерат 410,ИЗО 117,истор 408,4 2В,,,,,,,,,,,,,,,,,,,,,,,,\n5,17.35-18.15,матем 208,,,матем 209,музыка 106,,физкульт,хим П 205,,ИЗО 117,5 3А,,,,,,,,,,,,,,,,,,,,,,,,\n6,18.20-19.00,истор 306,,,,,,хим П 205,ИЗО 117,,,6,,,,,,,,,,,,,,,,,,,,,,,,\n";
-const API_BASE=(self.SCHEDULE_CONFIG&&self.SCHEDULE_CONFIG.apiBase)||'https://nassda.pythonanywhere.com';
+const API_BASE=(self.SCHEDULE_CONFIG&&self.SCHEDULE_CONFIG.apiBase)||'';
 const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const WEEKDAYS=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
 const WD_SHORT=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
@@ -728,8 +766,11 @@ function render(){
   const list=classList(day);
   if(!list.includes(CLS))CLS=list.includes(DEFAULT_CLASS)?DEFAULT_CLASS:list[0];
   fillSelect($('cls'),list);fillSelect($('cls2'),list);
-  $('clsLabel').textContent=CLS;document.title='Расписание';
+  $('clsLabel').textContent=CLS;
   const st=state();const{d,diff}=st;CUR_LS=st.ls;
+  if(st.live&&st.cur>=0){const l=st.ls[st.cur];const left=Math.max(1,Math.ceil(l.time.end-st.nm));document.title=left+' мин · '+l.info.title+' — Расписание';}
+  else if(st.live&&st.nxt>=0){const l=st.ls[st.nxt];const wait=Math.max(1,Math.ceil(l.time.start-st.nm));document.title='Перемена '+wait+' мин · '+l.info.title;}
+  else document.title='Расписание · '+CLS;
   const wd=WEEKDAYS[d.getDay()];
   if($('weekday').textContent!==wd){$('weekday').textContent=wd;restart($('weekday'));}
   $('date').textContent=d.getDate()+' '+MONTHS[d.getMonth()];
@@ -791,7 +832,9 @@ function renderList(st){
   const nb=$('dayNotes');
   if(nb){nb.className=notes.length?'day-notes':'';nb.innerHTML=notes.map(nt=>'<div class="day-note glass"><span>📌</span><div>'+esc(nt)+'</div></div>').join('');}
   const doneN=live?ls.filter(l=>l.time&&nm>=l.time.end).length:-1;
-  const sig=[SEL,CLS,cur,nxt,doneN,S.emoji,CUR_THEME.id,live,notes.join('|')].join('|');
+  const hwSig=ls.map(l=>{const h=getHw(SEL,CLS,l.num);return h?(h.text.length+':'+(h.remindAt||0)+':'+(h.done?1:0)):'';}).join(',');
+  const sig=[SEL,CLS,cur,nxt,doneN,S.emoji,CUR_THEME.id,live,notes.join('|'),hwSig].join('|');
+  renderHwBar();
   const ol=$('lessons');
   if(LIST_SIG===sig){const pg=$('pgNow');if(pg&&cur>=0){const l=ls[cur];pg.style.width=(Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)))*100).toFixed(1)+'%';}return;}
   LIST_SIG=sig;
@@ -809,8 +852,10 @@ function renderList(st){
     const room=inf.rooms.length?'<span class="rm"><small>каб.</small><b class="'+(inf.rooms.length>1?'two':'')+'">'+inf.rooms.map(esc).join('<br>')+'</b></span>':'<span></span>';
     let pg='';if(cls.includes('now')){const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));pg='<span class="pg"><i id="pgNow" style="width:'+(p*100).toFixed(1)+'%"></i></span>';}
     const badge=cls.includes('now')?'<span class="badge">сейчас</span>':cls.includes('next')?'<span class="badge">далее</span>':'';
+    const hw=getHw(SEL,CLS,l.num);
+    const hwBadge=hw?(hw.done?'<span class="hw-tag done">✓ ДЗ</span>':(hw.remindAt?'<span class="hw-tag rem">📝 ⏰ '+esc(fmtRemindShort(hw.remindAt))+'</span>':'<span class="hw-tag">📝 ДЗ</span>')):'';
     const icon=S.emoji?inf.icon:esc(inf.title.charAt(0));
-    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
+    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
   });
   ol.innerHTML=out;
 }
@@ -833,7 +878,12 @@ function openSheet(id){closeSheet(true);const s=$(id);OPEN=s;s.style.transform='
 function closeSheet(quiet){if(!OPEN)return;OPEN.style.transform='';OPEN.classList.remove('on','drag');OPEN.setAttribute('aria-hidden','true');OPEN=null;$('scrim').classList.remove('on');document.body.style.overflow='';}
 $('scrim').onclick=()=>closeSheet();
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();closeSheet();}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSheet();return;}
+  if(OPEN||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement&&document.activeElement.tagName)||''))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+});
 document.querySelectorAll('.sheet').forEach(s=>{let y0=null,dy=0;
   const start=e=>{if(s.scrollTop>0&&!e.target.closest('.grab'))return;y0=e.touches[0].clientY;dy=0;};
   s.querySelectorAll('.grab,.sh-head').forEach(h=>h.addEventListener('touchstart',start,{passive:true}));
@@ -865,8 +915,17 @@ document.querySelectorAll('[data-set]').forEach(i=>i.onchange=()=>{S[i.dataset.s
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.size=b.dataset.size;saveS();applyPrefs();syncSwitches();buzz();requestAnimationFrame(placeInd);};
 $('setBtn').onclick=$('setBtn2').onclick=()=>{renderThemes();syncSwitches();renderMeta();syncWebNotifUi();openSheet('settings');};
 $('setRefresh').onclick=()=>{load(true);toast('🔄 Проверяю таблицу…');};
-$('setClear').onclick=()=>{if(!confirm('Удалить сохранённые дни? Настройки останутся.'))return;DAYS={};PARSED={};try{localStorage.removeItem(LS_DAYS);localStorage.removeItem(LS_LAST);}catch(e){}LAST=0;seedAll();USER_PICK=false;SEL=autoKey();HERO_SIG=LIST_SIG='';render();toast('🧹 Готово');load(true);};
-function pickClass(v){CLS=v;try{localStorage.setItem(LS_CLS,v);}catch(e){}history.replaceState(null,'','#'+encodeURIComponent(v));render();pushNative();syncWebNotifUi();}
+let CLEAR_ARM=0;
+$('setClear').onclick=()=>{
+  const b=$('setClear');
+  if(!CLEAR_ARM){
+    buzz();CLEAR_ARM=setTimeout(()=>{CLEAR_ARM=0;b.textContent='Очистить';b.classList.remove('danger');},4000);
+    b.textContent='Точно очистить?';b.classList.add('danger');return;
+  }
+  clearTimeout(CLEAR_ARM);CLEAR_ARM=0;b.textContent='Очистить';b.classList.remove('danger');
+  DAYS={};PARSED={};try{localStorage.removeItem(LS_DAYS);localStorage.removeItem(LS_LAST);}catch(e){}LAST=0;seedAll();USER_PICK=false;SEL=autoKey();HERO_SIG=LIST_SIG='';render();toast('🧹 Кэш очищен');load(true);
+};
+function pickClass(v){CLS=v;try{localStorage.setItem(LS_CLS,v);}catch(e){}history.replaceState(null,'','#'+encodeURIComponent(v));render();pushNative();if(S.notifNew&&('Notification' in window)&&Notification.permission==='granted')syncWebPush(true).then(()=>syncWebNotifUi());else syncWebNotifUi();}
 $('cls').onchange=e=>pickClass(e.target.value);
 $('cls2').onchange=e=>pickClass(e.target.value);
 
@@ -901,12 +960,14 @@ $('cls2').onchange=e=>pickClass(e.target.value);
 
 /* ---------- уведомления (Web Push + локальные напоминания для всех классов) ---------- */
 let webReg=null;
+let PUSH_STATE={ok:false,reason:''};
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const LS_NOTIF_SENT='sched-notif-sent-v1';
 let NOTIF_SENT={};try{NOTIF_SENT=JSON.parse(localStorage.getItem(LS_NOTIF_SENT)||'{}')||{};}catch(e){}
+function strHash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 function markNotifSent(key){
   NOTIF_SENT[key]=Date.now();
-  const ks=Object.keys(NOTIF_SENT);if(ks.length>60){ks.sort((a,b)=>NOTIF_SENT[a]-NOTIF_SENT[b]).slice(0,ks.length-40).forEach(k=>delete NOTIF_SENT[k]);}
+  const ks=Object.keys(NOTIF_SENT);if(ks.length>80){ks.sort((a,b)=>NOTIF_SENT[a]-NOTIF_SENT[b]).slice(0,ks.length-50).forEach(k=>delete NOTIF_SENT[k]);}
   try{localStorage.setItem(LS_NOTIF_SENT,JSON.stringify(NOTIF_SENT));}catch(e){}
 }
 async function pushPost(path,data){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:c.signal});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'Сервер недоступен');return j;}finally{clearTimeout(t);}}
@@ -933,76 +994,112 @@ async function ensureNotifPerm(){
   return await Notification.requestPermission();
 }
 async function syncWebPush(enable){
-  if(!webReg||!('PushManager' in window))return false;
+  if(!API_BASE){PUSH_STATE={ok:false,reason:'none'};return false;}
+  if(!webReg||!('PushManager' in window)){PUSH_STATE={ok:false,reason:'unsupported'};return false;}
   try{
     let sub=await webReg.pushManager.getSubscription();
     if(!enable){
+      PUSH_STATE={ok:false,reason:''};
       if(sub){pushPost('/api/push/unsubscribe',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe().catch(()=>{});}
       return true;
     }
-    if(CLS!==DEFAULT_CLASS)return false;
     const key=await fetchJ(API_BASE+'/api/push/key',8000);
-    if(!key||!key.supported||!key.key)return false;
+    if(!key||!key.supported||!key.key){PUSH_STATE={ok:false,reason:'server'};return false;}
     const bytes=Uint8Array.from(atob(key.key.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-key.key.length%4)%4)),c=>c.charCodeAt(0));
     const oldKey=sub&&sub.options.applicationServerKey;
     if(sub&&oldKey&&Array.from(new Uint8Array(oldKey)).join(',')!==Array.from(bytes).join(',')){await sub.unsubscribe();sub=null;}
     if(!sub)sub=await webReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
-    await pushPost('/api/push/subscribe',{subscription:sub.toJSON()});
+    await pushPost('/api/push/subscribe',{subscription:sub.toJSON(),'class':CLS});
+    PUSH_STATE={ok:true,reason:''};
     return true;
-  }catch(e){return false;}
+  }catch(e){PUSH_STATE={ok:false,reason:'server'};return false;}
 }
 function checkLessonNotif(){
-  if(!S.notifLes||window.AndroidApp||!('Notification' in window)||Notification.permission!=='granted')return;
+  if(window.AndroidApp||!('Notification' in window)||Notification.permission!=='granted')return;
+  if(!S.notifLes&&!S.notifBreak)return;
   const t=now(),tk=iso(t),day=getDay(tk);if(!day)return;
   const ls=(day.classes[CLS]||[]).filter(l=>l.info&&l.time);if(!ls.length)return;
   const nm=t.getHours()*60+t.getMinutes()+t.getSeconds()/60;
+  const lead=Math.max(1,Math.min(30,Number(S.notifMin)||5));
   for(const l of ls){
-    const diff=l.time.start-nm;
-    if(diff>0&&diff<=5.5){
-      const key='les|'+tk+'|'+CLS+'|'+l.num;
-      if(NOTIF_SENT[key])continue;
-      markNotifSent(key);
-      const mins=Math.max(1,Math.ceil(diff));
-      const room=l.info.rooms.length?' · каб. '+l.info.rooms.join('/'):'';
-      notifySys('⏰ Через '+mins+' мин: '+l.info.icon+' '+l.info.title,l.num+' урок · '+fmt(l.time.start)+'–'+fmt(l.time.end)+room,'lesson-'+tk+'-'+l.num);
-      break;
+    if(S.notifLes){
+      const diff=l.time.start-nm;
+      if(diff>0&&diff<=lead+0.35){
+        const key='les|'+tk+'|'+CLS+'|'+l.num+'|'+l.time.start+'|'+lead;
+        if(!NOTIF_SENT[key]){
+          markNotifSent(key);
+          const mins=Math.min(lead,Math.max(1,Math.ceil(diff)));
+          const room=l.info.rooms.length?' · каб. '+l.info.rooms.join('/'):'';
+          notifySys('⏰ Через '+mins+' мин: '+l.info.icon+' '+l.info.title,l.num+' урок · '+fmt(l.time.start)+'–'+fmt(l.time.end)+room,'lesson-'+tk+'-'+l.num);
+        }
+      }
+    }
+    if(S.notifBreak){
+      const sinceEnd=nm-l.time.end;
+      if(sinceEnd>=0&&sinceEnd<=1.2){
+        const key='brk|'+tk+'|'+CLS+'|'+l.num+'|'+l.time.end;
+        if(!NOTIF_SENT[key]){
+          markNotifSent(key);
+          const idx=ls.indexOf(l);
+          const nxt=ls[idx+1];
+          const body=nxt?('Дальше: '+nxt.info.title+' в '+fmt(nxt.time.start)+(nxt.info.rooms.length?' · каб. '+nxt.info.rooms.join('/'):'')):'Уроки закончились — можно отдыхать!';
+          notifySys(nxt?'🔔 Перемена!':'🎉 Последний урок закончился!',body,'break-'+tk+'-'+l.num);
+        }
+      }
     }
   }
 }
 function snapClassDays(){
   const m={};
-  for(const k of Object.keys(DAYS)){const c=DAYS[k]&&DAYS[k].c&&DAYS[k].c[CLS];if(c)m[k]=JSON.stringify(c);}
+  for(const k of Object.keys(DAYS)){
+    const c=DAYS[k]&&DAYS[k].c&&DAYS[k].c[CLS];
+    const n=DAYS[k]&&DAYS[k].n&&DAYS[k].n[CLS];
+    if(c||n)m[k]=JSON.stringify({c:c||[],n:n||[]});
+  }
   return m;
 }
 function notifyScheduleDiff(prev){
   if(!S.notifNew||window.AndroidApp||!('Notification' in window)||Notification.permission!=='granted')return;
   if(!prev||!Object.keys(prev).length)return;
   const tk=iso(now());
+  const events=[];
   for(const k of keysSorted()){
     if(k<tk)continue;
-    const c=DAYS[k]&&DAYS[k].c&&DAYS[k].c[CLS];if(!c||!c.length)continue;
-    const curStr=JSON.stringify(c);
+    const c=DAYS[k]&&DAYS[k].c&&DAYS[k].c[CLS];
+    const n=DAYS[k]&&DAYS[k].n&&DAYS[k].n[CLS];
+    if((!c||!c.length)&&(!n||!n.length))continue;
+    const curStr=JSON.stringify({c:c||[],n:n||[]});
     if(prev[k]===curStr)continue;
     const d=fromIso(k),dTxt=WEEKDAYS[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()];
     const day=getDay(k),ls=(day&&day.classes[CLS]||[]).filter(l=>l.info);
-    if(!ls.length)continue;
-    const sig=(prev[k]?'chg|':'new|')+k+'|'+CLS+'|'+curStr.length;
+    if(!ls.length&&(!n||!n.length))continue;
+    const sig=(prev[k]?'chg|':'new|')+k+'|'+CLS+'|'+strHash(curStr);
     if(NOTIF_SENT[sig])continue;
     markNotifSent(sig);
     const first=ls.find(l=>l.time),last=[...ls].reverse().find(l=>l.time);
     const span=first&&last?' ('+fmt(first.time.start)+'–'+fmt(last.time.end)+')':'';
-    if(!prev[k])notifySys('📅 Новое расписание · '+CLS,dTxt+' — '+lessonsWord(ls.length)+span,'sched-new-'+k);
-    else notifySys('✏️ Расписание изменилось · '+CLS,dTxt+' — обновились уроки ('+lessonsWord(ls.length)+')','sched-chg-'+k);
-    break;
+    events.push({k,isNew:!prev[k],dTxt,ls,span});
+  }
+  if(!events.length)return;
+  if(events.length===1){
+    const ev=events[0];
+    if(ev.isNew)notifySys('📅 Новое расписание · '+CLS,ev.dTxt+' — '+lessonsWord(ev.ls.length)+ev.span,'sched-new-'+ev.k);
+    else notifySys('✏️ Расписание изменилось · '+CLS,ev.dTxt+' — обновились уроки ('+lessonsWord(ev.ls.length)+')','sched-chg-'+ev.k);
+  }else{
+    const names=events.slice(0,3).map(e=>e.dTxt).join('; ');
+    notifySys('📅 Обновилось расписание · '+CLS,'Затронуто дней: '+events.length+' ('+names+')','sched-multi-'+tk);
   }
 }
 function syncWebNotifUi(){
-  const wNew=$('wNew'),wLes=$('wLes');
+  const wNew=$('wNew'),wLes=$('wLes'),wBrk=$('wBrk'),wHint=$('wLesHint'),pills=$('wMinPills');
   if(!wNew||!wLes)return;
+  const lead=Number(S.notifMin)||5;
+  if(wHint)wHint.textContent='Напоминание за '+lead+' '+plural(lead,'минуту','минуты','минут')+' до звонка';
+  if(pills)pills.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.min===lead));
   const supported=('Notification' in window)&&window.isSecureContext;
   const perm=supported?Notification.permission:'unsupported';
   if(perm!=='granted'){
-    wNew.checked=false;wLes.checked=false;
+    wNew.checked=false;wLes.checked=false;if(wBrk)wBrk.checked=false;
     if(!supported){
       const isIos=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
       webStatus(isIos?'На iPhone добавь сайт ярлыком «На экран Домой» (iOS 16.4+)':'Этот браузер не поддерживает уведомления');
@@ -1010,22 +1107,29 @@ function syncWebNotifUi(){
     else webStatus('Включи любой переключатель выше — браузер спросит разрешение');
     return;
   }
-  wNew.checked=!!S.notifNew;wLes.checked=!!S.notifLes;
-  if(S.notifNew||S.notifLes)webStatus('✅ Включены для '+CLS+' · нажми, чтобы проверить');
-  else webStatus('Разрешены · включи нужные переключатели выше');
+  wNew.checked=!!S.notifNew;wLes.checked=!!S.notifLes;if(wBrk)wBrk.checked=!!S.notifBreak;
+  if(S.notifNew&&PUSH_STATE.ok)webStatus('✅ Уведомления и Web Push активны для '+CLS);
+  else if(S.notifNew&&PUSH_STATE.reason==='server')webStatus('✅ Локально для '+CLS+' · сервер пушей недоступен');
+  else if(S.notifNew||S.notifLes||S.notifBreak)webStatus('✅ Уведомления включены для '+CLS+' · нажми, чтобы проверить');
+  else webStatus('Разрешены · включи нужные переключатели или напоминания по ДЗ');
 }
 async function initWeb(){
   if(window.AndroidApp)return;
   if('serviceWorker' in navigator&&window.isSecureContext){
     try{webReg=await navigator.serviceWorker.register('sw.js');webReg=await navigator.serviceWorker.ready;}catch(e){}
+    navigator.serviceWorker.addEventListener('message',e=>{
+      if(e.data&&e.data.type==='push-resubscribe'&&e.data.subscription&&S.notifNew){
+        pushPost('/api/push/subscribe',{subscription:e.data.subscription,'class':CLS}).then(()=>{PUSH_STATE={ok:true,reason:''};syncWebNotifUi();}).catch(()=>{});
+      }
+    });
   }
   syncWebNotifUi();
-  if(S.notifNew&&('Notification' in window)&&Notification.permission==='granted')syncWebPush(true);
+  if(S.notifNew&&('Notification' in window)&&Notification.permission==='granted'){syncWebPush(true).then(()=>syncWebNotifUi());}
   const toggle=async(key,el)=>{
     buzz();
     if(!el.checked){
       S[key]=false;saveS();
-      if(key==='notifNew')syncWebPush(false);
+      if(key==='notifNew')await syncWebPush(false);
       syncWebNotifUi();toast('🔕 Уведомление выключено');return;
     }
     const perm=await ensureNotifPerm();
@@ -1036,24 +1140,44 @@ async function initWeb(){
     S[key]=true;saveS();syncWebNotifUi();
     if(key==='notifNew'){
       const pushed=await syncWebPush(true);
-      toast(pushed?'🔔 Включено (фон + Web Push)':'🔔 Уведомления включены');
+      syncWebNotifUi();
+      toast(pushed?'🔔 Включено (фон + Web Push)':(API_BASE?'🔔 Включено локально (сервер пушей недоступен)':'🔔 Уведомления о новом расписании включены'));
+    }else if(key==='notifLes'){
+      toast('⏰ Напоминания за '+(Number(S.notifMin)||5)+' мин до урока включены');
+      checkLessonNotif();
     }else{
-      toast('⏰ Напоминания за 5 мин до урока включены');
+      toast('🔔 Напоминания о переменах включены');
       checkLessonNotif();
     }
   };
   if($('wNew'))$('wNew').onchange=e=>toggle('notifNew',e.target);
   if($('wLes'))$('wLes').onchange=e=>toggle('notifLes',e.target);
+  if($('wBrk'))$('wBrk').onchange=e=>toggle('notifBreak',e.target);
+  if($('wMinPills'))$('wMinPills').onclick=e=>{
+    const b=e.target.closest('button[data-min]');if(!b)return;
+    S.notifMin=+b.dataset.min||5;saveS();buzz();syncWebNotifUi();
+    toast('⏰ Напоминать за '+S.notifMin+' мин до урока');
+    if(S.notifLes)checkLessonNotif();
+  };
   if($('wTest'))$('wTest').onclick=async()=>{
     buzz();
     const perm=await ensureNotifPerm();
     if(perm!=='granted'){syncWebNotifUi();toast(perm==='denied'?'⚠️ Уведомления заблокированы в браузере':'Сначала разреши уведомления');return;}
+    let sentViaPush=false;
+    if(S.notifNew&&PUSH_STATE.ok&&webReg){
+      try{
+        const sub=await webReg.pushManager.getSubscription();
+        if(sub){await pushPost('/api/push/test',{subscription:sub.toJSON()});sentViaPush=true;}
+      }catch(e){PUSH_STATE={ok:false,reason:'server'};}
+    }
+    if(sentViaPush){
+      toast('✅ Тестовый Web Push отправлен!');
+      syncWebNotifUi();
+      return;
+    }
     const st=state();const nxt=st.ls.find(l=>l.info);
     const sample=nxt?(nxt.num+' урок · '+nxt.info.icon+' '+nxt.info.title+(nxt.info.rooms.length?' (каб. '+nxt.info.rooms.join('/')+')':'')):'Расписание для '+CLS+' готово к работе!';
     const sent=await notifySys('🔔 Расписание · '+CLS,sample,'test-'+Date.now());
-    if(S.notifNew&&CLS===DEFAULT_CLASS&&webReg){
-      try{const sub=await webReg.pushManager.getSubscription();if(sub)pushPost('/api/push/test',{subscription:sub.toJSON()}).catch(()=>{});}catch(e){}
-    }
     toast(sent?'✅ Тестовое уведомление отправлено!':'⚠️ Не удалось показать уведомление');
     syncWebNotifUi();
   };
@@ -1080,18 +1204,143 @@ if($('pwaInstallBtn'))$('pwaInstallBtn').onclick=async()=>{
 };
 syncInstallUi();
 
+/* ---------- homework & custom reminders ---------- */
+const LS_HW='sched-hw-v1';
+let HW={};try{HW=JSON.parse(localStorage.getItem(LS_HW)||'{}')||{};}catch(e){}
+if(!HW||typeof HW!=='object')HW={};
+function hwKey(dateK,cls,num){return dateK+'|'+cls+'|'+num;}
+function getHw(dateK,cls,num){return HW[hwKey(dateK,cls,num)]||null;}
+function saveHw(){
+  const ks=Object.keys(HW);
+  if(ks.length>150){ks.sort((a,b)=>(HW[a].updatedAt||0)-(HW[b].updatedAt||0)).slice(0,ks.length-120).forEach(k=>delete HW[k]);}
+  try{localStorage.setItem(LS_HW,JSON.stringify(HW));}catch(e){}
+}
+function toLocalDtVal(ts){
+  if(!ts)return '';
+  const d=new Date(ts);if(isNaN(d))return '';
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function fmtRemindShort(ts){
+  if(!ts)return '';
+  const d=new Date(ts),t=now();
+  const hh=pad(d.getHours())+':'+pad(d.getMinutes());
+  if(iso(d)===iso(t))return hh;
+  const tom=new Date(t);tom.setDate(tom.getDate()+1);
+  if(iso(d)===iso(tom))return 'завтра '+hh;
+  return d.getDate()+'.'+pad(d.getMonth()+1)+' '+hh;
+}
+function fmtRemindFull(ts){
+  if(!ts)return 'Без напоминания';
+  const d=new Date(ts),t=now();
+  const hh=pad(d.getHours())+':'+pad(d.getMinutes());
+  if(iso(d)===iso(t))return 'Сегодня в '+hh;
+  const tom=new Date(t);tom.setDate(tom.getDate()+1);
+  if(iso(d)===iso(tom))return 'Завтра в '+hh;
+  return d.getDate()+' '+MONTHS[d.getMonth()]+' в '+hh;
+}
+function renderHwBar(){
+  const box=$('hwBar');if(!box)return;
+  const items=Object.entries(HW).filter(([,h])=>h&&h.cls===CLS&&!h.done&&(h.text||h.remindAt))
+    .sort((a,b)=>((a[1].remindAt||9e15)-(b[1].remindAt||9e15))).slice(0,4);
+  if(!items.length){box.className='';box.innerHTML='';return;}
+  const tms=Date.now();
+  box.className='hw-bar';
+  box.innerHTML=items.map(([k,h])=>{
+    const due=h.remindAt&&h.remindAt<=tms;
+    const tm=h.remindAt?(due?'⏰ Пора!':'⏰ '+fmtRemindShort(h.remindAt)):'📝 ДЗ';
+    return '<button type="button" class="hw-item glass'+(due?' due':'')+'" data-hw="'+esc(k)+'"><span class="hw-l"><span>📝</span><span class="hw-tx">'+esc(h.subject||'Урок')+'<small>'+esc(h.text||'Напоминание по уроку')+'</small></span></span><span class="hw-tm">'+esc(tm)+'</span></button>';
+  }).join('');
+}
+if($('hwBar'))$('hwBar').onclick=e=>{
+  const b=e.target.closest('[data-hw]');if(!b)return;
+  const h=HW[b.dataset.hw];if(!h)return;
+  if(h.date&&DAYS[h.date]&&h.date!==SEL){SEL=h.date;USER_PICK=true;HERO_SIG=LIST_SIG='';render();}
+  const idx=CUR_LS.findIndex(l=>String(l.num)===String(h.num));
+  if(idx>=0)openLessonDetail(idx);
+};
+function checkHwReminders(){
+  const tms=Date.now();
+  let changed=false;
+  for(const [k,h] of Object.entries(HW)){
+    if(!h||h.done||!h.remindAt||h.fired)continue;
+    if(tms>=h.remindAt){
+      h.fired=true;changed=true;
+      const subj=h.subject||'Урок';
+      const body=h.text?h.text:'Пора сделать домашнее задание';
+      notifySys('📝 ДЗ · '+subj,body,'hw-'+k);
+      toast('⏰ ДЗ ('+subj+'): '+(body.length>42?body.slice(0,42)+'…':body));
+    }
+  }
+  if(changed){saveHw();LIST_SIG='';renderHwBar();render();}
+}
+
 /* ---------- detail ---------- */
-$('lessons').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const l=CUR_LS[+b.dataset.i];if(!l)return;
+function openLessonDetail(idx){
+  const l=CUR_LS[idx];if(!l)return;
   const inf=l.info;const st=state();const c=inf?col(inf.ci):'#888';
   let status='';if(st.live&&l.time){if(st.nm>=l.time.end)status='✅ Уже прошёл';else if(st.nm>=l.time.start)status='🟢 Идёт сейчас · осталось '+dur(l.time.end-st.nm);else status='⏳ Через '+dur(l.time.start-st.nm);}
+  const hk=hwKey(SEL,CLS,l.num);
+  const existing=HW[hk]||null;
+  const subjName=inf?inf.title:'Окно';
   $('dtHead').textContent=l.num+' урок';
-  $('dtBody').innerHTML='<div class="dt-hero" style="--c:'+c+';--c2:'+rgba(c,.18)+';--c3:'+rgba(c,.4)+'"><div class="dt-emoji">'+(inf?inf.icon:'☕')+'</div><div class="dt-t">'+esc(inf?inf.title:'Окно')+'</div><div class="dt-s">'+(l.time?fmt(l.time.start)+' – '+fmt(l.time.end)+' · '+(l.time.end-l.time.start)+' мин':'')+'</div></div>'+
+  $('dtBody').innerHTML='<div class="dt-hero" style="--c:'+c+';--c2:'+rgba(c,.18)+';--c3:'+rgba(c,.4)+'"><div class="dt-emoji">'+(inf?inf.icon:'☕')+'</div><div class="dt-t">'+esc(subjName)+'</div><div class="dt-s">'+(l.time?fmt(l.time.start)+' – '+fmt(l.time.end)+' · '+(l.time.end-l.time.start)+' мин':'')+'</div></div>'+
     '<div class="dt-grid"><div class="dt-box"><small>Кабинет</small><b>'+(inf&&inf.rooms.length?esc(inf.rooms.join(' / ')):'—')+'</b></div><div class="dt-box"><small>День</small><b>'+WD_SHORT[st.d.getDay()]+', '+st.d.getDate()+' '+MONTHS[st.d.getMonth()]+'</b></div></div>'+
     (status?'<div class="dt-box wide">'+status+'</div>':'')+
     (inf&&inf.groups?'<div class="dt-box wide"><small>Группы</small>'+inf.groups.map(g=>'<div>'+esc(g)+'</div>').join('')+'</div>':'')+
+    '<div class="dt-hw">'+
+      '<div class="dt-hw-head"><small>📝 Домашка и напоминание</small><span class="dt-hw-st" id="hwSt">'+(existing&&existing.done?'✅ Выполнено':(existing&&existing.remindAt?'⏰ '+esc(fmtRemindFull(existing.remindAt)):'Не задано'))+'</span></div>'+
+      '<textarea id="hwText" placeholder="Например: §12, №345, выучить формулы…">'+esc(existing?existing.text:'')+'</textarea>'+
+      '<div class="hw-presets" id="hwPresets">'+
+        '<button type="button" data-p="1h">Через 1 ч</button>'+
+        '<button type="button" data-p="today18">Сегодня 18:00</button>'+
+        '<button type="button" data-p="tom16">Завтра 16:00</button>'+
+        (l.time?'<button type="button" data-p="before">До урока</button>':'')+
+        '<button type="button" data-p="clear">Без напомин.</button>'+
+      '</div>'+
+      '<div class="hw-dt-row"><label for="hwTime">Напомнить:</label><input type="datetime-local" id="hwTime" value="'+esc(existing&&existing.remindAt?toLocalDtVal(existing.remindAt):'')+'"></div>'+
+      '<div class="hw-actions">'+
+        '<button type="button" class="btn pri" id="hwSave">Сохранить</button>'+
+        (existing?'<button type="button" class="btn" id="hwDone">'+(existing.done?'Вернуть':'✓ Готово')+'</button><button type="button" class="btn" id="hwDel">Удалить</button>':'')+
+      '</div>'+
+    '</div>'+
     (inf?'<div class="dt-raw"><small>Как записано в таблице</small>'+esc(inf.raw)+'</div>':'');
+  const timeInp=$('hwTime'),stEl=$('hwSt'),txtInp=$('hwText');
+  const updSt=()=>{const v=timeInp.value?new Date(timeInp.value).getTime():0;stEl.textContent=v&&!isNaN(v)?'⏰ '+fmtRemindFull(v):'Без напоминания';};
+  timeInp.onchange=updSt;
+  $('hwPresets').onclick=ev=>{
+    const b=ev.target.closest('button[data-p]');if(!b)return;
+    buzz();const p=b.dataset.p;const t=now();let target=null;
+    if(p==='1h'){target=new Date(t.getTime()+3600e3);}
+    else if(p==='today18'){target=new Date(t.getFullYear(),t.getMonth(),t.getDate(),18,0);if(target.getTime()<=t.getTime())target.setDate(target.getDate()+1);}
+    else if(p==='tom16'){target=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1,16,0);}
+    else if(p==='before'&&l.time){const d=fromIso(SEL);const mins=Math.max(0,l.time.start-30);target=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(mins/60),mins%60);}
+    else if(p==='clear'){timeInp.value='';updSt();return;}
+    if(target){timeInp.value=toLocalDtVal(target.getTime());updSt();}
+  };
+  $('hwSave').onclick=async()=>{
+    buzz();
+    const text=(txtInp.value||'').trim();
+    const remindAt=timeInp.value?new Date(timeInp.value).getTime():0;
+    if(!text&&!remindAt){delete HW[hk];saveHw();LIST_SIG='';render();closeSheet();toast('🗑️ Заметка очищена');return;}
+    if(remindAt&&!isNaN(remindAt)&&('Notification' in window)&&Notification.permission==='default'){
+      await ensureNotifPerm();syncWebNotifUi();
+    }
+    HW[hk]={text,remindAt:isNaN(remindAt)?0:remindAt,done:false,fired:false,subject:subjName,date:SEL,cls:CLS,num:l.num,updatedAt:Date.now()};
+    saveHw();LIST_SIG='';render();closeSheet();
+    toast(remindAt?'⏰ ДЗ и напоминание сохранены!':'📝 ДЗ сохранено');
+  };
+  if($('hwDone'))$('hwDone').onclick=()=>{
+    buzz();if(!HW[hk])return;
+    HW[hk].done=!HW[hk].done;HW[hk].updatedAt=Date.now();
+    saveHw();LIST_SIG='';render();closeSheet();
+    toast(HW[hk].done?'✅ Отмечено выполненным':'↩️ Возвращено в активные');
+  };
+  if($('hwDel'))$('hwDel').onclick=()=>{
+    buzz();delete HW[hk];saveHw();LIST_SIG='';render();closeSheet();toast('🗑️ ДЗ удалено');
+  };
   openSheet('detail');
-};
+}
+$('lessons').onclick=e=>{const b=e.target.closest('.card');if(!b)return;openLessonDetail(+b.dataset.i);};
 
 /* ---------- toast & share ---------- */
 let TT;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>el.classList.remove('on'),2200);}
@@ -1316,7 +1565,7 @@ async function load(manual){
         }}catch(e){}
     }
     if(!ok){
-      const srcs=[];if(/^https?:/.test(location.protocol))srcs.push('offline-data.js?t='+ts);srcs.push(API_BASE+'/api/schedule?t='+ts);
+      const srcs=[];if(/^https?:/.test(location.protocol))srcs.push('offline-data.js?t='+ts);if(API_BASE)srcs.push(API_BASE+'/api/schedule?t='+ts);
       const rs=await Promise.all(srcs.map(u=>fetchJ(u,4500).catch(()=>null)));
       for(const j of rs){if(j&&addJson(j,'merge')){mirror=true;const at=(+j.updated||+j.saved_at||0)*1000;if(at>SRC_AT)SRC_AT=at;}}
       // CSV is a last resort only: it cannot carry merge information.
@@ -1334,7 +1583,7 @@ async function load(manual){
   if(manual)toast(ok?'✅ Расписание из таблицы':mirror==='partial'?'⚠️ Данные могут быть неполными':mirror?'✅ Обновлено с сервера':'📡 Нет связи — показываю сохранённое');
 }
 $('refresh').onclick=()=>{buzz();load(true);};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){HIDDEN_AT=Date.now();return;}if(!FX_RAF)startFx();if(HIDDEN_AT&&Date.now()-HIDDEN_AT>5*60e3)USER_PICK=false;autoSel();render();checkLessonNotif();if(Date.now()-LAST_TRY>20e3)load();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){HIDDEN_AT=Date.now();return;}if(!FX_RAF)startFx();if(HIDDEN_AT&&Date.now()-HIDDEN_AT>5*60e3)USER_PICK=false;autoSel();render();checkLessonNotif();checkHwReminders();if(Date.now()-LAST_TRY>20e3)load();});
 window.addEventListener('focus',()=>{if(Date.now()-LAST_TRY>60e3)load();});
 window.addEventListener('online',()=>load());
 window.addEventListener('pageshow',e=>{if(e.persisted)load();});
@@ -1349,7 +1598,8 @@ pruneOldWeeks();
 SEL=autoKey()||SEL;
 render();startFx();
 document.documentElement.dataset.app='ok';setTimeout(function(){document.documentElement.classList.add('settled');},1900);
-setInterval(()=>{autoSel();render();checkLessonNotif();},20000);setInterval(tickClock,10000);
+setInterval(()=>{autoSel();render();checkLessonNotif();checkHwReminders();},20000);setInterval(tickClock,10000);
+checkHwReminders();
 setInterval(()=>{if(!document.hidden)load();},5*60e3);
 load();
 if(QA_OPEN==='settings')$('setBtn').click();

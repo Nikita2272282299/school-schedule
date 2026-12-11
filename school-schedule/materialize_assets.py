@@ -7,7 +7,7 @@ BASE = Path(__file__).resolve().parent
 
 def main():
     assets = json.loads((BASE / 'public-assets.json').read_text())
-    targets = (BASE, BASE.parent, BASE / 'pa-dist', BASE / 'hf-dist')
+    targets = (BASE,)
     for rel, encoded in assets.items():
         data = base64.b64decode(encoded, validate=True)
         for folder in targets:

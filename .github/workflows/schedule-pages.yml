@@ -52,18 +52,13 @@ jobs:
             git add school-schedule/sheet-data.json \
                     school-schedule/ai-schedule.json \
                     school-schedule/offline-data.js \
-                    school-schedule/index.html \
-                    school-schedule/pa-dist/offline-data.js \
-                    school-schedule/pa-dist/index.html \
-                    school-schedule/hf-dist/offline-data.js \
-                    school-schedule/hf-dist/index.html
+                    school-schedule/index.html
             git commit -m "Auto-refresh schedule: $(date -u '+%Y-%m-%d %H:%M UTC')"
             git push
-            curl -fsS --max-time 20 "https://nassda.pythonanywhere.com/api/schedule?force=1" >/dev/null 2>&1 || true
           fi
       - name: Save generated public assets
         run: |
-          git add -- icon-192.png icon-512.png apple-touch-icon.png assets/ school-schedule/icon-192.png school-schedule/icon-512.png school-schedule/apple-touch-icon.png school-schedule/pa-dist/icon-192.png school-schedule/pa-dist/icon-512.png school-schedule/pa-dist/apple-touch-icon.png school-schedule/hf-dist/icon-192.png school-schedule/hf-dist/icon-512.png school-schedule/hf-dist/apple-touch-icon.png
+          git add -- school-schedule/icon-192.png school-schedule/icon-512.png school-schedule/apple-touch-icon.png school-schedule/assets/
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -73,8 +68,6 @@ jobs:
       - run: python -m unittest discover -s school-schedule/tests
       - run: node school-schedule/check_js.cjs
       - run: node school-schedule/check_fixes.cjs
-      - name: Require configured production API
-        run: node school-schedule/check_api.cjs
       - run: python school-schedule/build_pages.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
