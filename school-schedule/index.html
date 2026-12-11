@@ -476,6 +476,49 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .ban-card h2{margin:12px 0 6px;font-size:24px;font-weight:800}
 .ban-card p{margin:0 0 18px;font-size:14.5px;color:rgba(246,245,251,.72);line-height:1.45;font-weight:600;white-space:pre-wrap}
 .adm-msg-box{padding:16px;border-radius:18px;background:var(--pill);border:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.5;white-space:pre-wrap;word-break:break-word;margin-bottom:14px}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.adm-st{padding:9px 8px;border-radius:14px;background:var(--pill);border:1px solid var(--line);text-align:center}
+.adm-st small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+.adm-st b{display:block;font-size:19px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.adm-st.on b{color:#34D399}.adm-st.vp b{color:#F6D365}.adm-st.bn b{color:#FCA5A5}
+.adm-bar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.adm-bar input{flex:1;min-width:140px;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13.5px;font-weight:600}
+.adm-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.adm-tab{padding:6px 10px;border-radius:10px;font-size:12px;font-weight:800;color:var(--muted);background:var(--pill);border:1px solid var(--line)}
+.adm-tab.on{background:var(--sel);color:#fff;border-color:transparent}
+.vip .adm-tab.on{color:#1D1202}
+.adm-list{display:flex;flex-direction:column;gap:8px}
+.adm-u{padding:12px;border-radius:16px;background:var(--pill);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.adm-u.on{border-color:rgba(52,211,153,.38)}
+.adm-u.vp{border-color:rgba(246,211,101,.42)}
+.adm-u.bn{border-color:rgba(239,68,68,.45)}
+.adm-un{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adm-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.adm-dot.on{background:#34D399;box-shadow:0 0 8px #34D399}
+.adm-p{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--card);color:var(--muted)}
+.adm-p.vp{background:linear-gradient(135deg,#FDE68A,#C9932B);color:#1D1202}
+.adm-p.bn{background:rgba(239,68,68,.2);color:#FCA5A5}
+.adm-p.on{background:rgba(52,211,153,.18);color:#34D399}
+.adm-um{font-size:11.5px;color:var(--muted);font-weight:600;display:flex;gap:8px;flex-wrap:wrap}
+.adm-acts{display:flex;gap:5px;flex-wrap:wrap}
+.adm-acts button{padding:6px 9px;border-radius:10px;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.adm-acts button.g{background:linear-gradient(135deg,#FDE68A,#C9932B);color:#1D1202;border-color:transparent}
+.adm-acts button.r{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4);color:#FCA5A5}
+.adm-acts button.o{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.4);color:#34D399}
+.adm-err{display:none;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.38);color:#FCA5A5;font-size:12.5px;font-weight:700;margin-bottom:10px}
+.adm-err.on{display:block}
+.adm-pr{display:none;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--live);margin-bottom:10px}
+.adm-pr.on{display:block}
+.adm-pr b{display:block;font-size:13.5px;margin-bottom:8px}
+.adm-pr input,.adm-pr textarea{width:100%;padding:9px 11px;border-radius:12px;background:var(--pill);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13.5px;font-weight:600}
+.adm-pr textarea{min-height:70px;resize:vertical}
+.adm-pr-btns{display:flex;gap:6px;margin-top:8px}
+.adm-pr-btns button{flex:1;padding:8px;border-radius:10px;font-size:13px;font-weight:800;background:var(--pill);border:1px solid var(--line);color:var(--text)}
+.adm-pr-btns button.pri{background:var(--sel);color:#fff;border:0}
+.vip .adm-pr-btns button.pri{color:#1D1202}
+.adm-ml{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.adm-mi{padding:9px 11px;border-radius:12px;background:var(--pill);border:1px solid var(--line);font-size:12.5px}
+.adm-mi small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:700}
 @media (max-width:420px){
   .app{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 28px)}
   .head{margin:18px 2px 14px}
@@ -543,7 +586,7 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 
 <section class="sheet" id="settings" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Настройки">
   <div class="grab"></div>
-  <div class="sh-head"><h3>Настройки</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="sh-head"><h3 id="setTitle">Настройки</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
   <div class="grp" style="--g:0"><div class="gl">🎨 Тема</div><div class="themes" id="themes"></div><button type="button" class="vip-banner" id="vipOpenBtn"><span class="vb-ic">👑</span><span class="vb-tx"><b id="vipBtnTitle">VIP-подписка · 50 ₽</b><small id="vipBtnSub">Открывает эксклюзивную золотую тему «VIP»</small></span><span class="vb-go" id="vipBtnGo">→</span></button></div>
   <div class="grp" style="--g:1"><div class="gl">🏫 Класс</div><div class="box"><div class="row"><span>Мой класс</span><select id="cls2"></select></div></div></div>
   <div class="grp" style="--g:2"><div class="gl">✨ Анимации</div><div class="box">
@@ -617,6 +660,50 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
   <div class="sh-head"><h3 id="admMsgHead">💬 Сообщение от админа</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
   <div class="adm-msg-box" id="admMsgText"></div>
   <div class="vip-btns"><button type="button" class="btn pri" data-close>Понятно</button></div>
+</section>
+
+<section class="sheet" id="adminSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Управление">
+  <div class="grab"></div>
+  <div class="sh-head"><h3>👑 Панель</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="adm-err" id="admErr"></div>
+  <div id="admAuth">
+    <div class="vip-key-box">
+      <input type="password" id="admKeyInp" placeholder="Введи секретный ключ…" autocomplete="off">
+      <button type="button" id="admLoginBtn">Войти</button>
+    </div>
+    <p class="vip-note">Доступ только для владельца. Ключ сохранится только на этом устройстве.</p>
+  </div>
+  <div id="admMain" style="display:none">
+    <div class="adm-stats">
+      <div class="adm-st on"><small>Онлайн</small><b id="aStOn">0</b></div>
+      <div class="adm-st"><small>Всего</small><b id="aStAll">0</b></div>
+      <div class="adm-st vp"><small>VIP</small><b id="aStVip">0</b></div>
+      <div class="adm-st bn"><small>Бан</small><b id="aStBan">0</b></div>
+    </div>
+    <div class="adm-pr" id="admPrompt">
+      <b id="admPrTitle"></b>
+      <div id="admPrField"></div>
+      <div class="adm-pr-btns">
+        <button type="button" id="admPrCancel">Отмена</button>
+        <button type="button" class="pri" id="admPrOk">Ок</button>
+      </div>
+    </div>
+    <div class="adm-bar">
+      <input id="admSearch" placeholder="Поиск (имя, класс, устройство)…">
+      <button type="button" class="btn" id="admBcastBtn" style="padding:8px 11px;font-size:12.5px">📢 Всем</button>
+      <button type="button" class="btn" id="admRefBtn" style="padding:8px 11px;font-size:12.5px">🔄</button>
+      <button type="button" class="btn" id="admOutBtn" style="padding:8px 11px;font-size:12.5px" title="Выйти">🚪</button>
+    </div>
+    <div class="adm-tabs" id="admTabs">
+      <button type="button" class="adm-tab on" data-f="all">Все</button>
+      <button type="button" class="adm-tab" data-f="online">🟢 Онлайн</button>
+      <button type="button" class="adm-tab" data-f="vip">👑 VIP</button>
+      <button type="button" class="adm-tab" data-f="banned">🚫 Бан</button>
+    </div>
+    <div class="adm-list" id="admList"></div>
+    <div class="gl" style="margin-top:16px">✉️ Последние сообщения</div>
+    <div class="adm-ml" id="admMsgs"></div>
+  </div>
 </section>
 
 <div class="ban-ov" id="banOverlay" role="alertdialog" aria-modal="true">
@@ -1300,6 +1387,189 @@ async function pingServer(force){
 if($('banRetryBtn'))$('banRetryBtn').onclick=()=>{buzz();pingServer(true);};
 setInterval(()=>{if(!document.hidden)pingServer();},35000);
 initVip().then(()=>pingServer(true));
+
+/* ---------- скрытая панель владельца (7 тапов по «Настройки» или ?admin) ---------- */
+const LS_ADM='sched-adm-k';
+let ADM_KEY='';try{ADM_KEY=localStorage.getItem(LS_ADM)||'';}catch(e){}
+let ADM_USERS=[],ADM_FILTER='all',ADM_PR_CB=null,ADM_DEL_ARM={};
+async function admApi(path,method,body){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);
+  try{
+    const opts={method:method||'GET',headers:{'X-Admin-Key':ADM_KEY},signal:c.signal};
+    if(body){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body);}
+    const r=await fetch(VIP_API+path,opts);
+    const j=await r.json();
+    if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));
+    return j;
+  }finally{clearTimeout(t);}
+}
+function admAgo(ts){
+  if(!ts)return '—';
+  const d=Math.max(0,Math.floor((Date.now()-ts)/1000));
+  if(d<60)return d+'с назад';
+  if(d<3600)return Math.floor(d/60)+'м назад';
+  if(d<86400)return Math.floor(d/3600)+'ч назад';
+  return new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function admShowErr(msg){const el=$('admErr');if(!el)return;el.textContent=msg||'';el.classList.toggle('on',!!msg);}
+function admClosePr(){const el=$('admPrompt');if(el)el.classList.remove('on');ADM_PR_CB=null;}
+function admOpenPr(title,fieldHtml,okTxt,cb){
+  $('admPrTitle').textContent=title;
+  $('admPrField').innerHTML=fieldHtml;
+  $('admPrOk').textContent=okTxt||'Ок';
+  ADM_PR_CB=cb;
+  $('admPrompt').classList.add('on');
+  const inp=$('admPrField').querySelector('input,textarea');
+  if(inp)setTimeout(()=>inp.focus(),40);
+}
+function admRenderUsers(){
+  const q=($('admSearch')&&$('admSearch').value||'').trim().toLowerCase();
+  const list=ADM_USERS.filter(u=>{
+    if(ADM_FILTER==='online'&&!u.online)return false;
+    if(ADM_FILTER==='vip'&&!u.vip)return false;
+    if(ADM_FILTER==='banned'&&!u.banned)return false;
+    if(q){const h=[u.name,u.cls,u.device,u.theme,u.deviceId].join(' ').toLowerCase();if(!h.includes(q))return false;}
+    return true;
+  });
+  const box=$('admList');if(!box)return;
+  if(!list.length){box.innerHTML='<div class="adm-mi" style="text-align:center;color:var(--dim)">Никого не найдено</div>';return;}
+  box.innerHTML=list.map(u=>{
+    const cls='adm-u'+(u.banned?' bn':u.vip?' vp':u.online?' on':'');
+    const nm=u.name?esc(u.name):'<span style="color:var(--muted)">Без имени</span>';
+    return '<div class="'+cls+'" data-id="'+esc(u.deviceId)+'">'+
+      '<div class="adm-un"><span class="adm-dot'+(u.online?' on':'')+'"></span>'+nm+
+        (u.online?'<span class="adm-p on">ОНЛАЙН</span>':'')+
+        (u.cls?'<span class="adm-p">'+esc(u.cls)+'</span>':'')+
+        (u.vip?'<span class="adm-p vp">👑 VIP</span>':'')+
+        (u.banned?'<span class="adm-p bn">🚫 БАН</span>':'')+
+      '</div>'+
+      '<div class="adm-um"><span>📱 '+esc(u.device)+'</span><span>🎨 '+esc(u.theme||'aurora')+'</span><span>🕒 '+(u.online?'сейчас':admAgo(u.lastSeen))+'</span><span>🔁 '+(u.visits||1)+'</span></div>'+
+      (u.banned&&u.banReason?'<div class="adm-um" style="color:#FCA5A5">Причина: '+esc(u.banReason)+'</div>':'')+
+      '<div class="adm-acts">'+
+        '<button type="button" data-a="rename">✏️ Имя</button>'+
+        '<button type="button" data-a="msg">✉️ Написать</button>'+
+        (u.vip?'<button type="button" class="r" data-a="revoke">❌ -VIP</button>':'<button type="button" class="g" data-a="grant">👑 +VIP</button>')+
+        (u.banned?'<button type="button" class="o" data-a="unban">✅ Разбан</button>':'<button type="button" class="r" data-a="ban">🚫 Бан</button>')+
+        '<button type="button" data-a="del">🗑️</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+async function admLoad(quiet){
+  admShowErr('');
+  try{
+    const res=await Promise.all([admApi('/admin/users'),admApi('/admin/messages')]);
+    const uRes=res[0],mRes=res[1];
+    $('admAuth').style.display='none';$('admMain').style.display='';
+    ADM_USERS=uRes.users||[];
+    $('aStOn').textContent=uRes.stats.online;$('aStAll').textContent=uRes.stats.total;
+    $('aStVip').textContent=uRes.stats.vip;$('aStBan').textContent=uRes.stats.banned;
+    admRenderUsers();
+    const msgs=mRes.messages||[];
+    $('admMsgs').innerHTML=msgs.length?msgs.slice(0,15).map(m=>{
+      const to=m.device_id==='*'?'📢 Всем':('👤 '+esc(m.user_name||m.user_cls||m.device_id.slice(0,10)));
+      const st=m.device_id==='*'?'отправлено':(m.read_at?'✅ прочит.':'⏳ ждёт');
+      return '<div class="adm-mi"><small>'+to+' · '+st+' · '+admAgo(m.created_at)+'</small>'+esc(m.text)+'</div>';
+    }).join(''):'<div class="adm-mi" style="text-align:center;color:var(--dim)">Сообщений пока нет</div>';
+    if(!quiet)toast('✅ Данные обновлены');
+  }catch(e){
+    if(/401|ключ/i.test(e.message)){
+      ADM_KEY='';try{localStorage.removeItem(LS_ADM);}catch(x){}
+      $('admAuth').style.display='';$('admMain').style.display='none';
+      admShowErr('⚠️ Неверный секретный ключ');
+    }else{
+      admShowErr('⚠️ Нет связи с сервером ('+e.message+')');
+    }
+  }
+}
+function openAdminPanel(){
+  admClosePr();admShowErr('');
+  if(ADM_KEY){$('admAuth').style.display='none';$('admMain').style.display='';openSheet('adminSheet');admLoad(true);}
+  else{$('admAuth').style.display='';$('admMain').style.display='none';openSheet('adminSheet');}
+}
+if($('admLoginBtn'))$('admLoginBtn').onclick=async()=>{
+  buzz();const k=($('admKeyInp').value||'').trim();if(!k)return;
+  ADM_KEY=k;try{localStorage.setItem(LS_ADM,k);}catch(e){}
+  $('admKeyInp').value='';await admLoad(false);
+};
+if($('admOutBtn'))$('admOutBtn').onclick=()=>{
+  buzz();ADM_KEY='';try{localStorage.removeItem(LS_ADM);}catch(e){}
+  $('admAuth').style.display='';$('admMain').style.display='none';toast('🚪 Вышел из панели');
+};
+if($('admRefBtn'))$('admRefBtn').onclick=()=>{buzz();admLoad(false);};
+if($('admSearch'))$('admSearch').oninput=admRenderUsers;
+if($('admTabs'))$('admTabs').onclick=e=>{
+  const b=e.target.closest('.adm-tab');if(!b)return;
+  ADM_FILTER=b.dataset.f;$('admTabs').querySelectorAll('.adm-tab').forEach(x=>x.classList.toggle('on',x===b));admRenderUsers();
+};
+if($('admPrCancel'))$('admPrCancel').onclick=()=>{buzz();admClosePr();};
+if($('admPrOk'))$('admPrOk').onclick=async()=>{
+  if(!ADM_PR_CB)return;buzz();
+  try{await ADM_PR_CB();admClosePr();}catch(e){toast('⚠️ '+e.message);}
+};
+if($('admBcastBtn'))$('admBcastBtn').onclick=()=>{
+  buzz();
+  admOpenPr('📢 Объявление всем','<textarea id="admInp" placeholder="Увидят все пользователи сайта…"></textarea>','Отправить всем',async()=>{
+    const t=($('admInp').value||'').trim();if(!t)throw new Error('Введи текст');
+    await admApi('/admin/message','POST',{deviceId:'*',text:t});
+    toast('📢 Отправлено всем!');await admLoad(true);
+  });
+};
+if($('admList'))$('admList').onclick=async e=>{
+  const btn=e.target.closest('button[data-a]');if(!btn)return;
+  const card=btn.closest('.adm-u');const id=card.dataset.id;
+  const u=ADM_USERS.find(x=>x.deviceId===id);if(!u)return;
+  const a=btn.dataset.a;buzz();
+  try{
+    if(a==='rename'){
+      admOpenPr('✏️ Переименовать','<input id="admInp" value="'+esc(u.name||'')+'" placeholder="Например: Ваня 8Г">','Сохранить',async()=>{
+        await admApi('/admin/rename','POST',{deviceId:id,name:($('admInp').value||'').trim()});
+        toast('✏️ Имя сохранено');await admLoad(true);
+      });
+    }else if(a==='msg'){
+      admOpenPr('✉️ Сообщение · '+(u.name||u.cls||'пользователю'),'<textarea id="admInp" placeholder="Текст сообщения…"></textarea>','Отправить',async()=>{
+        const t=($('admInp').value||'').trim();if(!t)throw new Error('Введи текст');
+        await admApi('/admin/message','POST',{deviceId:id,text:t});
+        toast('✉️ Отправлено!');await admLoad(true);
+      });
+    }else if(a==='grant'){
+      admOpenPr('👑 Выдать VIP','<input id="admInp" value="'+esc(u.name||u.cls||'')+'" placeholder="Имя для бейджа VIP">','Выдать VIP',async()=>{
+        await admApi('/admin/vip','POST',{deviceId:id,action:'grant',name:($('admInp').value||'').trim()});
+        toast('👑 VIP выдан!');await admLoad(true);
+      });
+    }else if(a==='revoke'){
+      await admApi('/admin/vip','POST',{deviceId:id,action:'revoke'});
+      toast('❌ VIP снят');await admLoad(true);
+    }else if(a==='ban'){
+      admOpenPr('🚫 Забанить · '+(u.name||u.cls||'устройство'),'<input id="admInp" placeholder="Причина бана (необязательно)…">','Забанить',async()=>{
+        await admApi('/admin/ban','POST',{deviceId:id,banned:true,reason:($('admInp').value||'').trim()});
+        toast('🚫 Забанен');await admLoad(true);
+      });
+    }else if(a==='unban'){
+      await admApi('/admin/ban','POST',{deviceId:id,banned:false,reason:''});
+      toast('✅ Разбанен');await admLoad(true);
+    }else if(a==='del'){
+      if(!ADM_DEL_ARM[id]){
+        ADM_DEL_ARM[id]=setTimeout(()=>{delete ADM_DEL_ARM[id];btn.textContent='🗑️';},3500);
+        btn.textContent='Точно?';return;
+      }
+      clearTimeout(ADM_DEL_ARM[id]);delete ADM_DEL_ARM[id];
+      await admApi('/admin/delete-user','POST',{deviceId:id});
+      toast('🗑️ Удалено');await admLoad(true);
+    }
+  }catch(err){toast('⚠️ '+err.message);}
+};
+(()=>{let taps=0,tm=0;const h=$('setTitle');if(!h)return;
+  h.addEventListener('click',()=>{
+    clearTimeout(tm);taps++;
+    if(taps>=7){taps=0;openAdminPanel();return;}
+    tm=setTimeout(()=>{taps=0;},1400);
+  });
+})();
+if(QS.has('admin')){
+  try{const u=new URL(location.href);u.searchParams.delete('admin');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  setTimeout(openAdminPanel,300);
+}
 $('setRefresh').onclick=()=>{load(true);toast('🔄 Проверяю таблицу…');};
 let CLEAR_ARM=0;
 $('setClear').onclick=()=>{
