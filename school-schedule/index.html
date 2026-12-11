@@ -43,13 +43,15 @@ const THEMES=[
 ];
 const SET_KEY='sched-settings-v1';
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S={theme:'aurora',anim:!REDUCED,fx:!REDUCED,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false,notifMin:5,notifBreak:false,vip:false};
+let S={theme:'aurora',anim:!REDUCED,fx:!REDUCED,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false,notifMin:5,notifBreak:false,vipToken:'',vipOwner:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(SET_KEY)||'{}'));}catch(e){}
+let VIP_OK=false;
 const QS=new URLSearchParams(location.search);
 const QA_THEME=QS.get('theme');
 if(QA_THEME)S.theme=QA_THEME;
 function saveS(){try{localStorage.setItem(SET_KEY,JSON.stringify(S));}catch(e){}}
-function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.vip&&!S.vip)return THEMES[0];return f||THEMES[0];}
+function hasVipFormat(t){return typeof t==='string'&&/^VIP1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);}
+function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.vip&&!VIP_OK&&!hasVipFormat(S.vipToken))return THEMES[0];return f||THEMES[0];}
 let CUR_THEME=THEMES[0];
 function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.classList.toggle('ny',t.id==='newyear');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('noanim',!S.anim);r.classList.toggle('compact',!!S.compact);r.classList.toggle('nobreaks',!S.breaks);r.style.setProperty('--zoom',{s:.92,m:1,l:1.1}[S.size]||1);}
@@ -430,6 +432,11 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
 .vip-btns .btn.gold{color:#2A1600;background:linear-gradient(135deg,#FDE68A,#F59E0B);border:0;box-shadow:0 10px 24px -12px rgba(245,158,11,.75)}
 .vip-btns .btn.sub{background:var(--pill);border:1px solid var(--line);color:var(--text)}
 .vip-note{margin:10px 4px 0;font-size:12px;color:var(--dim);text-align:center;font-weight:600;line-height:1.4}
+.vip-key-box{margin-top:12px;display:flex;gap:8px}
+.vip-key-box input{flex:1;min-width:0;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13.5px;font-weight:600}
+.vip-key-box button{flex:none;padding:11px 14px;border-radius:14px;font-size:13.5px;font-weight:800;background:var(--sel);color:#fff}
+.vip-owner{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);text-align:center;font-size:14px;font-weight:800;color:#FDE68A}
+[data-mode=light] .vip-owner{color:#92400E}
 .thx-wrap{text-align:center;padding:6px 0 4px}
 .thx-vid{width:100%;max-width:300px;max-height:260px;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 14px 32px -16px rgba(0,0,0,.6);display:block;margin:0 auto 14px;background:#000}
 .thx-t{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
@@ -536,13 +543,26 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
   <div class="vip-perks">
     <div><span>✨</span><span>Золотая тема «👑 VIP» (скрыта у обычных пользователей)</span></div>
     <div><span>🌟</span><span>Золотые искры на фоне и золотая корона в шапке</span></div>
-    <div><span>💛</span><span>Прямая поддержка развития расписания</span></div>
+    <div><span>📱</span><span>Можно перенести на второе устройство по VIP-ссылке</span></div>
   </div>
-  <div class="vip-btns" id="vipBtns">
-    <a class="btn gold" id="vipPayLink" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Оплатить 50 ₽ (Ozon Банк / СБП)</a>
-    <button type="button" class="btn sub" id="vipActivateBtn">✅ Я оплатил 50 ₽ — активировать VIP</button>
+  <div id="vipLocked">
+    <div class="vip-btns">
+      <a class="btn gold" id="vipPayLink" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Оплатить 50 ₽ (Ozon Банк / СБП)</a>
+    </div>
+    <div class="vip-key-box">
+      <input type="text" id="vipKeyInput" placeholder="Вставь VIP-ключ или VIP-ссылку…" autocomplete="off" spellcheck="false">
+      <button type="button" id="vipActivateBtn">Ок</button>
+    </div>
+    <p class="vip-note">После перевода 50 ₽ отправь чек автору — получишь персональный VIP-ключ или ссылку для активации.</p>
   </div>
-  <p class="vip-note" id="vipNote">После перевода 50 ₽ вернись сюда и нажми «Активировать VIP» — тема сразу появится в настройках.</p>
+  <div id="vipUnlocked" style="display:none">
+    <div class="vip-owner" id="vipOwnerLabel">👑 VIP активен</div>
+    <div class="vip-btns">
+      <button type="button" class="btn gold" id="vipUseThemeBtn">👑 Включить тему VIP</button>
+      <button type="button" class="btn sub" id="vipShareBtn">🔗 Передать VIP на 2-е устройство</button>
+    </div>
+    <p class="vip-note">Отправь эту ссылку себе на телефон или ПК — VIP активируется автоматически.</p>
+  </div>
 </section>
 
 <section class="sheet" id="thanksSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Спасибо">
@@ -553,7 +573,6 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
     <h4 class="thx-t" id="thxTitle">Спасибо за поддержку! 💛</h4>
     <p class="thx-s" id="thxSub">Очень ценю это — благодаря тебе расписание становится лучше.</p>
     <div class="vip-btns">
-      <button type="button" class="btn gold" id="thxVipBtn" style="display:none">👑 Включить тему VIP (если перевёл 50+ ₽)</button>
       <button type="button" class="btn pri" data-close>Круто!</button>
     </div>
   </div>
@@ -951,7 +970,7 @@ document.querySelectorAll('.sheet').forEach(s=>{let y0=null,dy=0;
 
 /* ---------- settings ---------- */
 function renderThemes(){
-  const opts=[{id:'auto',name:'Авто',e:'🌓'}].concat(THEMES.filter(t=>!t.vip||S.vip));
+  const opts=[{id:'auto',name:'Авто',e:'🌓'}].concat(THEMES.filter(t=>!t.vip||VIP_OK));
   $('themes').innerHTML=opts.map(o=>{const t=themeById(o.id);const light=!t.dark;
     let pv=o.id==='auto'?'<span class="pv" style="background:linear-gradient(135deg,#0A0814 50%,#F1F6FF 50%)"><i style="background:linear-gradient(120deg,#5B47F5,#D9468F,#3B82F6,#8B5CF6)"></i><b class="a"></b><b class="b"></b><span class="pe">'+o.e+'</span></span>'
       :'<span class="pv'+(light?' l':'')+'" style="background:radial-gradient(circle at 20% 110%,'+t.v.b1+',transparent 60%),radial-gradient(circle at 100% 0%,'+t.v.b2+',transparent 55%),'+t.v.bg+'"><i style="background:'+t.v.hero+'"></i><b class="a"></b><b class="b"></b><span class="pe">'+o.e+'</span></span>';
@@ -972,37 +991,97 @@ function syncSwitches(){document.querySelectorAll('[data-set]').forEach(i=>i.che
 document.querySelectorAll('[data-set]').forEach(i=>i.onchange=()=>{S[i.dataset.set]=i.checked;saveS();applyPrefs();buzz();HERO_SIG='';LIST_SIG='';render();startFx();});
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.size=b.dataset.size;saveS();applyPrefs();syncSwitches();buzz();requestAnimationFrame(placeInd);};
 $('setBtn').onclick=$('setBtn2').onclick=()=>{renderThemes();syncSwitches();renderMeta();syncWebNotifUi();syncVipUi();openSheet('settings');};
+const VIP_PUB_JWK={"kty":"EC","crv":"P-256","x":"kNykPQ7wHUHlW59t0D2sMZub78ra3-wpflAhoSxzhKE","y":"_Fu1BI6DIpwjOThabgTglUhmbunXLPEBdzVd7a5SJyM"};
+function b64uDec(s){
+  const pad='='.repeat((4-s.length%4)%4);
+  const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/')+pad);
+  const out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+function extractVipToken(raw){
+  const s=String(raw||'').trim();if(!s)return '';
+  const m=s.match(/VIP1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+  return m?m[0]:'';
+}
+async function verifyVipToken(raw){
+  const token=extractVipToken(raw);
+  if(!token||!window.crypto||!crypto.subtle)return null;
+  const parts=token.split('.');if(parts.length!==3||parts[0]!=='VIP1')return null;
+  try{
+    const key=await crypto.subtle.importKey('jwk',VIP_PUB_JWK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const sig=b64uDec(parts[2]);
+    const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sig,new TextEncoder().encode(parts[1]));
+    if(!ok)return null;
+    const data=JSON.parse(new TextDecoder().decode(b64uDec(parts[1])));
+    return{token,owner:String(data&&data.n||'VIP')};
+  }catch(e){return null;}
+}
 function syncVipUi(){
   const b=$('vipOpenBtn');
-  if(b){b.textContent=S.vip?'👑 VIP активен':'👑 VIP-подписка';b.classList.toggle('on',!!S.vip);}
-  const act=$('vipActivateBtn'),note=$('vipNote');
-  if(act){act.textContent=S.vip?'👑 Включить тему VIP':'✅ Я оплатил 50 ₽ — активировать VIP';}
-  if(note){note.textContent=S.vip?'VIP уже активен! Тема «👑 VIP» доступна в списке тем настроек.':'После перевода 50 ₽ вернись сюда и нажми «Активировать VIP» — тема сразу появится в настройках.';}
+  if(b){b.textContent=VIP_OK?('👑 VIP · '+(S.vipOwner||'активен')):'👑 VIP-подписка';b.classList.toggle('on',!!VIP_OK);}
+  const lk=$('vipLocked'),ul=$('vipUnlocked'),ol=$('vipOwnerLabel');
+  if(lk)lk.style.display=VIP_OK?'none':'';
+  if(ul)ul.style.display=VIP_OK?'':'none';
+  if(ol)ol.textContent='👑 VIP активен'+(S.vipOwner?' · '+S.vipOwner:'');
 }
-function openThanks(mode){
-  const isVip=mode==='vip';
-  $('thxHead').textContent=isVip?'VIP активирован!':'Спасибо!';
-  $('thxTitle').textContent=isVip?'Добро пожаловать в VIP! 👑':'Спасибо за поддержку! 💛';
-  $('thxSub').textContent=isVip?'Золотая тема «👑 VIP» включена и добавлена в настройки.':'Очень ценю твою поддержку — благодаря тебе расписание становится лучше!';
-  const tv=$('thxVipBtn');
-  if(tv)tv.style.display=(!isVip&&!S.vip)?'inline-flex':'none';
+let THX_T=0;
+function openThanks(){
+  clearTimeout(THX_T);
+  $('thxHead').textContent='VIP активирован!';
+  $('thxTitle').textContent='Добро пожаловать в VIP! 👑';
+  $('thxSub').textContent=(S.vipOwner?S.vipOwner+', золотая':'Золотая')+' тема «👑 VIP» включена и добавлена в настройки.';
   openSheet('thanksSheet');
   const vid=$('thxVid');
   if(vid){try{vid.currentTime=0;vid.play().catch(()=>{});}catch(e){}}
   setTimeout(()=>{confetti(innerWidth/2,innerHeight*.35,120);},220);
+  THX_T=setTimeout(()=>{if(OPEN===$('thanksSheet'))closeSheet();},5000);
 }
-function activateVip(){
-  buzz();
-  S.vip=true;S.theme='vip';saveS();
+async function activateVipToken(raw,showGif){
+  const res=await verifyVipToken(raw);
+  if(!res){toast('⚠️ Неверный VIP-ключ');return false;}
+  const isNew=S.vipToken!==res.token||!VIP_OK;
+  VIP_OK=true;S.vipToken=res.token;S.vipOwner=res.owner;S.theme='vip';saveS();
   applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
-  openThanks('vip');
+  if(showGif&&isNew)openThanks();
+  else toast('👑 VIP активирован · '+res.owner);
+  return true;
+}
+async function initVip(){
+  const urlTok=QS.get('vip');
+  if(urlTok){
+    try{const u=new URL(location.href);u.searchParams.delete('vip');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+    const ok=await activateVipToken(urlTok,true);
+    if(ok)return;
+  }
+  if(S.vipToken){
+    const res=await verifyVipToken(S.vipToken);
+    if(res){VIP_OK=true;S.vipOwner=res.owner;syncVipUi();renderThemes();}
+    else{
+      VIP_OK=false;S.vipToken='';S.vipOwner='';
+      if(S.theme==='vip')S.theme='aurora';
+      saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
+    }
+  }else{syncVipUi();}
 }
 if($('vipOpenBtn'))$('vipOpenBtn').onclick=()=>{buzz();syncVipUi();openSheet('vipSheet');};
-if($('vipPayLink'))$('vipPayLink').onclick=()=>{buzz();toast('💳 После перевода вернись и нажми «Активировать VIP»');};
-if($('vipActivateBtn'))$('vipActivateBtn').onclick=()=>activateVip();
-if($('thxVipBtn'))$('thxVipBtn').onclick=()=>activateVip();
-if($('donateBtn'))$('donateBtn').onclick=()=>{buzz();setTimeout(()=>openThanks('donate'),350);};
-syncVipUi();
+if($('vipPayLink'))$('vipPayLink').onclick=()=>{buzz();toast('💳 После перевода отправь чек автору за VIP-ключом');};
+if($('vipActivateBtn'))$('vipActivateBtn').onclick=async()=>{
+  buzz();const inp=$('vipKeyInput');if(!inp)return;
+  const ok=await activateVipToken(inp.value,true);
+  if(ok)inp.value='';
+};
+if($('vipUseThemeBtn'))$('vipUseThemeBtn').onclick=()=>{
+  if(!VIP_OK)return;buzz();S.theme='vip';saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();closeSheet();toast('👑 Тема VIP включена');
+};
+if($('vipShareBtn'))$('vipShareBtn').onclick=async()=>{
+  if(!VIP_OK||!S.vipToken)return;buzz();
+  const base=location.origin+location.pathname;
+  const link=base+'?vip='+encodeURIComponent(S.vipToken);
+  try{if(navigator.share){await navigator.share({title:'VIP-подписка Расписание',text:'Моя VIP-подписка для второго устройства:',url:link});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(link);toast('🔗 VIP-ссылка скопирована!');}catch(e){toast('Не удалось скопировать ссылку');}
+};
+initVip();
 $('setRefresh').onclick=()=>{load(true);toast('🔄 Проверяю таблицу…');};
 let CLEAR_ARM=0;
 $('setClear').onclick=()=>{
