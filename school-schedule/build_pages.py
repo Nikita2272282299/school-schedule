@@ -8,7 +8,8 @@ PUBLIC = ('index.html', 'config.js', 'offline-data.js', 'sheet-data.json', 'ai-s
           'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
           'assets/fonts/manrope-cyrillic-400-800-normal.woff2',
           'assets/fonts/manrope-latin-400-800-normal.woff2',
-          'assets/vip-thanks.mp4')
+          'assets/vip-thanks.mp4',
+          'assets/nalim-card.jpg')
 BASE = Path(__file__).resolve().parent
 OUT = BASE / 'pages-dist'
 
