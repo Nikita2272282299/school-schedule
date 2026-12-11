@@ -43,7 +43,7 @@ const THEMES=[
 ];
 const SET_KEY='sched-settings-v1';
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S={theme:'aurora',anim:!REDUCED,fx:!REDUCED,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false,notifMin:5,notifBreak:false,vipToken:'',vipOwner:''};
+let S={theme:'aurora',anim:true,fx:true,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false,notifMin:5,notifBreak:false,vipToken:'',vipId:'',vipSession:'',vipOwner:'',vipPendingOrder:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(SET_KEY)||'{}'));}catch(e){}
 let VIP_OK=false;
 const QS=new URLSearchParams(location.search);
@@ -51,7 +51,8 @@ const QA_THEME=QS.get('theme');
 if(QA_THEME)S.theme=QA_THEME;
 function saveS(){try{localStorage.setItem(SET_KEY,JSON.stringify(S));}catch(e){}}
 function hasVipFormat(t){return typeof t==='string'&&/^VIP1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);}
-function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.vip&&!VIP_OK&&!hasVipFormat(S.vipToken))return THEMES[0];return f||THEMES[0];}
+function hasVipLocal(){return !!(VIP_OK||(S.vipId&&S.vipSession)||hasVipFormat(S.vipToken));}
+function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.vip&&!hasVipLocal())return THEMES[0];return f||THEMES[0];}
 let CUR_THEME=THEMES[0];
 function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('noanim',!S.anim);r.classList.toggle('compact',!!S.compact);r.classList.toggle('nobreaks',!S.breaks);r.style.setProperty('--zoom',{s:.92,m:1,l:1.1}[S.size]||1);}
@@ -572,22 +573,22 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
     <div><span>📱</span><span>Можно перенести на второе устройство по VIP-ссылке</span></div>
   </div>
   <div id="vipLocked">
-    <div class="vip-btns">
-      <a class="btn gold" id="vipPayLink" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Оплатить 50 ₽ (Ozon Банк / СБП)</a>
-    </div>
     <div class="vip-key-box">
-      <input type="text" id="vipKeyInput" placeholder="Вставь VIP-ключ или VIP-ссылку…" autocomplete="off" spellcheck="false">
-      <button type="button" id="vipActivateBtn">Ок</button>
+      <input type="text" id="vipNameInput" placeholder="Имя или класс (для значка 👑 VIP)…" maxlength="28" autocomplete="off">
     </div>
-    <p class="vip-note">После перевода 50 ₽ отправь чек автору — получишь персональный VIP-ключ или ссылку для активации.</p>
+    <div class="vip-btns">
+      <button type="button" class="btn gold" id="vipPayBtn">💳 Оплатить 50 ₽ (карта / ЮMoney)</button>
+      <button type="button" class="btn sub" id="vipCheckBtn" style="display:none">🔄 Проверить оплату</button>
+    </div>
+    <p class="vip-note" id="vipPayStatus">Оплата 50 ₽ проверяется автоматически — сразу после перевода VIP включится сам.</p>
   </div>
   <div id="vipUnlocked" style="display:none">
     <div class="vip-owner" id="vipOwnerLabel">👑 VIP активен</div>
     <div class="vip-btns">
       <button type="button" class="btn gold" id="vipUseThemeBtn">👑 Включить тему VIP</button>
-      <button type="button" class="btn sub" id="vipShareBtn">🔗 Передать VIP на 2-е устройство</button>
+      <button type="button" class="btn sub" id="vipShareBtn">🔗 Перенести VIP на 2-е устройство (1 раз)</button>
     </div>
-    <p class="vip-note">Отправь эту ссылку себе на телефон или ПК — VIP активируется автоматически.</p>
+    <p class="vip-note">Одноразовая ссылка действует 15 минут. После переноса на новое устройство на этом VIP отключится.</p>
   </div>
 </section>
 
@@ -1018,6 +1019,25 @@ function syncSwitches(){document.querySelectorAll('[data-set]').forEach(i=>i.che
 document.querySelectorAll('[data-set]').forEach(i=>i.onchange=()=>{S[i.dataset.set]=i.checked;saveS();applyPrefs();buzz();HERO_SIG='';LIST_SIG='';render();startFx();});
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.size=b.dataset.size;saveS();applyPrefs();syncSwitches();buzz();requestAnimationFrame(placeInd);};
 $('setBtn').onclick=$('setBtn2').onclick=()=>{renderThemes();syncSwitches();renderMeta();syncWebNotifUi();syncVipUi();openSheet('settings');};
+const VIP_API='https://school-schedule-vip.nikitapazdnikov29-d7e.workers.dev';
+const LS_DEV='sched-dev-v1';
+function getDeviceId(){
+  let id='';try{id=localStorage.getItem(LS_DEV)||'';}catch(e){}
+  if(id&&id.length>=16)return id;
+  const b=new Uint8Array(16);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);
+  else for(let i=0;i<16;i++)b[i]=Math.floor(Math.random()*256);
+  id='d_';for(let i=0;i<16;i++)id+=b[i].toString(16).padStart(2,'0');
+  try{localStorage.setItem(LS_DEV,id);}catch(e){}
+  return id;
+}
+async function vipPost(path,data){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);
+  try{
+    const r=await fetch(VIP_API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data||{}),signal:c.signal});
+    return await r.json();
+  }finally{clearTimeout(t);}
+}
 const VIP_PUB_JWK={"kty":"EC","crv":"P-256","x":"kNykPQ7wHUHlW59t0D2sMZub78ra3-wpflAhoSxzhKE","y":"_Fu1BI6DIpwjOThabgTglUhmbunXLPEBdzVd7a5SJyM"};
 function b64uDec(s){
   const pad='='.repeat((4-s.length%4)%4);
@@ -1044,19 +1064,27 @@ async function verifyVipToken(raw){
     return{token,owner:String(data&&data.n||'VIP')};
   }catch(e){return null;}
 }
+function revokeVip(msg){
+  VIP_OK=false;S.vipId='';S.vipSession='';S.vipToken='';S.vipOwner='';
+  if(S.theme==='vip')S.theme='aurora';
+  saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
+  if(msg)toast(msg);
+}
 function syncVipUi(){
   const b=$('vipOpenBtn'),bt=$('vipBtnTitle'),bs=$('vipBtnSub'),bg=$('vipBtnGo'),vt=$('vipTag');
   if(b)b.classList.toggle('on',!!VIP_OK);
   if(bt)bt.textContent=VIP_OK?('VIP активен · '+(S.vipOwner||'👑')):'VIP-подписка · 50 ₽';
-  if(bs)bs.textContent=VIP_OK?'Передать подписку на 2-е устройство по ссылке':'Открывает эксклюзивную золотую тему «VIP»';
+  if(bs)bs.textContent=VIP_OK?'Перенести подписку на 2-е устройство (1 раз)':'Открывает эксклюзивную золотую тему «VIP»';
   if(bg)bg.textContent=VIP_OK?'✓':'→';
   if(vt)vt.textContent='👑 VIP'+(S.vipOwner?' · '+S.vipOwner:'');
-  const lk=$('vipLocked'),ul=$('vipUnlocked'),ol=$('vipOwnerLabel');
+  const lk=$('vipLocked'),ul=$('vipUnlocked'),ol=$('vipOwnerLabel'),cb=$('vipCheckBtn'),sh=$('vipShareBtn');
   if(lk)lk.style.display=VIP_OK?'none':'';
   if(ul)ul.style.display=VIP_OK?'':'none';
   if(ol)ol.textContent='👑 VIP активен'+(S.vipOwner?' · '+S.vipOwner:'');
+  if(cb)cb.style.display=(!VIP_OK&&S.vipPendingOrder)?'':'none';
+  if(sh)sh.style.display=(VIP_OK&&S.vipId&&S.vipSession)?'':'none';
 }
-let THX_T=0;
+let THX_T=0,VIP_POLL=0;
 function openThanks(){
   clearTimeout(THX_T);
   $('thxHead').textContent='VIP активирован!';
@@ -1068,50 +1096,131 @@ function openThanks(){
   setTimeout(()=>{confetti(innerWidth/2,innerHeight*.35,120);},220);
   THX_T=setTimeout(()=>{if(OPEN===$('thanksSheet'))closeSheet();},5000);
 }
-async function activateVipToken(raw,showGif){
-  const res=await verifyVipToken(raw);
-  if(!res){toast('⚠️ Неверный VIP-ключ');return false;}
-  const isNew=S.vipToken!==res.token||!VIP_OK;
-  VIP_OK=true;S.vipToken=res.token;S.vipOwner=res.owner;S.theme='vip';saveS();
+function enablePaidVip(vipId,sessionToken,owner,showGif){
+  clearInterval(VIP_POLL);VIP_POLL=0;
+  VIP_OK=true;S.vipId=vipId;S.vipSession=sessionToken;S.vipOwner=owner||'VIP';S.vipPendingOrder='';S.theme='vip';saveS();
   applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
-  if(showGif&&isNew)openThanks();
-  else toast('👑 VIP активирован · '+res.owner);
-  return true;
+  if(showGif)openThanks();
+  else toast('👑 VIP активирован · '+S.vipOwner);
+}
+async function checkPendingOrder(orderId,quiet){
+  const oid=orderId||S.vipPendingOrder;if(!oid)return false;
+  try{
+    const res=await vipPost('/api/check-order',{orderId:oid,deviceId:getDeviceId()});
+    if(res&&res.paid&&res.vipId&&res.sessionToken){
+      enablePaidVip(res.vipId,res.sessionToken,res.owner,true);
+      return true;
+    }
+    if(res&&res.notFound){S.vipPendingOrder='';saveS();syncVipUi();}
+    if(!quiet){
+      const st=$('vipPayStatus');
+      if(st)st.textContent=res&&res.error?('⚠️ '+res.error):'⏳ Оплата ещё не поступила — подожди 5–10 сек и проверь снова.';
+    }
+  }catch(e){if(!quiet)toast('📡 Нет связи с сервером проверки');}
+  return false;
+}
+function startOrderPoll(){
+  clearInterval(VIP_POLL);
+  let tries=0;
+  VIP_POLL=setInterval(async()=>{
+    if(++tries>60||VIP_OK||!S.vipPendingOrder){clearInterval(VIP_POLL);VIP_POLL=0;return;}
+    await checkPendingOrder(S.vipPendingOrder,true);
+  },4000);
 }
 async function initVip(){
+  const cleanUrlParam=name=>{try{const u=new URL(location.href);u.searchParams.delete(name);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}};
+  // 1. One-time transfer link (?vip_tr=...)
+  const trCode=QS.get('vip_tr');
+  if(trCode){
+    cleanUrlParam('vip_tr');
+    try{
+      const res=await vipPost('/api/transfer/claim',{code:trCode,deviceId:getDeviceId()});
+      if(res&&res.ok&&res.vipId&&res.sessionToken){enablePaidVip(res.vipId,res.sessionToken,res.owner,true);return;}
+      toast('⚠️ '+(res&&res.error||'Ссылка уже использована или истекла'));
+    }catch(e){toast('📡 Не удалось проверить VIP-ссылку');}
+  }
+  // 2. Return from YooMoney payment (?vip_order=...)
+  const retOrder=QS.get('vip_order');
+  if(retOrder){
+    cleanUrlParam('vip_order');
+    S.vipPendingOrder=retOrder;saveS();
+    const paid=await checkPendingOrder(retOrder,true);
+    if(paid)return;
+    startOrderPoll();
+  }
+  // 3. Owner signed ECDSA key (?vip=VIP1...)
   const urlTok=QS.get('vip');
   if(urlTok){
-    try{const u=new URL(location.href);u.searchParams.delete('vip');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
-    const ok=await activateVipToken(urlTok,true);
-    if(ok)return;
+    cleanUrlParam('vip');
+    const res=await verifyVipToken(urlTok);
+    if(res){
+      const isNew=S.vipToken!==res.token||!VIP_OK;
+      VIP_OK=true;S.vipToken=res.token;S.vipOwner=res.owner;S.theme='vip';saveS();
+      applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
+      if(isNew)openThanks();
+      return;
+    }
+    toast('⚠️ Неверный VIP-ключ');
   }
+  // 4. Verify stored paid single-device VIP session against server
+  if(S.vipId&&S.vipSession){
+    VIP_OK=true;syncVipUi();renderThemes();
+    try{
+      const res=await vipPost('/api/verify',{vipId:S.vipId,sessionToken:S.vipSession,deviceId:getDeviceId()});
+      if(res&&res.ok&&res.valid){if(res.owner&&res.owner!==S.vipOwner){S.vipOwner=res.owner;saveS();syncVipUi();}}
+      else if(res&&res.ok&&res.valid===false){revokeVip('🔒 VIP перенесён на другое устройство');}
+    }catch(e){}
+    return;
+  }
+  // 5. Verify stored owner ECDSA token
   if(S.vipToken){
     const res=await verifyVipToken(S.vipToken);
     if(res){VIP_OK=true;S.vipOwner=res.owner;syncVipUi();renderThemes();}
-    else{
-      VIP_OK=false;S.vipToken='';S.vipOwner='';
-      if(S.theme==='vip')S.theme='aurora';
-      saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
-    }
-  }else{syncVipUi();}
+    else revokeVip();
+    return;
+  }
+  syncVipUi();
+  if(S.vipPendingOrder)startOrderPoll();
 }
 if($('vipOpenBtn'))$('vipOpenBtn').onclick=()=>{buzz();syncVipUi();openSheet('vipSheet');};
-if($('vipPayLink'))$('vipPayLink').onclick=()=>{buzz();toast('💳 После перевода отправь чек автору за VIP-ключом');};
-if($('vipActivateBtn'))$('vipActivateBtn').onclick=async()=>{
-  buzz();const inp=$('vipKeyInput');if(!inp)return;
-  const ok=await activateVipToken(inp.value,true);
-  if(ok)inp.value='';
+if($('vipPayBtn'))$('vipPayBtn').onclick=async()=>{
+  buzz();
+  const btn=$('vipPayBtn'),st=$('vipPayStatus'),inp=$('vipNameInput');
+  const name=(inp&&inp.value||'').trim()||CLS;
+  btn.disabled=true;btn.textContent='⏳ Создаём платёж…';
+  try{
+    const res=await vipPost('/api/order',{deviceId:getDeviceId(),name});
+    if(!res||!res.ok||!res.payUrl)throw new Error(res&&res.error||'Ошибка');
+    S.vipPendingOrder=res.orderId;saveS();syncVipUi();
+    if(st)st.textContent='⏳ Ждём оплату 50 ₽… После оплаты вернись сюда — VIP включится автоматически!';
+    startOrderPoll();
+    window.open(res.payUrl,'_blank','noopener');
+  }catch(e){
+    toast('⚠️ Не удалось создать платёж, попробуй ещё раз');
+  }finally{
+    btn.disabled=false;btn.textContent='💳 Оплатить 50 ₽ (карта / ЮMoney)';
+  }
 };
+if($('vipCheckBtn'))$('vipCheckBtn').onclick=async()=>{buzz();await checkPendingOrder(S.vipPendingOrder,false);};
 if($('vipUseThemeBtn'))$('vipUseThemeBtn').onclick=()=>{
   if(!VIP_OK)return;buzz();S.theme='vip';saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();closeSheet();toast('👑 Тема VIP включена');
 };
 if($('vipShareBtn'))$('vipShareBtn').onclick=async()=>{
-  if(!VIP_OK||!S.vipToken)return;buzz();
-  const base=location.origin+location.pathname;
-  const link=base+'?vip='+encodeURIComponent(S.vipToken);
-  try{if(navigator.share){await navigator.share({title:'VIP-подписка Расписание',text:'Моя VIP-подписка для второго устройства:',url:link});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(link);toast('🔗 VIP-ссылка скопирована!');}catch(e){toast('Не удалось скопировать ссылку');}
+  if(!VIP_OK||!S.vipId||!S.vipSession)return;buzz();
+  const btn=$('vipShareBtn');btn.disabled=true;btn.textContent='⏳ Создаём одноразовую ссылку…';
+  try{
+    const res=await vipPost('/api/transfer/create',{vipId:S.vipId,sessionToken:S.vipSession,deviceId:getDeviceId()});
+    if(!res||!res.ok||!res.link)throw new Error(res&&res.error||'Ошибка');
+    try{if(navigator.share){await navigator.share({title:'Перенос VIP-подписки',text:'Одноразовая ссылка для переноса VIP (15 мин):',url:res.link});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    await navigator.clipboard.writeText(res.link);
+    toast('🔗 Одноразовая VIP-ссылка скопирована (15 мин)');
+  }catch(e){
+    toast('⚠️ Не удалось создать ссылку переноса');
+  }finally{
+    btn.disabled=false;btn.textContent='🔗 Перенести VIP на 2-е устройство (1 раз)';
+  }
 };
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!VIP_OK&&S.vipPendingOrder)checkPendingOrder(S.vipPendingOrder,true);});
 initVip();
 $('setRefresh').onclick=()=>{load(true);toast('🔄 Проверяю таблицу…');};
 let CLEAR_ARM=0;
