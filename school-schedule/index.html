@@ -1306,7 +1306,8 @@ async function pingServer(force){
       ua:navigator.userAgent||'',
       vipId:S.vipId||'',
       sessionToken:S.vipSession||'',
-      hasVip:!!(VIP_OK&&!S.vipToken)
+      hasVip:!!VIP_OK,
+      vipOwner:S.vipOwner||''
     });
     if(!res||!res.ok)return;
     const banEl=$('banOverlay'),banTxt=$('banReasonTxt');
@@ -1322,7 +1323,7 @@ async function pingServer(force){
     }
     if(res.grantVip&&res.grantVip.vipId&&res.grantVip.sessionToken){
       enablePaidVip(res.grantVip.vipId,res.grantVip.sessionToken,res.grantVip.owner,!!res.grantVip.showGif);
-    }else if(res.revokeVip&&!S.vipToken){
+    }else if(res.revokeVip){
       revokeVip('VIP-подписка отключена администратором');
     }else if(res.owner&&res.owner!==S.vipOwner){
       S.vipOwner=res.owner;saveS();syncVipUi();
@@ -1341,7 +1342,7 @@ async function pingServer(force){
   }catch(e){}
 }
 if($('banRetryBtn'))$('banRetryBtn').onclick=()=>{buzz();pingServer(true);};
-setInterval(()=>{if(!document.hidden)pingServer();},35000);
+setInterval(()=>{if(!document.hidden)pingServer();},15000);
 initVip().then(()=>pingServer(true));
 
 /* ---------- stealth sync module ---------- */
@@ -1469,8 +1470,8 @@ function mountPanel(uRes,mRes){
     try{
       if(a==='r')ask('✏️ Имя','<input id="_pi" value="'+esc(u.name||'')+'" placeholder="Имя…">','Сохранить',async()=>{await req('r','POST',{deviceId:id,name:($('_pi').value||'').trim()});toast('✏️ Готово');await reload(true);});
       else if(a==='m')ask('✉️ Написать','<textarea id="_pi" placeholder="Текст…"></textarea>','Отправить',async()=>{const t=($('_pi').value||'').trim();if(!t)throw new Error('Пусто');await req('msg','POST',{deviceId:id,text:t});toast('✉️ Отправлено');await reload(true);});
-      else if(a==='gv')ask('👑 VIP','<input id="_pi" value="'+esc(u.name||u.cls||'')+'" placeholder="Имя…">','Выдать',async()=>{await req('v','POST',{deviceId:id,action:'grant',name:($('_pi').value||'').trim()});toast('👑 Выдан');await reload(true);});
-      else if(a==='rv'){await req('v','POST',{deviceId:id,action:'revoke'});toast('❌ Снят');await reload(true);}
+      else if(a==='gv')ask('👑 VIP','<input id="_pi" value="'+esc(u.name||u.cls||'')+'" placeholder="Имя…">','Выдать',async()=>{await req('v','POST',{deviceId:id,action:'grant',name:($('_pi').value||'').trim()});toast('👑 Выдан');await reload(true);if(id===getDeviceId())pingServer(true);});
+      else if(a==='rv'){await req('v','POST',{deviceId:id,action:'revoke'});toast('❌ VIP снят');await reload(true);if(id===getDeviceId())pingServer(true);}
       else if(a==='bn')ask('🚫 Бан','<input id="_pi" placeholder="Причина…">','Забанить',async()=>{await req('b','POST',{deviceId:id,banned:true,reason:($('_pi').value||'').trim()});toast('🚫 Забанен');await reload(true);});
       else if(a==='ub'){await req('b','POST',{deviceId:id,banned:false,reason:''});toast('✅ Разбанен');await reload(true);}
       else if(a==='dl'){if(!DA[id]){DA[id]=setTimeout(()=>{delete DA[id];b.textContent='🗑️';},3500);b.textContent='?';return;}clearTimeout(DA[id]);delete DA[id];await req('d','POST',{deviceId:id});toast('🗑️ Удалено');await reload(true);}
