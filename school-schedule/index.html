@@ -36,11 +36,13 @@ const THEMES=[
   v:{orb:'rgba(255,228,241,.45)',acc:'#FFF1A8',live:'#EC4899',bg:'#FFF3F7',b1:'#FBCFE8',b2:'#FDE68A',b3:'#E9D5FF',text:'#3A1C2B',muted:'rgba(58,28,43,.66)',dim:'rgba(58,28,43,.44)',hero:'linear-gradient(120deg,#E64A9A,#D6336C,#E8590C,#DB2777,#E64A9A)',glow:'rgba(236,72,153,.5)',sel:'linear-gradient(150deg,#F472B6,#DB2777)',title:'linear-gradient(90deg,#9D174D,#DB2777,#EA580C,#BE185D,#9D174D)',tag:'linear-gradient(90deg,#FBCFE8,#FED7AA)'}},
  {id:'ice',tg:['❄️','⛄','🌨️','🌙'],name:'Лёд',e:'❄️',dark:0,fx:'snow',fxc:'#93C5FD',conf:['#60A5FA','#6366F1','#A855F7','#22D3EE','#FBBF24'],
   v:{orb:'rgba(224,242,254,.50)',acc:'#E0F2FE',live:'#3B82F6',bg:'#F1F6FF',b1:'#BFDBFE',b2:'#C7D2FE',b3:'#A5F3FC',text:'#0F1B33',muted:'rgba(15,27,51,.64)',dim:'rgba(15,27,51,.42)',hero:'linear-gradient(120deg,#3B82F6,#6366F1,#8B5CF6,#2563EB,#3B82F6)',glow:'rgba(99,102,241,.5)',sel:'linear-gradient(150deg,#60A5FA,#6366F1)',title:'linear-gradient(90deg,#1E3A8A,#4F46E5,#7C3AED,#2563EB,#1E3A8A)',tag:'linear-gradient(90deg,#BFDBFE,#DDD6FE)'}},
- {id:'newyear',tg:['🎄','🎁','✨','🌟'],name:'Новый год',e:'🎄',dark:1,wide:1,fx:'ny',fxc:'#FFFFFF',fxc2:'#FFD166',conf:['#EF4444','#FFD166','#22C55E','#FFFFFF','#F59E0B'],
+ {id:'graphite',tg:['🖤','⚡','🌑','🌙'],name:'Графит',e:'🖤',dark:1,fx:'graphite',fxc:'#E5E7EB',fxc2:'#9CA3AF',conf:['#FFFFFF','#D1D5DB','#9CA3AF','#6B7280','#F3F4F6'],
+  v:{orb:'rgba(229,231,235,.28)',acc:'#E5E7EB',live:'#D1D5DB',bg:'#070709',b1:'#27272A',b2:'#3F3F46',b3:'#18181B',bo:'.45',hero:'linear-gradient(125deg,#18181B,#27272A,#3F3F46,#1F2024,#111114)',glow:'rgba(229,231,235,.32)',sel:'linear-gradient(150deg,#E5E7EB,#9CA3AF)',title:'linear-gradient(90deg,#FFFFFF,#D4D4D8,#A1A1AA,#F4F4F5,#FFFFFF)',tag:'linear-gradient(90deg,#F4F4F5,#D4D4D8)',tagtext:'#09090B'}},
+ {id:'newyear',tg:['🎄','🎁','✨','🌟'],name:'Новый год',e:'🎄',dark:1,fx:'ny',fxc:'#FFFFFF',fxc2:'#FFD166',conf:['#EF4444','#FFD166','#22C55E','#FFFFFF','#F59E0B'],
   v:{orb:'rgba(255,209,102,.38)',acc:'#FFD166',live:'#FFD166',bg:'#06100C',b1:'#B91C1C',b2:'#15803D',b3:'#D4A017',bo:'.5',hero:'linear-gradient(120deg,#B91C1C,#DC2626,#9F1239,#14532D,#166534,#B91C1C)',glow:'rgba(220,38,38,.6)',sel:'linear-gradient(150deg,#EF4444,#B91C1C)',title:'linear-gradient(90deg,#FFFFFF,#FFE8A3,#FFD166,#FFFFFF,#FCA5A5,#FFFFFF)',tag:'linear-gradient(90deg,#FFD166,#F59E0B)',tagtext:'#3A1A00'}},
- {id:'vip',tg:['👑','✨','🥂','🌙'],name:'VIP',e:'👑',dark:1,vip:1,wide:1,fx:'vip',fxc:'#F6D365',fxc2:'#FFF6D6',conf:['#FDE68A','#D4A034','#FFF8DC','#F59E0B','#FFFFFF'],
+ {id:'vip',tg:['👑','✨','🥂','🌙'],name:'VIP',e:'👑',dark:1,vip:1,fx:'vip',fxc:'#F6D365',fxc2:'#FFF6D6',conf:['#FDE68A','#D4A034','#FFF8DC','#F59E0B','#FFFFFF'],
   v:{orb:'rgba(253,230,138,.36)',acc:'#FDE68A',live:'#F5C451',bg:'#07060A',b1:'#9A6B16',b2:'#C8962E',b3:'#4A2C0A',bo:'.36',hero:'linear-gradient(125deg,#181209,#3D2B10,#7C5518,#B78328,#5A3B0E,#1A1309)',glow:'rgba(245,196,81,.65)',sel:'linear-gradient(135deg,#F6D365,#C9932B)',title:'linear-gradient(90deg,#FFFDF5,#FDE68A,#D4A034,#FFF8DC,#F5C451,#FFFDF5)',tag:'linear-gradient(90deg,#FDE68A,#E2AD3B)',tagtext:'#1D1202'}},
- {id:'mega',tg:['🐟','🎣','🏆','🌊'],name:'Налим',e:'🐟',dark:1,mega:1,wide:1,fx:'mega',fxc:'#7DD3FC',fxc2:'#38BDF8',conf:['#38BDF8','#60A5FA','#22D3EE','#93C5FD','#FFFFFF'],
+ {id:'mega',tg:['🐟','🎣','🏆','🌊'],name:'Налим',e:'🐟',dark:1,mega:1,fx:'mega',fxc:'#7DD3FC',fxc2:'#38BDF8',conf:['#38BDF8','#60A5FA','#22D3EE','#93C5FD','#FFFFFF'],
   v:{orb:'rgba(56,189,248,.36)',acc:'#7DD3FC',live:'#38BDF8',bg:'#040F1C',sheet:'rgba(6,17,30,.975)',b1:'#0369A1',b2:'#1D4ED8',b3:'#0E7490',bo:'.22',hero:'linear-gradient(125deg,rgba(6,24,44,.82),rgba(14,74,122,.72),rgba(37,99,235,.68),rgba(4,16,32,.84))',glow:'rgba(56,189,248,.6)',sel:'linear-gradient(135deg,#38BDF8,#2563EB)',title:'linear-gradient(90deg,#FFFFFF,#BAE6FD,#38BDF8,#93C5FD,#FFFFFF)',tag:'linear-gradient(90deg,#7DD3FC,#38BDF8)',tagtext:'#041C32'}}
 ];
 const SET_KEY='sched-settings-v1';
@@ -58,7 +60,7 @@ function hasMegaLocal(){return !!(hasVipLocal()&&(+S.megaUntil||0)>Date.now());}
 function isMegaActive(){return !!(VIP_OK&&MEGA_OK&&(+S.megaUntil||0)>Date.now());}
 function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.mega&&!hasMegaLocal())return THEMES[0];if(f&&f.vip&&!hasVipLocal())return THEMES[0];return f||THEMES[0];}
 let CUR_THEME=THEMES[0];
-function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.classList.toggle('mega',t.id==='mega');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);const mv=document.getElementById('megaBg'),mvb=document.getElementById('megaBgBlur');if(mv){if(t.id==='mega'){try{mv.play().catch(()=>{});if(mvb&&innerWidth>=600)mvb.play().catch(()=>{});}catch(e){}}else{try{mv.pause();if(mvb)mvb.pause();}catch(e){}}}if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
+function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.classList.toggle('mega',t.id==='mega');r.classList.toggle('grf',t.id==='graphite');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);const mv=document.getElementById('megaBg'),mvb=document.getElementById('megaBgBlur');if(mv){if(t.id==='mega'){try{mv.play().catch(()=>{});if(mvb&&innerWidth>=600)mvb.play().catch(()=>{});}catch(e){}}else{try{mv.pause();if(mvb)mvb.pause();}catch(e){}}}if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('noanim',!S.anim);r.classList.toggle('compact',!!S.compact);r.classList.toggle('nobreaks',!S.breaks);r.classList.toggle('mega-trans',S.megaOpaque===false);r.style.setProperty('--zoom',{s:.92,m:1,l:1.1}[S.size]||1);}
 applyTheme();applyPrefs();
 </script>
@@ -334,10 +336,20 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!importan
 .dt-raw small,.dt-box.wide small{display:block;margin-bottom:6px}
 .dt-box.wide{margin-top:10px}
 
-/* ---------- New Year ---------- */
+/* ---------- New Year & Packed Themes ---------- */
 .themes{grid-template-columns:repeat(6,1fr)}
 .th{grid-column:span 2}
+.th.half{grid-column:span 3}
 .th.wide{grid-column:2 / span 4}
+.themes.packed{gap:7px}
+.themes.packed .th{padding:5px 5px 7px;gap:5px;border-radius:16px}
+.themes.packed .pv{height:58px;border-radius:12px}
+.themes.packed .pv i{top:6px;left:6px;right:6px;height:19px;border-radius:7px}
+.themes.packed .pv b.a{top:30px;right:18px;height:8px}.themes.packed .pv b.b{top:42px;right:30px;height:8px}
+.themes.packed .pv .pe{font-size:15px;right:5px;bottom:3px}
+.themes.packed .tn{font-size:12px}
+.grf .wd.sel,.grf .btn.pri{color:#09090B;font-weight:800}
+.grf .wd.sel small,.grf .wd.sel i{color:rgba(9,9,11,.72)}
 .th.wide .pv{height:84px}
 .th.wide .pv i{top:20px;left:10px;right:56px}
 .th.wide .pv b.a{top:52px;right:80px;left:10px}.th.wide .pv b.b{top:66px;right:110px;left:10px}
@@ -625,7 +637,7 @@ html.noanim .mega-banner::after{animation:none!important}
 <section class="sheet" id="settings" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Настройки">
   <div class="grab"></div>
   <div class="sh-head"><h3>Настройки</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
-  <div class="grp" style="--g:0"><div class="gl">🎨 Тема</div><div class="themes" id="themes"></div><button type="button" class="vip-banner" id="vipOpenBtn"><span class="vb-ic">👑</span><span class="vb-tx"><b id="vipBtnTitle">VIP-подписка · 50 ₽</b><small id="vipBtnSub">Открывает эксклюзивную золотую тему «VIP»</small></span><span class="vb-go" id="vipBtnGo">→</span></button><button type="button" class="mega-banner" id="megaOpenBtn"><span class="mb-ic">🐟</span><span class="vb-tx"><b id="megaBtnTitle">МЕГА VIP · 200 ₽ / мес</b><small id="megaBtnSub">🏆 Лучшая тема: гифка на фоне + налимы вместо карточек</small></span><span class="vb-go" id="megaBtnGo" style="color:#5EEAD4">→</span></button></div>
+  <div class="grp" style="--g:0"><div class="gl">🎨 Тема</div><div class="themes" id="themes"></div><button type="button" class="vip-banner" id="vipOpenBtn"><span class="vb-ic">👑</span><span class="vb-tx"><b id="vipBtnTitle">VIP-подписка · 50 ₽</b><small id="vipBtnSub">Открывает эксклюзивную золотую тему «VIP»</small></span><span class="vb-go" id="vipBtnGo">→</span></button><button type="button" class="mega-banner" id="megaOpenBtn"><span class="mb-ic">🐟</span><span class="vb-tx"><b id="megaBtnTitle">МЕГА VIP · 100 ₽ / мес</b><small id="megaBtnSub">🏆 Лучшая тема: гифка на фоне + налимы вместо карточек</small></span><span class="vb-go" id="megaBtnGo" style="color:#5EEAD4">→</span></button></div>
   <div class="grp" style="--g:1"><div class="gl">🏫 Класс</div><div class="box"><div class="row"><span>Мой класс</span><select id="cls2"></select></div></div></div>
   <div class="grp" style="--g:2"><div class="gl">✨ Анимации</div><div class="box">
     <label class="row"><span>Анимации<small>Плавные переходы и эффекты</small></span><input type="checkbox" class="sw" data-set="anim"></label>
@@ -694,7 +706,7 @@ html.noanim .mega-banner::after{animation:none!important}
     <div class="mega-best">🏆 Лучшая тема</div>
     <div class="vip-crown">🐟</div>
     <div class="vip-title">Налим · МЕГА VIP</div>
-    <div class="vip-price">200 ₽ / месяц</div>
+    <div class="vip-price">100 ₽ / месяц</div>
   </div>
   <div class="vip-perks">
     <div><span>🎬</span><span>Та самая гифка играет на всём фоне сайта</span></div>
@@ -703,16 +715,16 @@ html.noanim .mega-banner::after{animation:none!important}
   </div>
   <div id="megaLocked">
     <div class="vip-btns">
-      <a class="btn gold" id="megaPayBtn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Перевести 200 ₽ (Ozon Банк / СБП)</a>
+      <a class="btn gold" id="megaPayBtn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Перевести 100 ₽ (Ozon Банк / СБП)</a>
     </div>
     <div class="rcpt-guide">
       <b>🧾 Где взять номер чека?</b>
-      <span>1. Переведи <b>200 ₽</b> на Ozon Банк по кнопке выше (СБП).</span>
+      <span>1. Переведи <b>100 ₽</b> на Ozon Банк по кнопке выше (СБП).</span>
       <span>2. В приложении банка зайди в <b>Историю</b> → открой этот перевод → нажми <b>«Чек»</b> / <b>«Детали»</b>.</span>
       <span>3. Скопируй <b>Номер операции СБП / Номер чека</b> и вставь сюда:</span>
     </div>
     <div class="vip-key-box">
-      <input type="text" id="megaRcptInp" placeholder="Вставь номер чека на 200 ₽…" autocomplete="off" spellcheck="false">
+      <input type="text" id="megaRcptInp" placeholder="Вставь номер чека на 100 ₽…" autocomplete="off" spellcheck="false">
       <button type="button" id="megaRcptBtn">Ок</button>
     </div>
     <p class="vip-note" id="megaPayStatus">Подписка МЕГА VIP активируется на 30 дней. Чек одноразовый.</p>
@@ -721,7 +733,7 @@ html.noanim .mega-banner::after{animation:none!important}
     <div class="vip-owner" id="megaStatusLabel">🐟 МЕГА VIP активен · Лучшая тема</div>
     <div class="vip-btns">
       <button type="button" class="btn gold" id="megaUseThemeBtn">🐟 Включить «Лучшую тему»</button>
-      <a class="btn sub" id="megaExtendLink" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Продлить ещё на месяц · 200 ₽</a>
+      <a class="btn sub" id="megaExtendLink" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Продлить ещё на месяц · 100 ₽</a>
     </div>
     <div class="vip-key-box">
       <input type="text" id="megaExtInp" placeholder="Номер чека для продления (+30 дн.)…" autocomplete="off" spellcheck="false">
@@ -973,6 +985,7 @@ const DECO={
  neon:'<svg class="d-grid" viewBox="0 0 300 64" preserveAspectRatio="none"><g stroke="#00F5D4" stroke-opacity=".4" fill="none"><path vector-effect="non-scaling-stroke" d="M0 10H300M0 22H300M0 38H300M0 60H300"/><path vector-effect="non-scaling-stroke" d="M150 -30L-150 64M150 -30L-50 64M150 -30L50 64M150 -30L150 64M150 -30L250 64M150 -30L350 64M150 -30L450 64"/></g></svg><svg class="d-tr" viewBox="0 0 160 160"><circle cx="114" cy="44" r="30" fill="none" stroke="#00F5D4" stroke-width="2.5" opacity=".75"/><circle cx="122" cy="50" r="30" fill="none" stroke="#FEE440" stroke-width="1.5" opacity=".45"/></svg>',
  sakura:'<svg class="d-tr" viewBox="0 0 160 160"><defs><g id="dfl"><g fill="#FFE4F1"><circle cx="0" cy="-6" r="5.5"/><circle cx="5.7" cy="-1.9" r="5.5"/><circle cx="3.5" cy="4.9" r="5.5"/><circle cx="-3.5" cy="4.9" r="5.5"/><circle cx="-5.7" cy="-1.9" r="5.5"/></g><circle r="2.6" fill="#FFD166"/></g></defs><path d="M158 10C138 20 120 30 96 58M128 26C122 40 124 52 118 64M150 14C150 26 156 34 150 46" fill="none" stroke="#5B1730" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><g opacity=".85"><use href="#dfl" transform="translate(98 56) scale(1.1)"/><use href="#dfl" transform="translate(119 66) scale(.85)"/><use href="#dfl" transform="translate(150 48) scale(.9)"/><use href="#dfl" transform="translate(132 24) scale(.7)"/></g></svg>',
  ice:'<svg class="d-flake" viewBox="0 0 160 160"><defs><path id="dar" d="M0 0V-62M0 -22L-13 -35M0 -22L13 -35M0 -42L-10 -52M0 -42L10 -52"/></defs><g transform="translate(80 80)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"><use href="#dar"/><use href="#dar" transform="rotate(60)"/><use href="#dar" transform="rotate(120)"/><use href="#dar" transform="rotate(180)"/><use href="#dar" transform="rotate(240)"/><use href="#dar" transform="rotate(300)"/><circle r="7"/></g></svg>',
+ graphite:'<svg class="d-tr" viewBox="0 0 160 160"><g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"><rect x="78" y="14" width="64" height="64" rx="14" transform="rotate(14 110 46)"/><rect x="92" y="28" width="44" height="44" rx="10" transform="rotate(-12 114 50)"/></g><g fill="#fff" opacity=".45"><circle cx="96" cy="24" r="1.5"/><circle cx="142" cy="76" r="1.2"/></g></svg>',
  newyear:'<svg class="d-tr d-swing" viewBox="0 0 160 160"><defs><radialGradient id="dgb" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".45" stop-color="#F5B82E"/><stop offset="1" stop-color="#9A5B00"/></radialGradient></defs><path d="M118 0V40" stroke="#FFE8A3" stroke-opacity=".6" stroke-width="1.3"/><rect x="112" y="38" width="12" height="7" rx="2" fill="#E5E7EB" opacity=".9"/><circle cx="118" cy="62" r="18" fill="url(#dgb)"/><path d="M101 59Q118 68 135 59" stroke="#B91C1C" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="111" cy="55" rx="4" ry="6" fill="#fff" opacity=".45" transform="rotate(30 111 55)"/><path d="M84 0V20" stroke="#FFE8A3" stroke-opacity=".45" stroke-width="1.1"/><circle cx="84" cy="28" r="8" fill="#DC2626" opacity=".9"/><circle cx="81" cy="25" r="2.2" fill="#fff" opacity=".5"/></svg>',
  vip:'<svg class="d-vip" viewBox="0 0 180 180"><defs><radialGradient id="dgv1" cx=".68" cy=".32" r=".62"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".5"/><stop offset=".55" stop-color="#D4A034" stop-opacity=".18"/><stop offset="1" stop-color="#D4A034" stop-opacity="0"/></radialGradient><linearGradient id="dgv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF5"/><stop offset=".45" stop-color="#FDE68A"/><stop offset="1" stop-color="#B78328"/></linearGradient></defs><circle cx="122" cy="58" r="76" fill="url(#dgv1)"/><g stroke="#FDE68A" stroke-opacity=".22" stroke-width="1" fill="none"><circle cx="122" cy="58" r="46"/><circle cx="122" cy="58" r="64" stroke-dasharray="3 6"/><path d="M122 0V14M122 102V118M64 58H78M166 58H180M82 18L92 28M152 88L162 98M162 18L152 28M92 88L82 98"/></g><g fill="url(#dgv2)" opacity=".82"><polygon points="122,26 144,58 122,90 100,58" fill="none" stroke="url(#dgv2)" stroke-width="1.8"/><polygon points="122,36 136,58 122,80 108,58" opacity=".32"/><path d="M104 68L109 47L118 57L122 43L126 57L135 47L140 68Z"/><rect x="104" y="71" width="36" height="4.5" rx="2.2"/></g></svg>',
  mega:'<svg class="d-bot" viewBox="0 0 800 50" preserveAspectRatio="none"><path d="M0 28Q50 14 100 28T200 28T300 28T400 28T500 28T600 28T700 28T800 28V50H0Z" fill="#FDE68A" opacity=".12"/><path d="M0 36Q50 24 100 36T200 36T300 36T400 36T500 36T600 36T700 36T800 36V50H0Z" fill="#5EEAD4" opacity=".10"/></svg>'
@@ -1143,13 +1156,18 @@ document.querySelectorAll('.sheet').forEach(s=>{let y0=null,dy=0;
 /* ---------- settings ---------- */
 function renderThemes(){
   const opts=[{id:'auto',name:'Авто',e:'🌓'}].concat(THEMES.filter(t=>(!t.vip||VIP_OK)&&(!t.mega||isMegaActive())));
-  $('themes').innerHTML=opts.map(o=>{const t=themeById(o.id);const light=!t.dark;
+  const box=$('themes');
+  const rem=opts.length%3;
+  const halfFrom=rem===2?opts.length-2:(rem===1?opts.length-4:999);
+  box.classList.toggle('packed',opts.length>=12);
+  box.innerHTML=opts.map((o,idx)=>{const t=themeById(o.id);const light=!t.dark;
     let pv=o.id==='auto'?'<span class="pv" style="background:linear-gradient(135deg,#0A0814 50%,#F1F6FF 50%)"><i style="background:linear-gradient(120deg,#5B47F5,#D9468F,#3B82F6,#8B5CF6)"></i><b class="a"></b><b class="b"></b><span class="pe">'+o.e+'</span></span>'
       :'<span class="pv'+(light?' l':'')+'" style="background:radial-gradient(circle at 20% 110%,'+t.v.b1+',transparent 60%),radial-gradient(circle at 100% 0%,'+t.v.b2+',transparent 55%),'+t.v.bg+'"><i style="background:'+t.v.hero+'"></i><b class="a"></b><b class="b"></b><span class="pe">'+o.e+'</span></span>';
-    if(o.id==='newyear'){pv='<span class="pv" style="background:radial-gradient(circle at 15% 120%,'+t.v.b1+',transparent 60%),radial-gradient(circle at 100% 0%,'+t.v.b2+',transparent 55%),'+t.v.bg+'"><span class="mini-g">'+Array.from({length:12},(_,j)=>'<u style="--c:'+G_COLS[j%5]+';--d:'+(-(j%4)*.35)+'s"></u>').join('')+'</span><i style="background:'+t.v.hero+'"></i><b class="a"></b><b class="b"></b><span class="pe">🎄🎁</span></span>';}
-    if(o.id==='vip'){pv='<span class="pv" style="background:radial-gradient(circle at 80% 18%,rgba(253,230,138,.45),transparent 52%),radial-gradient(circle at 15% 110%,#9A6B16,transparent 60%),#07060A"><span class="vip-pv-ray"></span><span class="vip-pv-rim"></span><i style="background:linear-gradient(125deg,#3D2B10,#C8962E,#FDE68A,#7C5518)"></i><b class="a" style="background:rgba(253,230,138,.28)"></b><b class="b" style="background:rgba(253,230,138,.18)"></b><span class="pe">👑✨</span></span>';}
+    if(o.id==='newyear'){pv='<span class="pv" style="background:radial-gradient(circle at 15% 120%,'+t.v.b1+',transparent 60%),radial-gradient(circle at 100% 0%,'+t.v.b2+',transparent 55%),'+t.v.bg+'"><span class="mini-g">'+Array.from({length:10},(_,j)=>'<u style="--c:'+G_COLS[j%5]+';--d:'+(-(j%4)*.35)+'s"></u>').join('')+'</span><i style="background:'+t.v.hero+'"></i><b class="a"></b><b class="b"></b><span class="pe">🎄</span></span>';}
+    if(o.id==='vip'){pv='<span class="pv" style="background:radial-gradient(circle at 80% 18%,rgba(253,230,138,.45),transparent 52%),radial-gradient(circle at 15% 110%,#9A6B16,transparent 60%),#07060A"><span class="vip-pv-ray"></span><span class="vip-pv-rim"></span><i style="background:linear-gradient(125deg,#3D2B10,#C8962E,#FDE68A,#7C5518)"></i><b class="a" style="background:rgba(253,230,138,.28)"></b><b class="b" style="background:rgba(253,230,138,.18)"></b><span class="pe">👑</span></span>';}
     if(o.id==='mega'){pv='<span class="pv" style="background:linear-gradient(180deg,rgba(4,15,28,.25),rgba(4,15,28,.68)),url(assets/nalim-card.jpg) center/cover no-repeat"><span class="vip-pv-rim" style="border-color:rgba(125,211,252,.65)"></span><span class="mega-pv-badge">🏆 ЛУЧШАЯ ТЕМА</span><span class="pe">🐟</span></span>';}
-    return '<button class="th'+(o.wide?' wide':'')+(S.theme===o.id?' on':'')+'" data-theme="'+o.id+'">'+pv+'<span class="tn">'+o.name+'</span></button>';}).join('');
+    const isHalf=idx>=halfFrom;
+    return '<button class="th'+(isHalf?' half':'')+(S.theme===o.id?' on':'')+'" data-theme="'+o.id+'">'+pv+'<span class="tn">'+o.name+'</span></button>';}).join('');
 }
 const vtStyle=document.createElement('style');vtStyle.textContent='::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}';document.head.appendChild(vtStyle);
 function setTheme(id,x,y){
@@ -1237,7 +1255,7 @@ function syncVipUi(){
   const megaOn=isMegaActive(),days=megaDaysLeft();
   const mb=$('megaOpenBtn'),mbt=$('megaBtnTitle'),mbs=$('megaBtnSub'),mbg=$('megaBtnGo');
   if(mb)mb.classList.toggle('show',!!VIP_OK);
-  if(mbt)mbt.textContent=megaOn?('МЕГА VIP активен · '+days+' дн.'):'МЕГА VIP · 200 ₽ / мес';
+  if(mbt)mbt.textContent=megaOn?('МЕГА VIP активен · '+days+' дн.'):'МЕГА VIP · 100 ₽ / мес';
   if(mbs)mbs.textContent=megaOn?'🏆 Лучшая тема: гифка на фоне + налимы':'🏆 Лучшая тема: гифка на фоне + налимы вместо карточек';
   if(mbg)mbg.textContent=megaOn?'✓':'→';
   const mlk=$('megaLocked'),mul=$('megaUnlocked'),mst=$('megaStatusLabel'),mcb=$('megaCheckBtn');
@@ -1916,7 +1934,7 @@ let RSZ_T=0;addEventListener('resize',()=>{placeInd();sizeFx();buildGarland();cl
 const IS_MOBILE=matchMedia('(pointer: coarse)').matches||innerWidth<520;
 const FX=$('fx'),fctx=FX.getContext('2d');let P=[],SHOOT=[],FX_RAF=0,FW=0,FH=0,DPR=1,LOWDPR=false;
 function sizeFx(){const maxDpr=IS_MOBILE?1.5:2;DPR=LOWDPR?1:Math.min(maxDpr,devicePixelRatio||1);FW=innerWidth;FH=innerHeight;for(const c of[FX,CF]){c.width=Math.round(FW*DPR);c.height=Math.round(FH*DPR);c.style.width=FW+'px';c.style.height=FH+'px';}fctx.setTransform(DPR,0,0,DPR,0,0);cctx.setTransform(DPR,0,0,DPR,0,0);}
-const COUNTS={stars:90,embers:45,bubbles:30,fireflies:28,petals:24,snow:70,neon:40,ny:75,vip:46,mega:22};
+const COUNTS={stars:90,embers:45,bubbles:30,fireflies:28,petals:24,snow:70,neon:40,ny:75,vip:46,mega:22,graphite:38};
 function mk(type,init){const p={x:R(0,FW),y:init?R(0,FH):0,t:R(0,6.28)};
   switch(type){
     case'stars':p.r=R(.4,1.6);p.s=R(.5,2);p.a=R(.3,1);p.vy=R(.02,.08);break;
@@ -1929,6 +1947,7 @@ function mk(type,init){const p={x:R(0,FW),y:init?R(0,FH):0,t:R(0,6.28)};
     case'neon':p.l=R(30,90);p.vy=R(.6,1.6);p.a=R(.25,.7);p.w=R(1,2);p.c2=Math.random()<.5;if(!init)p.y=-100;break;
     case'vip':{const q=Math.random();p.k=q<.22?'b':q<.56?'r':'g';if(p.k==='b'){p.r=R(16,42);p.vy=-R(.06,.2);p.vx=R(-.12,.12);p.a=R(.07,.18);p.s=R(.4,1.1);if(!init)p.y=FH+48;}else if(p.k==='r'){p.l=R(18,48);p.vy=-R(.25,.6);p.vx=R(.18,.42);p.a=R(.16,.38);p.w=R(.7,1.4);if(!init)p.y=FH+30;}else{p.r=R(5,13);p.vy=-R(.04,.14);p.vx=R(-.05,.05);p.a=R(.55,1);p.s=R(1.2,2.6);p.c2=Math.random()<.55;}break;}
     case'mega':{p.r=R(2,6);p.vy=-R(.22,.6);p.vx=R(-.08,.08);p.a=R(.14,.34);if(!init)p.y=FH+15;break;}
+    case'graphite':{p.r=R(1,2.4);p.vy=-R(.12,.35);p.vx=R(-.1,.1);p.a=R(.18,.55);p.s=R(.6,1.8);if(!init)p.y=FH+10;break;}
   }return p;}
 function startFx(){cancelAnimationFrame(FX_RAF);fctx.clearRect(0,0,FW,FH);P=[];SHOOT=[];
   const show=S.fx&&S.anim;FX.style.opacity=show?1:0;if(!show)return;
@@ -1968,6 +1987,9 @@ function drawFx(type,dt,T){
         break;}
       case'mega':{
         p.y+=p.vy*dt;p.x+=Math.sin(p.t*1.5)*.2*dt;if(p.y<-15)P[i]=mk(type,false);c.globalAlpha=p.a;c.strokeStyle=C1;c.lineWidth=1;c.beginPath();c.arc(p.x,p.y,p.r,0,6.28);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(p.x-p.r*.3,p.y-p.r*.3,p.r*.22,0,6.28);c.fill();
+        break;}
+      case'graphite':{
+        p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(p.t)*.12)*dt;if(p.y<-10)P[i]=mk(type,false);const a=p.a*(.45+.55*Math.sin(T*p.s+p.t));c.globalAlpha=a;c.fillStyle=C1;c.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);
         break;}
     }}
   if(CUR_THEME.shoot){if(Math.random()<.004*dt&&SHOOT.length<2)SHOOT.push({x:R(FW*.2,FW),y:R(0,FH*.4),v:R(7,11),l:0});
