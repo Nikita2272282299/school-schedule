@@ -509,12 +509,10 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .mega .ls.done .ic::after{bottom:-3px;right:-3px}
 .mega .ls.now .card{filter:drop-shadow(0 0 18px rgba(56,189,248,.92)) drop-shadow(0 10px 18px rgba(0,0,0,.85))}
 .mega .ls.now .pg{left:28px;right:34px;bottom:16px;border-radius:999px;overflow:hidden}
-.mega .br{opacity:1;margin:2px 0}
-.mega .br .bt{position:relative;display:flex;align-items:center;gap:8px;width:100%;background:none;padding:0;color:#E0F2FE;text-shadow:0 1px 5px #000}
-.mega .br .bt::before,.mega .br .bt::after{content:"";flex:1;height:10px;background-repeat:repeat-x;background-position:center;background-size:28px 10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Crect x='1' y='2.5' width='12' height='5' rx='2.2' fill='%23F5EBD6' stroke='%239A8B6E' stroke-width='.9'/%3E%3Crect x='15' y='2.5' width='12' height='5' rx='2.2' fill='%23EFE2C6' stroke='%239A8B6E' stroke-width='.9'/%3E%3Ccircle cx='7' cy='5' r='.7' fill='%23B8A686'/%3E%3Ccircle cx='21' cy='5' r='.7' fill='%23B8A686'/%3E%3C/svg%3E");filter:drop-shadow(0 1px 3px rgba(0,0,0,.85))}
-.mega .br .bt::before{border-radius:999px 0 0 999px}
-.mega .br .bt::after{border-radius:0 999px 999px 0}
-.mega .br .bt b{flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(4,15,28,.72);border:1px solid rgba(125,211,252,.36)}
+.mega .br{opacity:1;margin:0}
+.mega .br .bt{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:28px;background:url('assets/cepen-cutout.webp') center / 100% auto no-repeat;padding:0;color:#E0F2FE;text-shadow:0 1px 5px #000;filter:drop-shadow(0 2px 4px rgba(0,0,0,.9))}
+.mega .br .bt::before,.mega .br .bt::after{display:none!important}
+.mega .br .bt b{flex:none;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:rgba(4,15,28,.78);border:1px solid rgba(125,211,252,.42);backdrop-filter:blur(4px)}
 .mega-only-row{display:none}
 .mega .mega-only-row{display:flex}
 @media (max-width:420px){.mega .hero{min-height:178px;padding:26px 24px 26px 28px}.mega .card{min-height:114px;padding:18px 20px 18px 26px;grid-template-columns:34px 1fr auto;gap:7px}.mega .card .rm{margin-right:6px}}

@@ -10,7 +10,8 @@ PUBLIC = ('index.html', 'config.js', 'offline-data.js', 'sheet-data.json', 'ai-s
           'assets/fonts/manrope-latin-400-800-normal.woff2',
           'assets/vip-thanks.mp4',
           'assets/nalim-card.jpg',
-          'assets/nalim-cutout.webp')
+          'assets/nalim-cutout.webp',
+          'assets/cepen-cutout.webp')
 BASE = Path(__file__).resolve().parent
 OUT = BASE / 'pages-dist'
 
