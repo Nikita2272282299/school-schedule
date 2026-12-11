@@ -469,6 +469,13 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .thx-vid{width:auto;max-width:100%;height:290px;max-height:46vh;aspect-ratio:9/16;object-fit:contain;border-radius:20px;border:1px solid rgba(253,230,138,.35);box-shadow:0 14px 32px -16px rgba(0,0,0,.7);display:block;margin:0 auto 14px;background:#07060A}
 .thx-t{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .thx-s{margin:6px 0 14px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.4}
+.ban-ov{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(7,6,12,.96);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);color:#F6F5FB;text-align:center}
+.ban-ov.on{display:flex}
+.ban-card{width:100%;max-width:380px;padding:28px 22px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(239,68,68,.38);box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
+.ban-ic{font-size:52px;line-height:1}
+.ban-card h2{margin:12px 0 6px;font-size:24px;font-weight:800}
+.ban-card p{margin:0 0 18px;font-size:14.5px;color:rgba(246,245,251,.72);line-height:1.45;font-weight:600;white-space:pre-wrap}
+.adm-msg-box{padding:16px;border-radius:18px;background:var(--pill);border:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.5;white-space:pre-wrap;word-break:break-word;margin-bottom:14px}
 @media (max-width:420px){
   .app{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 28px)}
   .head{margin:18px 2px 14px}
@@ -604,6 +611,22 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
     </div>
   </div>
 </section>
+
+<section class="sheet" id="admMsgSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Сообщение от админа">
+  <div class="grab"></div>
+  <div class="sh-head"><h3 id="admMsgHead">💬 Сообщение от админа</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="adm-msg-box" id="admMsgText"></div>
+  <div class="vip-btns"><button type="button" class="btn pri" data-close>Понятно</button></div>
+</section>
+
+<div class="ban-ov" id="banOverlay" role="alertdialog" aria-modal="true">
+  <div class="ban-card">
+    <div class="ban-ic">🚫</div>
+    <h2>Доступ ограничен</h2>
+    <p id="banReasonTxt">Администратор ограничил доступ к сайту для этого устройства.</p>
+    <button type="button" class="btn pri" id="banRetryBtn" style="width:100%;justify-content:center">🔄 Проверить снова</button>
+  </div>
+</div>
 
 <section class="sheet" id="detail" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Урок">
   <div class="grab"></div>
@@ -1220,8 +1243,63 @@ if($('vipShareBtn'))$('vipShareBtn').onclick=async()=>{
     btn.disabled=false;btn.textContent='🔗 Перенести VIP на 2-е устройство (1 раз)';
   }
 };
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!VIP_OK&&S.vipPendingOrder)checkPendingOrder(S.vipPendingOrder,true);});
-initVip();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!VIP_OK&&S.vipPendingOrder)checkPendingOrder(S.vipPendingOrder,true);pingServer();}});
+const LS_SEEN_MSG='sched-seen-msg-v1';
+let SEEN_MSG={};try{SEEN_MSG=JSON.parse(localStorage.getItem(LS_SEEN_MSG)||'{}')||{};}catch(e){}
+function markMsgSeen(id){
+  SEEN_MSG[id]=Date.now();
+  const ks=Object.keys(SEEN_MSG);if(ks.length>60){ks.sort((a,b)=>SEEN_MSG[a]-SEEN_MSG[b]).slice(0,ks.length-40).forEach(k=>delete SEEN_MSG[k]);}
+  try{localStorage.setItem(LS_SEEN_MSG,JSON.stringify(SEEN_MSG));}catch(e){}
+}
+let LAST_PING=0;
+async function pingServer(force){
+  if(!force&&Date.now()-LAST_PING<8000)return;
+  LAST_PING=Date.now();
+  try{
+    const res=await vipPost('/api/ping',{
+      deviceId:getDeviceId(),
+      cls:CLS||'',
+      theme:S.theme||'',
+      ua:navigator.userAgent||'',
+      vipId:S.vipId||'',
+      sessionToken:S.vipSession||'',
+      hasVip:!!(VIP_OK&&!S.vipToken)
+    });
+    if(!res||!res.ok)return;
+    const banEl=$('banOverlay'),banTxt=$('banReasonTxt');
+    if(banEl){
+      if(res.banned){
+        if(banTxt)banTxt.textContent=res.banReason||'Администратор ограничил доступ к сайту для этого устройства.';
+        banEl.classList.add('on');
+        document.body.style.overflow='hidden';
+      }else if(banEl.classList.contains('on')){
+        banEl.classList.remove('on');
+        if(!OPEN)document.body.style.overflow='';
+      }
+    }
+    if(res.grantVip&&res.grantVip.vipId&&res.grantVip.sessionToken){
+      enablePaidVip(res.grantVip.vipId,res.grantVip.sessionToken,res.grantVip.owner,!!res.grantVip.showGif);
+    }else if(res.revokeVip&&!S.vipToken){
+      revokeVip('VIP-подписка отключена администратором');
+    }else if(res.owner&&res.owner!==S.vipOwner){
+      S.vipOwner=res.owner;saveS();syncVipUi();
+    }
+    if(Array.isArray(res.messages)&&res.messages.length){
+      for(let i=0;i<res.messages.length;i++){
+        const m=res.messages[i];
+        if(!m||!m.id||SEEN_MSG[m.id])continue;
+        markMsgSeen(m.id);
+        $('admMsgHead').textContent=m.broadcast?'📢 Объявление от админа':'💬 Сообщение от админа';
+        $('admMsgText').textContent=m.text||'';
+        if(!res.banned)openSheet('admMsgSheet');
+        break;
+      }
+    }
+  }catch(e){}
+}
+if($('banRetryBtn'))$('banRetryBtn').onclick=()=>{buzz();pingServer(true);};
+setInterval(()=>{if(!document.hidden)pingServer();},35000);
+initVip().then(()=>pingServer(true));
 $('setRefresh').onclick=()=>{load(true);toast('🔄 Проверяю таблицу…');};
 let CLEAR_ARM=0;
 $('setClear').onclick=()=>{
