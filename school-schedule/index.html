@@ -58,7 +58,7 @@ function hasMegaLocal(){return !!(hasVipLocal()&&(+S.megaUntil||0)>Date.now());}
 function isMegaActive(){return !!(VIP_OK&&MEGA_OK&&(+S.megaUntil||0)>Date.now());}
 function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.mega&&!hasMegaLocal())return THEMES[0];if(f&&f.vip&&!hasVipLocal())return THEMES[0];return f||THEMES[0];}
 let CUR_THEME=THEMES[0];
-function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.classList.toggle('mega',t.id==='mega');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);const mv=document.getElementById('megaBg');if(mv){if(t.id==='mega'){try{mv.play().catch(()=>{});}catch(e){}}else{try{mv.pause();}catch(e){}}}if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
+function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.classList.toggle('mega',t.id==='mega');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);const mv=document.getElementById('megaBg'),mvb=document.getElementById('megaBgBlur');if(mv){if(t.id==='mega'){try{mv.play().catch(()=>{});if(mvb&&innerWidth>=600)mvb.play().catch(()=>{});}catch(e){}}else{try{mv.pause();if(mvb)mvb.pause();}catch(e){}}}if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('noanim',!S.anim);r.classList.toggle('compact',!!S.compact);r.classList.toggle('nobreaks',!S.breaks);r.classList.toggle('mega-trans',S.megaOpaque===false);r.style.setProperty('--zoom',{s:.92,m:1,l:1.1}[S.size]||1);}
 applyTheme();applyPrefs();
 </script>
@@ -474,9 +474,13 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .thx-t{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .thx-s{margin:6px 0 14px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.4}
 /* ---------- MEGA VIP (Налим · Лучшая тема) ---------- */
-.mega-bg,.mega-scrim{display:none;position:fixed;inset:0;pointer-events:none}
-.mega .mega-bg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%;opacity:.64;filter:saturate(1.08) contrast(1.04);z-index:0}
-.mega .mega-scrim{display:block;background:linear-gradient(180deg,rgba(4,15,28,.18) 0%,rgba(4,15,28,.42) 48%,rgba(4,15,28,.72) 100%);z-index:0}
+.mega-bg,.mega-bg-blur,.mega-scrim{display:none;position:fixed;inset:0;pointer-events:none}
+.mega .mega-bg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%;opacity:.68;filter:saturate(1.08) contrast(1.04);z-index:0}
+@media (min-width:600px){
+  .mega .mega-bg-blur{display:block;width:100%;height:100%;object-fit:cover;opacity:.55;filter:blur(28px) saturate(1.15) brightness(.65);transform:scale(1.08);z-index:0}
+  .mega .mega-bg{object-fit:contain;object-position:center;opacity:.76}
+}
+.mega .mega-scrim{display:block;background:linear-gradient(180deg,rgba(4,15,28,.16) 0%,rgba(4,15,28,.38) 48%,rgba(4,15,28,.66) 100%);z-index:0}
 .mega .blob{opacity:.14!important}
 .mega-tag{display:none!important}
 .mega .mega-tag{display:inline-flex!important}
@@ -548,7 +552,7 @@ html.noanim .mega-banner::after{animation:none!important}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><video class="mega-bg" id="megaBg" src="assets/vip-thanks.mp4" autoplay loop muted playsinline></video><div class="mega-scrim"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="dots"></div><canvas id="fx"></canvas></div>
+<div class="bg" aria-hidden="true"><video class="mega-bg-blur" id="megaBgBlur" src="assets/vip-thanks.mp4" autoplay loop muted playsinline></video><video class="mega-bg" id="megaBg" src="assets/vip-thanks.mp4" autoplay loop muted playsinline></video><div class="mega-scrim"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="dots"></div><canvas id="fx"></canvas></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <div class="app">
@@ -1360,13 +1364,13 @@ if($('donateBtn'))$('donateBtn').onclick=()=>{
   DON_FB=setTimeout(()=>{if(!document.hidden)consumeDonateThanks();},1600);
 };
 document.addEventListener('visibilitychange',()=>{
-  const mv=$('megaBg');
+  const mv=$('megaBg'),mvb=$('megaBgBlur');
   if(!document.hidden){
-    if(mv&&CUR_THEME.id==='mega'){try{mv.play().catch(()=>{});}catch(e){}}
+    if(mv&&CUR_THEME.id==='mega'){try{mv.play().catch(()=>{});if(mvb&&innerWidth>=600)mvb.play().catch(()=>{});}catch(e){}}
     if(S.vipPendingOrder)checkPendingOrder(S.vipPendingOrder,true);
     consumeDonateThanks();
   }else{
-    if(mv){try{mv.pause();}catch(e){}}
+    if(mv){try{mv.pause();if(mvb)mvb.pause();}catch(e){}}
     clearTimeout(DON_FB);DON_FB=0;
   }
 });
