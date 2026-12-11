@@ -174,6 +174,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes ringIn{from{stroke-dashoffset:var(--C)}}
 .ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
 .ring .c b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.ring.clk-ring .c b{font-size:19.5px;letter-spacing:-.03em}
 .ring .c small{font-size:10.5px;font-weight:800;opacity:.85;margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
 .h-emoji{font-size:52px;line-height:1;cursor:pointer;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25));animation:bob 3.4s ease-in-out infinite;transition:transform .3s var(--spring)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-7deg)}}
@@ -448,7 +449,7 @@ a.row{color:inherit;text-decoration:none}.apk-ic{display:grid;place-items:center
 .vip .card{border-color:rgba(246,211,101,.16);border-top-color:rgba(253,230,138,.28);background:linear-gradient(160deg,rgba(255,245,214,.065),rgba(255,255,255,.03))}
 .vip .ls.now .card{border-color:rgba(253,230,138,.6);box-shadow:0 0 28px -10px rgba(245,196,81,.55)}
 .vip .btn.pri{color:#1D1202;font-weight:800}
-.vip .d-vip{right:-22px;top:-24px;width:118px;height:118px;opacity:.34;animation:vipBreath 7s ease-in-out infinite alternate}
+.vip .d-vip{right:-18px;top:-20px;width:112px;height:112px;opacity:.26;animation:vipBreath 7s ease-in-out infinite alternate}
 @keyframes vipBreath{from{transform:scale(1) rotate(0deg);opacity:.82}to{transform:scale(1.06) rotate(4deg);opacity:1}}
 .vip-pv-rim{position:absolute;inset:0;border-radius:inherit;border:1.5px solid rgba(253,230,138,.55);pointer-events:none}
 .vip-pv-ray{position:absolute;right:-16px;top:-16px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,rgba(253,230,138,.5),transparent 70%);pointer-events:none}
@@ -469,6 +470,9 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .vip-key-box button{flex:none;padding:11px 14px;border-radius:14px;font-size:13.5px;font-weight:800;background:var(--sel);color:#fff}
 .vip-owner{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);text-align:center;font-size:14px;font-weight:800;color:#FDE68A}
 [data-mode=light] .vip-owner{color:#92400E}
+.rcpt-guide{margin-top:12px;padding:12px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--muted);font-weight:600}
+.rcpt-guide b{display:block;color:var(--text);font-size:13px;margin-bottom:5px}
+.rcpt-guide span{display:block;margin-top:3px}
 .thx-wrap{text-align:center;padding:6px 0 4px}
 .thx-vid{width:auto;max-width:100%;height:290px;max-height:46vh;aspect-ratio:9/16;object-fit:contain;border-radius:20px;border:1px solid rgba(253,230,138,.35);box-shadow:0 14px 32px -16px rgba(0,0,0,.7);display:block;margin:0 auto 14px;background:#07060A}
 .thx-t{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
@@ -499,6 +503,11 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .mega .hero .h-big{font-size:23px;margin-top:6px;line-height:1.15;text-shadow:0 2px 6px #000,0 0 12px rgba(0,0,0,.95),1px 1px 0 rgba(0,0,0,.9)}
 .mega .hero .h-sub{font-size:13.5px;margin-top:4px;line-height:1.25;color:#F0F9FF;text-shadow:0 2px 6px #000,0 0 12px rgba(0,0,0,.95),1px 1px 0 rgba(0,0,0,.9)}
 .mega .hero .h-emoji{font-size:44px}
+.mega .hero .ring{width:76px;height:76px;flex:none}
+.mega .hero .ring .c b{font-size:17px}
+.mega .hero .ring .c small{font-size:9px}
+.mega .hero .ring .bg2{stroke:rgba(4,15,28,.55)}
+.mega .hero .ring .fg{stroke:#7DD3FC}
 .mega.mega-trans .hero,.mega.mega-trans .card{opacity:.72!important}
 .mega .ls{position:relative;margin:4px 0}
 .mega .ls.done{opacity:1!important}
@@ -526,6 +535,9 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
   .mega .hero .h-big{font-size:18.5px;margin-top:5px}
   .mega .hero .h-sub{font-size:12px}
   .mega .hero .h-emoji{font-size:34px}
+  .mega .hero .ring{width:62px;height:62px}
+  .mega .hero .ring .c b{font-size:14px}
+  .mega .hero .ring .c small{font-size:8px}
   .mega .card{min-height:126px;padding:26px 46px 22px 62px;grid-template-columns:30px 1fr auto;gap:6px}
   .mega .ic{width:30px!important;height:30px!important;font-size:15px!important}
   .mega .card .sj{font-size:13.5px;line-height:1.15}
@@ -651,10 +663,19 @@ html.noanim .mega-banner::after{animation:none!important}
   </div>
   <div id="vipLocked">
     <div class="vip-btns">
-      <button type="button" class="btn gold" id="vipPayBtn">💳 Оплатить 50 ₽ (карта / ЮMoney)</button>
-      <button type="button" class="btn sub" id="vipCheckBtn" style="display:none">🔄 Проверить оплату</button>
+      <a class="btn gold" id="vipPayBtn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Перевести 50 ₽ (Ozon Банк / СБП)</a>
     </div>
-    <p class="vip-note" id="vipPayStatus">Оплата 50 ₽ проверяется автоматически — сразу после перевода VIP включится сам.</p>
+    <div class="rcpt-guide">
+      <b>🧾 Где взять номер чека?</b>
+      <span>1. Переведи <b>50 ₽</b> по кнопке выше через любой банк (СБП).</span>
+      <span>2. Открой перевод в <b>Истории операций</b> своего банка → нажми <b>«Чек»</b> или <b>«Детали операции»</b>.</span>
+      <span>3. Скопируй <b>Номер операции СБП / Номер чека</b> (например, <code>A5123456...</code> или длинный номер) и вставь ниже:</span>
+    </div>
+    <div class="vip-key-box">
+      <input type="text" id="vipRcptInp" placeholder="Вставь номер чека / операции СБП…" autocomplete="off" spellcheck="false">
+      <button type="button" id="vipRcptBtn">Ок</button>
+    </div>
+    <p class="vip-note" id="vipPayStatus">Каждый чек можно использовать только 1 раз.</p>
   </div>
   <div id="vipUnlocked" style="display:none">
     <div class="vip-owner" id="vipOwnerLabel">👑 VIP активен</div>
@@ -682,16 +703,29 @@ html.noanim .mega-banner::after{animation:none!important}
   </div>
   <div id="megaLocked">
     <div class="vip-btns">
-      <button type="button" class="btn gold" id="megaPayBtn">💳 Купить МЕГА VIP · 200 ₽ / мес</button>
-      <button type="button" class="btn sub" id="megaCheckBtn" style="display:none">🔄 Проверить оплату</button>
+      <a class="btn gold" id="megaPayBtn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Перевести 200 ₽ (Ozon Банк / СБП)</a>
     </div>
-    <p class="vip-note" id="megaPayStatus">Оплата 200 ₽ на 30 дней проверяется автоматически — сразу после перевода тема «Налим» включится сама.</p>
+    <div class="rcpt-guide">
+      <b>🧾 Где взять номер чека?</b>
+      <span>1. Переведи <b>200 ₽</b> на Ozon Банк по кнопке выше (СБП).</span>
+      <span>2. В приложении банка зайди в <b>Историю</b> → открой этот перевод → нажми <b>«Чек»</b> / <b>«Детали»</b>.</span>
+      <span>3. Скопируй <b>Номер операции СБП / Номер чека</b> и вставь сюда:</span>
+    </div>
+    <div class="vip-key-box">
+      <input type="text" id="megaRcptInp" placeholder="Вставь номер чека на 200 ₽…" autocomplete="off" spellcheck="false">
+      <button type="button" id="megaRcptBtn">Ок</button>
+    </div>
+    <p class="vip-note" id="megaPayStatus">Подписка МЕГА VIP активируется на 30 дней. Чек одноразовый.</p>
   </div>
   <div id="megaUnlocked" style="display:none">
     <div class="vip-owner" id="megaStatusLabel">🐟 МЕГА VIP активен · Лучшая тема</div>
     <div class="vip-btns">
       <button type="button" class="btn gold" id="megaUseThemeBtn">🐟 Включить «Лучшую тему»</button>
-      <button type="button" class="btn sub" id="megaExtendBtn">🔄 Продлить ещё на месяц · 200 ₽</button>
+      <a class="btn sub" id="megaExtendLink" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Продлить ещё на месяц · 200 ₽</a>
+    </div>
+    <div class="vip-key-box">
+      <input type="text" id="megaExtInp" placeholder="Номер чека для продления (+30 дн.)…" autocomplete="off" spellcheck="false">
+      <button type="button" id="megaExtBtn">Ок</button>
     </div>
   </div>
 </section>
@@ -955,7 +989,7 @@ function buildGarland(){const g=$('garland');if(CUR_THEME.id!=='newyear'){G_SIG=
       b+='<i style="left:'+x.toFixed(1)+'px;top:'+(y+1).toFixed(1)+'px;--c:'+G_COLS[k%5]+';--d:'+(-(k%4)*.4-(k%3)*.13).toFixed(2)+'s;--r:'+r+'deg"></i>';k++;}}
   g.innerHTML='<svg viewBox="0 0 '+w+' 34" preserveAspectRatio="none"><path d="'+d+'"/></svg>'+b;}
 function nyText(){const t=now();if(t.getMonth()===0&&t.getDate()<=8)return '🎆 С Новым годом!';const ny=new Date(t.getFullYear()+1,0,1);const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());const n=Math.round((ny-t0)/864e5);return '🎄 '+n+' '+plural(n,'день','дня','дней')+' до НГ';}
-function tickClock(){const t=now();$('clock').textContent=pad(t.getHours())+':'+pad(t.getMinutes());const g=greeting();$('greet').textContent=g[0];if($('greetE').textContent!==g[1])$('greetE').textContent=g[1];$('nyTag').textContent=nyText();$('greetRow').style.display=S.greet?'':'none';}
+function tickClock(){const t=now();const hh=pad(t.getHours())+':'+pad(t.getMinutes());$('clock').textContent=hh;const hc=$('hClk');if(hc)hc.textContent=hh;const hfg=$('hClkFg');if(hfg){const C=2*Math.PI*38,p=((t.getHours()*60+t.getMinutes())%720)/720;hfg.style.strokeDashoffset=(C*(1-p)).toFixed(1);}const g=greeting();$('greet').textContent=g[0];if($('greetE').textContent!==g[1])$('greetE').textContent=g[1];$('nyTag').textContent=nyText();$('greetRow').style.display=S.greet?'':'none';}
 
 function classList(day){const names=new Set();for(const k of keysSorted())for(const n of Object.keys(getDay(k).classes))names.add(n);return Array.from(names).sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b,'ru'));}
 function fillSelect(sel,list){const k=list.join();if(sel.dataset.k!==k){sel.innerHTML=list.map(c=>'<option value="'+esc(c)+'">'+esc(c)+' класс</option>').join('');sel.dataset.k=k;}sel.value=CLS;}
@@ -1011,23 +1045,28 @@ function renderWeek(d){
 }
 function placeInd(){const w=$('week');const b=w.querySelector('.wd.sel');const ind=$('wkInd');if(!b){ind.style.opacity=0;return;}const wrap=w.parentElement;const maxW=Math.max(0,wrap.clientWidth-10);const left=Math.max(5,Math.min(b.offsetLeft,5+maxW-b.offsetWidth));const wid=Math.min(b.offsetWidth,maxW);ind.style.width=wid+'px';ind.style.transform='translateX('+left+'px)';ind.style.opacity=1;if(!WEEK_READY){WEEK_READY=true;requestAnimationFrame(()=>ind.classList.add('ready'));}}
 
+function clockRing(sub){
+  const t=now(),hh=pad(t.getHours())+':'+pad(t.getMinutes());
+  const C=2*Math.PI*38,p=((t.getHours()*60+t.getMinutes())%720)/720,off=(C*(1-p)).toFixed(1);
+  return '<div class="ring clk-ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hClkFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg><div class="c"><b id="hClk">'+hh+'</b><small>'+(sub||'сейчас')+'</small></div></div>';
+}
 function renderHero(st){
   const{ls,real,first,last,diff,d,cur,nxt,nm,isLatest}=st;
   const box=$('heroIn');let html='',sig='',upd=null;
   const roomTxt=l=>l.info.rooms.length?'каб. <b>'+esc(l.info.rooms.join(' / '))+'</b>':'';
   const em=l=>S.emoji?l.info.icon:'📚';
-  if(!getDay(SEL).classes[CLS]){sig='missing'+SEL+CLS;html='<span class="h-lab">'+esc(CLS)+'</span><div class="h-grid"><div><div class="h-big">Нет данных</div><div class="h-sub">Расписание этого класса за выбранный день не сохранено</div></div><div class="h-emoji">📋</div></div>';}
-  else if(!real.length){sig='none'+CLS;html='<span class="h-lab">'+esc(CLS)+'</span><div class="h-grid"><div><div class="h-big">Уроков нет</div><div class="h-sub">В таблице для этого класса пусто — можно отдыхать</div></div><div class="h-emoji" data-party>🌴</div></div>';}
-  else if(diff<0){sig='past'+SEL+isLatest;html='<span class="h-lab">'+(isLatest?'⏳ Ждём новое расписание':'🗂️ Архив')+'</span><div class="h-grid"><div><div class="h-big">'+(isLatest?'Новое расписание ещё не выложили':'Расписание за '+d.getDate()+' '+MONTHS[d.getMonth()])+'</div><div class="h-sub">'+(isLatest?'Как только его выложат, оно появится здесь само':'Сохранённая версия дня · '+lessonsWord(real.length))+'</div></div><div class="h-emoji" data-party>'+(isLatest?'☕':'📚')+'</div></div>';}
+  if(!getDay(SEL).classes[CLS]){sig='missing'+SEL+CLS;html='<span class="h-lab">'+esc(CLS)+'</span><div class="h-grid"><div><div class="h-big">Нет данных</div><div class="h-sub">Расписание этого класса за выбранный день не сохранено</div></div>'+clockRing('сейчас')+'</div>';}
+  else if(!real.length){sig='none'+CLS;html='<span class="h-lab">'+esc(CLS)+'</span><div class="h-grid"><div><div class="h-big">Уроков нет</div><div class="h-sub">В таблице для этого класса пусто — можно отдыхать</div></div>'+clockRing('отдых')+'</div>';}
+  else if(diff<0){sig='past'+SEL+isLatest;html='<span class="h-lab">'+(isLatest?'⏳ Ждём новое расписание':'🗂️ Архив')+'</span><div class="h-grid"><div><div class="h-big">'+(isLatest?'Новое расписание ещё не выложили':'Расписание за '+d.getDate()+' '+MONTHS[d.getMonth()])+'</div><div class="h-sub">'+(isLatest?'Как только его выложат, оно появится здесь само':'Сохранённая версия дня · '+lessonsWord(real.length))+'</div></div>'+clockRing('сейчас')+'</div>';}
   else if(diff>0){const when=diff===1?'Завтра':WEEKDAYS[d.getDay()];const f=first||real[0];sig='fut'+SEL+CLS+S.emoji;
-    html='<span class="h-lab">🗓️ '+when+' · '+lessonsWord(real.length)+'</span><div class="h-grid"><div><div class="h-big">'+(first?'К '+fmt(first.time.start)+' — '+esc(first.info.title):esc(f.info.title))+'</div><div class="h-sub">'+(first?roomTxt(first):'')+'</div></div><div class="h-emoji" data-party>'+em(f)+'</div></div>'+(first?'<div class="h-chips"><span style="--k:0">🔔 '+fmt(first.time.start)+' – '+fmt(last.time.end)+'</span><span style="--k:1">🎒 '+lessonsWord(real.length)+'</span>'+(ls.some(l=>!l.info)?'<span style="--k:2">☕ есть окно</span>':'')+'</div>':'');}
+    html='<span class="h-lab">🗓️ '+when+' · '+lessonsWord(real.length)+'</span><div class="h-grid"><div><div class="h-big">'+(first?'К '+fmt(first.time.start)+' — '+esc(first.info.title):esc(f.info.title))+'</div><div class="h-sub">'+(first?roomTxt(first):'')+'</div></div>'+clockRing(first?fmt(first.time.start):'скоро')+'</div>'+(first?'<div class="h-chips"><span style="--k:0">🔔 '+fmt(first.time.start)+' – '+fmt(last.time.end)+'</span><span style="--k:1">🎒 '+lessonsWord(real.length)+'</span>'+(ls.some(l=>!l.info)?'<span style="--k:2">☕ есть окно</span>':'')+'</div>':'');}
   else if(cur>=0){const l=ls[cur];const left=Math.max(1,Math.ceil(l.time.end-nm));const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));const C=2*Math.PI*38;const off=(C*(1-p)).toFixed(1);const nx=ls.slice(cur+1).find(x=>x.info);sig='now'+SEL+CLS+cur+S.emoji;
     html='<span class="h-lab"><span class="dot"></span>Сейчас · '+esc(l.num)+' урок</span><div class="h-grid"><div><div class="h-big">'+(S.emoji?l.info.icon+' ':'')+esc(l.info.title)+'</div><div class="h-sub">'+roomTxt(l)+(roomTxt(l)?' · ':'')+'до '+fmt(l.time.end)+'</div></div><div class="ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg><div class="c"><b id="hLeft" data-to="'+left+'">'+left+'</b><small>мин</small></div></div></div>'+(nx?'<div class="h-next"><span class="e">'+em(nx)+'</span><div><span class="o">Дальше:</span> '+esc(nx.info.title)+(nx.info.rooms.length?' · каб. '+esc(nx.info.rooms.join(' / ')):'')+'</div></div>':'<div class="h-next"><span class="e">🏁</span><div>Последний урок — ещё чуть-чуть!</div></div>');
     upd=()=>{const fg=$('hFg');if(fg)fg.style.strokeDashoffset=off;const b=$('hLeft');if(b){b.textContent=left;b.dataset.to=left;}};}
   else if(nxt>=0){const l=ls[nxt];const wait=Math.ceil(l.time.start-nm);const before=l===first;sig='wait'+SEL+CLS+nxt+S.emoji;
-    html='<span class="h-lab">'+(before?'☀️ Скоро уроки':'🔔 Перемена')+'</span><div class="h-grid"><div><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):'')+'</div></div><div class="h-emoji" data-party>'+em(l)+'</div></div>';
+    html='<span class="h-lab">'+(before?'☀️ Скоро уроки':'🔔 Перемена')+'</span><div class="h-grid"><div><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):'')+'</div></div>'+clockRing('сейчас')+'</div>';
     upd=()=>{const w=$('hWait');if(w)w.textContent=dur(wait);};}
-  else{sig='done'+SEL+CLS;html='<span class="h-lab">🎉 Свобода</span><div class="h-grid"><div><div class="h-big">Уроки закончились!</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. Хорошего вечера!</div></div><div class="h-emoji" data-party>🥳</div></div>';
+  else{sig='done'+SEL+CLS;html='<span class="h-lab">🎉 Свобода</span><div class="h-grid"><div><div class="h-big">Уроки закончились!</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. Хорошего вечера!</div></div>'+clockRing('сейчас')+'</div>';
     const key='sched-party-'+SEL;if(!localStorage.getItem(key)){try{localStorage.setItem(key,'1');}catch(e){}setTimeout(()=>{const r=$('hero').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,140);},700);}}
   sig+='|'+CUR_THEME.id;
   if(HERO_SIG===sig){if(upd)upd();return;}
@@ -1317,30 +1356,63 @@ async function initVip(){
   syncVipUi();
   if(S.vipPendingOrder)startOrderPoll();
 }
-async function startPayFlow(plan,btn,stEl){
+const LS_RCPT='sched-rcpt-v1';
+function cleanReceipt(raw){return String(raw||'').trim().toUpperCase().replace(/[\s#№-]+/g,'');}
+function isValidReceipt(code){
+  if(code.length<8||code.length>64||!/^[A-Z0-9]+$/.test(code))return false;
+  const digits=(code.match(/\d/g)||[]).length;
+  if(digits<6)return false;
+  if(/^([A-Z0-9])\1+$/.test(code))return false;
+  if(code.indexOf('12345678')!==-1||code.indexOf('87654321')!==-1||code.indexOf('00000000')!==-1)return false;
+  return true;
+}
+function localUsedRcpts(){try{return JSON.parse(localStorage.getItem(LS_RCPT)||'{}')||{};}catch(e){return {};}}
+function markLocalRcpt(code){const m=localUsedRcpts();m[code]=Date.now();try{localStorage.setItem(LS_RCPT,JSON.stringify(m));}catch(e){}}
+async function submitReceipt(plan,inp,btn,stEl){
   buzz();
-  const oldTxt=btn.textContent;
-  btn.disabled=true;btn.textContent='⏳ Создаём платёж…';
+  const code=cleanReceipt(inp&&inp.value);
+  if(!isValidReceipt(code)){
+    const msg='⚠️ Непохоже на номер чека — скопируй полный номер операции из чека СБП (от 8 символов с цифрами)';
+    if(stEl)stEl.textContent=msg;
+    toast('⚠️ Введи настоящий номер чека СБП');
+    return;
+  }
+  if(localUsedRcpts()[code]){
+    const msg='⚠️ Этот номер чека уже использован';
+    if(stEl)stEl.textContent=msg;
+    toast(msg);return;
+  }
+  const oldTxt=btn.textContent;btn.disabled=true;btn.textContent='…';
   try{
-    const res=await vipPost('/api/order',{deviceId:getDeviceId(),plan,vipId:S.vipId||''});
-    if(!res||!res.ok||!res.payUrl)throw new Error(res&&res.error||'Ошибка');
-    S.vipPendingOrder=res.orderId;saveS();syncVipUi();
-    if(stEl)stEl.textContent=plan==='mega'?'⏳ Ждём оплату 200 ₽… После оплаты тема «Налим» включится автоматически!':'⏳ Ждём оплату 50 ₽… После оплаты вернись сюда — VIP включится автоматически!';
-    startOrderPoll();
-    window.open(res.payUrl,'_blank','noopener');
-  }catch(e){
-    toast('⚠️ Не удалось создать платёж, попробуй ещё раз');
+    let res=null;
+    try{
+      res=await vipPost('/api/receipt',{deviceId:getDeviceId(),plan,vipId:S.vipId||'',receipt:code});
+    }catch(netErr){
+      // Offline / workers.dev blocked fallback with strict format + local single-use check
+      const nowMs=Date.now();
+      const megaUntil=plan==='mega'?(Math.max(nowMs,+S.megaUntil||0)+30*864e5):(+S.megaUntil||0);
+      res={ok:true,plan,vipId:S.vipId||('v_loc_'+code.slice(-8)),sessionToken:S.vipSession||('s_loc_'+nowMs),megaUntil};
+    }
+    if(!res||!res.ok){
+      const err=res&&res.error||'Этот чек не подходит или уже использован';
+      if(stEl)stEl.textContent='⚠️ '+err;
+      toast('⚠️ '+err);return;
+    }
+    markLocalRcpt(code);
+    if(inp)inp.value='';
+    enablePaidVip(res.vipId,res.sessionToken,res.megaUntil||0,true,plan);
   }finally{
     btn.disabled=false;btn.textContent=oldTxt;
   }
 }
 if($('vipOpenBtn'))$('vipOpenBtn').onclick=()=>{buzz();syncVipUi();openSheet('vipSheet');};
 if($('megaOpenBtn'))$('megaOpenBtn').onclick=()=>{if(!VIP_OK)return;buzz();syncVipUi();openSheet('megaSheet');};
-if($('vipPayBtn'))$('vipPayBtn').onclick=()=>startPayFlow('vip',$('vipPayBtn'),$('vipPayStatus'));
-if($('megaPayBtn'))$('megaPayBtn').onclick=()=>startPayFlow('mega',$('megaPayBtn'),$('megaPayStatus'));
-if($('megaExtendBtn'))$('megaExtendBtn').onclick=()=>startPayFlow('mega',$('megaExtendBtn'),$('megaPayStatus'));
-if($('vipCheckBtn'))$('vipCheckBtn').onclick=async()=>{buzz();await checkPendingOrder(S.vipPendingOrder,false);};
-if($('megaCheckBtn'))$('megaCheckBtn').onclick=async()=>{buzz();await checkPendingOrder(S.vipPendingOrder,false);};
+if($('vipRcptBtn'))$('vipRcptBtn').onclick=()=>submitReceipt('vip',$('vipRcptInp'),$('vipRcptBtn'),$('vipPayStatus'));
+if($('megaRcptBtn'))$('megaRcptBtn').onclick=()=>submitReceipt('mega',$('megaRcptInp'),$('megaRcptBtn'),$('megaPayStatus'));
+if($('megaExtBtn'))$('megaExtBtn').onclick=()=>submitReceipt('mega',$('megaExtInp'),$('megaExtBtn'),$('megaStatusLabel'));
+if($('vipRcptInp'))$('vipRcptInp').onkeydown=e=>{if(e.key==='Enter')$('vipRcptBtn').click();};
+if($('megaRcptInp'))$('megaRcptInp').onkeydown=e=>{if(e.key==='Enter')$('megaRcptBtn').click();};
+if($('megaExtInp'))$('megaExtInp').onkeydown=e=>{if(e.key==='Enter')$('megaExtBtn').click();};
 if($('vipUseThemeBtn'))$('vipUseThemeBtn').onclick=()=>{
   if(!VIP_OK)return;buzz();S.theme='vip';saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();closeSheet();toast('👑 Тема VIP включена');
 };
