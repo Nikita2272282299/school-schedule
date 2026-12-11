@@ -60,7 +60,7 @@ function hasMegaLocal(){return !!(hasVipLocal()&&(+S.megaUntil||0)>Date.now());}
 function isMegaActive(){return !!(VIP_OK&&MEGA_OK&&(+S.megaUntil||0)>Date.now());}
 function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.mega&&!hasMegaLocal())return THEMES[0];if(f&&f.vip&&!hasVipLocal())return THEMES[0];return f||THEMES[0];}
 let CUR_THEME=THEMES[0];
-function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.classList.toggle('mega',t.id==='mega');r.classList.toggle('grf',t.id==='graphite');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);const mv=document.getElementById('megaBg'),mvb=document.getElementById('megaBgBlur');if(mv){if(t.id==='mega'){try{mv.play().catch(()=>{});if(mvb&&innerWidth>=600)mvb.play().catch(()=>{});}catch(e){}}else{try{mv.pause();if(mvb)mvb.pause();}catch(e){}}}if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
+function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.dataset.theme=t.id;r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.classList.toggle('mega',t.id==='mega');r.classList.toggle('grf',t.id==='graphite');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);const mv=document.getElementById('megaBg'),mvb=document.getElementById('megaBgBlur');if(mv){if(t.id==='mega'){try{mv.play().catch(()=>{});if(mvb&&innerWidth>=600)mvb.play().catch(()=>{});}catch(e){}}else{try{mv.pause();if(mvb)mvb.pause();}catch(e){}}}if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('noanim',!S.anim);r.classList.toggle('compact',!!S.compact);r.classList.toggle('nobreaks',!S.breaks);r.classList.toggle('mega-trans',S.megaOpaque===false);r.style.setProperty('--zoom',{s:.92,m:1,l:1.1}[S.size]||1);}
 applyTheme();applyPrefs();
 </script>
@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ring{width:90px;height:90px;position:relative;cursor:pointer;transition:transform .3s var(--spring)}
 .ring:active,.h-emoji:active{transform:scale(.9)}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .bg2,.ring .fg{fill:none;stroke-width:8;stroke-linecap:round}
 .ring .bg2{stroke:rgba(255,255,255,.22)}
 .ring .fg{stroke:#fff;filter:drop-shadow(0 0 6px var(--acc));transition:stroke-dashoffset 1s var(--ease);animation:ringIn 1.4s var(--ease) both .3s}
 @keyframes ringIn{from{stroke-dashoffset:var(--C)}}
@@ -178,6 +178,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ring .c b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
 .ring.clk-ring .c b{font-size:19.5px;letter-spacing:-.03em}
 .ring .c small{font-size:10.5px;font-weight:800;opacity:.85;margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+.ring .ring-fx{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:none;pointer-events:none}
+.ring .ring-spin{animation:ringSpin 18s linear infinite;transform-origin:50% 50%}
+.mega .ring .ring-spin{animation-duration:14s}
+html[data-theme="neon"] .ring .fg{stroke:#00F5D4;stroke-dasharray:14 6;filter:drop-shadow(0 0 8px #F72585)}
+html[data-theme="graphite"] .ring .bg2{stroke:rgba(255,255,255,.16);stroke-dasharray:2 6}
+html[data-theme="graphite"] .ring .fg{stroke:#F4F4F5}
+html[data-theme="ice"] .ring .fg{stroke:#E0F2FE;stroke-dasharray:10 5}
+html[data-theme="sakura"] .ring .fg{stroke:#FFF1A8;filter:drop-shadow(0 0 7px #F9A8D4)}
+html[data-theme="sunset"] .ring .fg{stroke:#FFE8A3;filter:drop-shadow(0 0 7px #FF7A3D)}
+html[data-theme="ocean"] .ring .fg{stroke:#A5F3FC;filter:drop-shadow(0 0 7px #22D3EE)}
+html[data-theme="mint"] .ring .fg{stroke:#D9F99D;filter:drop-shadow(0 0 7px #34D399)}
+.vip .ring .bg2{stroke:rgba(253,230,138,.22)}
+.vip .ring .fg{stroke:#FDE68A;filter:drop-shadow(0 0 8px rgba(245,196,81,.85))}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+html.noanim .ring .ring-spin{animation:none!important}
 .h-emoji{font-size:52px;line-height:1;cursor:pointer;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25));animation:bob 3.4s ease-in-out infinite;transition:transform .3s var(--spring)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-7deg)}}
 .h-next{margin-top:16px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(10,8,20,.2);font-size:14px;font-weight:700;color:#fff;animation:fadeUp .6s var(--ease) both .35s}
@@ -1058,28 +1073,87 @@ function renderWeek(d){
 }
 function placeInd(){const w=$('week');const b=w.querySelector('.wd.sel');const ind=$('wkInd');if(!b){ind.style.opacity=0;return;}const wrap=w.parentElement;const maxW=Math.max(0,wrap.clientWidth-10);const left=Math.max(5,Math.min(b.offsetLeft,5+maxW-b.offsetWidth));const wid=Math.min(b.offsetWidth,maxW);ind.style.width=wid+'px';ind.style.transform='translateX('+left+'px)';ind.style.opacity=1;if(!WEEK_READY){WEEK_READY=true;requestAnimationFrame(()=>ind.classList.add('ready'));}}
 
+function ringDecoSvg(){
+  const id=CUR_THEME.id;
+  if(id==='mega'){
+    // Curled segmented Taenia saginata (бычий цепень) orbiting the time ring!
+    let segs='';const N=22,R=42;
+    for(let i=0;i<N;i++){
+      const a=(i/N)*318*(Math.PI/180);
+      const x=(48+Math.cos(a)*R).toFixed(1),y=(48+Math.sin(a)*R).toFixed(1);
+      const deg=((i/N)*318+90).toFixed(1);
+      const w=(4.2+(i/N)*3.2).toFixed(1),h=(3.2+(i/N)*2.4).toFixed(1);
+      segs+='<rect x="'+(-w/2).toFixed(1)+'" y="'+(-h/2).toFixed(1)+'" width="'+w+'" height="'+h+'" rx="1.6" fill="'+(i%2?'#F5EBD6':'#EAE0C6')+'" stroke="#7C6E54" stroke-width=".65" transform="translate('+x+','+y+') rotate('+deg+')"/>';
+    }
+    // Scolex head with 4 tiny suckers at the leading tip (angle 332deg)
+    const ha=334*(Math.PI/180),hx=(48+Math.cos(ha)*R).toFixed(1),hy=(48+Math.sin(ha)*R).toFixed(1);
+    const head='<g transform="translate('+hx+','+hy+')"><circle r="4.3" fill="#FAF2E1" stroke="#7C6E54" stroke-width=".8"/><circle cx="-1.5" cy="-1.4" r=".95" fill="#5C503C"/><circle cx="1.5" cy="-1.4" r=".95" fill="#5C503C"/><circle cx="-1.5" cy="1.4" r=".95" fill="#5C503C"/><circle cx="1.5" cy="1.4" r=".95" fill="#5C503C"/></g>';
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true">'+segs+head+'</svg>';
+  }
+  if(id==='vip'){
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="#FDE68A" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 8"/><polygon points="48,1 51,6 48,11 45,6" fill="#FDE68A"/><polygon points="48,85 51,90 48,95 45,90" fill="#D4A034"/><polygon points="1,48 6,51 11,48 6,45" fill="#FDE68A"/><polygon points="85,48 90,51 95,48 90,45" fill="#D4A034"/></svg>';
+  }
+  if(id==='newyear'){
+    let bulbs='';
+    for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2;bulbs+='<circle cx="'+(48+Math.cos(a)*44).toFixed(1)+'" cy="'+(48+Math.sin(a)*44).toFixed(1)+'" r="2.8" fill="'+G_COLS[i%5]+'"/>';}
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true">'+bulbs+'</svg>';
+  }
+  if(id==='cosmos'||id==='aurora'){
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="4" r="3.4" fill="#fff"/><circle cx="48" cy="4" r="6" fill="var(--acc)" opacity=".35"/></svg>';
+  }
+  if(id==='sakura'){
+    let p='';
+    for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2;p+='<ellipse cx="'+(48+Math.cos(a)*44).toFixed(1)+'" cy="'+(48+Math.sin(a)*44).toFixed(1)+'" rx="3.4" ry="2.1" fill="#FFE4F1" opacity=".88" transform="rotate('+(i*60)+' '+(48+Math.cos(a)*44).toFixed(1)+' '+(48+Math.sin(a)*44).toFixed(1)+')"/>';}
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true">'+p+'</svg>';
+  }
+  if(id==='neon'){
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="#00F5D4" stroke-width="1.6" stroke-dasharray="16 14 4 14" opacity=".85"/><circle cx="48" cy="4" r="2.6" fill="#F72585"/></svg>';
+  }
+  if(id==='ice'){
+    let t='';
+    for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2,x=(48+Math.cos(a)*44).toFixed(1),y=(48+Math.sin(a)*44).toFixed(1);t+='<polygon points="'+x+','+(+y-3.2).toFixed(1)+' '+(+x+2.4).toFixed(1)+','+y+' '+x+','+(+y+3.2).toFixed(1)+' '+(+x-2.4).toFixed(1)+','+y+'" fill="#E0F2FE" opacity=".9"/>';}
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true">'+t+'</svg>';
+  }
+  if(id==='ocean'){
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="4" r="3.2" fill="none" stroke="#A5F3FC" stroke-width="1.4"/><circle cx="79" cy="22" r="2.1" fill="#A5F3FC" opacity=".75"/><circle cx="17" cy="74" r="2.5" fill="none" stroke="#BAE6FD" stroke-width="1.2"/></svg>';
+  }
+  if(id==='sunset'){
+    let r='';
+    for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2,x1=(48+Math.cos(a)*41.5).toFixed(1),y1=(48+Math.sin(a)*41.5).toFixed(1),x2=(48+Math.cos(a)*46).toFixed(1),y2=(48+Math.sin(a)*46).toFixed(1);r+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#FFE8A3" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';}
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true">'+r+'</svg>';
+  }
+  if(id==='mint'){
+    return '<svg class="ring-fx ring-spin" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="4" r="3" fill="#D9F99D"/><circle cx="48" cy="4" r="5.5" fill="#4ADE80" opacity=".35"/><circle cx="48" cy="92" r="2.2" fill="#ECFCCB" opacity=".8"/></svg>';
+  }
+  if(id==='graphite'){
+    let t='';
+    for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2,maj=i%3===0,x1=(48+Math.cos(a)*(maj?41:42.5)).toFixed(1),y1=(48+Math.sin(a)*(maj?41:42.5)).toFixed(1),x2=(48+Math.cos(a)*45.5).toFixed(1),y2=(48+Math.sin(a)*45.5).toFixed(1);t+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#F4F4F5" stroke-width="'+(maj?'1.8':'1')+'" stroke-linecap="round" opacity="'+(maj?'.75':'.35')+'"/>';}
+    return '<svg class="ring-fx" viewBox="0 0 96 96" aria-hidden="true">'+t+'</svg>';
+  }
+  return '';
+}
 function clockRing(sub){
   const t=now(),hh=pad(t.getHours())+':'+pad(t.getMinutes());
   const C=2*Math.PI*38,p=((t.getHours()*60+t.getMinutes())%720)/720,off=(C*(1-p)).toFixed(1);
-  return '<div class="ring clk-ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hClkFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg><div class="c"><b id="hClk">'+hh+'</b><small>'+(sub||'сейчас')+'</small></div></div>';
+  return '<div class="ring clk-ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hClkFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg>'+ringDecoSvg()+'<div class="c"><b id="hClk">'+hh+'</b><small>'+(sub||'сейчас')+'</small></div></div>';
 }
 function renderHero(st){
   const{ls,real,first,last,diff,d,cur,nxt,nm,isLatest}=st;
   const box=$('heroIn');let html='',sig='',upd=null;
   const roomTxt=l=>l.info.rooms.length?'каб. <b>'+esc(l.info.rooms.join(' / '))+'</b>':'';
   const em=l=>S.emoji?l.info.icon:'📚';
-  if(!getDay(SEL).classes[CLS]){sig='missing'+SEL+CLS;html='<span class="h-lab">'+esc(CLS)+'</span><div class="h-grid"><div><div class="h-big">Нет данных</div><div class="h-sub">Расписание этого класса за выбранный день не сохранено</div></div>'+clockRing('сейчас')+'</div>';}
-  else if(!real.length){sig='none'+CLS;html='<span class="h-lab">'+esc(CLS)+'</span><div class="h-grid"><div><div class="h-big">Уроков нет</div><div class="h-sub">В таблице для этого класса пусто — можно отдыхать</div></div>'+clockRing('отдых')+'</div>';}
-  else if(diff<0){sig='past'+SEL+isLatest;html='<span class="h-lab">'+(isLatest?'⏳ Ждём новое расписание':'🗂️ Архив')+'</span><div class="h-grid"><div><div class="h-big">'+(isLatest?'Новое расписание ещё не выложили':'Расписание за '+d.getDate()+' '+MONTHS[d.getMonth()])+'</div><div class="h-sub">'+(isLatest?'Как только его выложат, оно появится здесь само':'Сохранённая версия дня · '+lessonsWord(real.length))+'</div></div>'+clockRing('сейчас')+'</div>';}
+  if(!getDay(SEL).classes[CLS]){sig='missing'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+esc(CLS)+'</span><div class="h-big">Нет данных</div><div class="h-sub">Расписание этого класса за выбранный день не сохранено</div></div>'+clockRing('сейчас')+'</div>';}
+  else if(!real.length){sig='none'+CLS;html='<div class="h-grid"><div><span class="h-lab">'+esc(CLS)+'</span><div class="h-big">Уроков нет</div><div class="h-sub">В таблице для этого класса пусто — можно отдыхать</div></div>'+clockRing('отдых')+'</div>';}
+  else if(diff<0){sig='past'+SEL+isLatest;html='<div class="h-grid"><div><span class="h-lab">'+(isLatest?'⏳ Ждём новое расписание':'🗂️ Архив')+'</span><div class="h-big">'+(isLatest?'Новое расписание ещё не выложили':'Расписание за '+d.getDate()+' '+MONTHS[d.getMonth()])+'</div><div class="h-sub">'+(isLatest?'Как только его выложат, оно появится здесь само':'Сохранённая версия дня · '+lessonsWord(real.length))+'</div></div>'+clockRing('сейчас')+'</div>';}
   else if(diff>0){const when=diff===1?'Завтра':WEEKDAYS[d.getDay()];const f=first||real[0];sig='fut'+SEL+CLS+S.emoji;
-    html='<span class="h-lab">🗓️ '+when+' · '+lessonsWord(real.length)+'</span><div class="h-grid"><div><div class="h-big">'+(first?'К '+fmt(first.time.start)+' — '+esc(first.info.title):esc(f.info.title))+'</div><div class="h-sub">'+(first?roomTxt(first):'')+'</div></div>'+clockRing(first?fmt(first.time.start):'скоро')+'</div>'+(first?'<div class="h-chips"><span style="--k:0">🔔 '+fmt(first.time.start)+' – '+fmt(last.time.end)+'</span><span style="--k:1">🎒 '+lessonsWord(real.length)+'</span>'+(ls.some(l=>!l.info)?'<span style="--k:2">☕ есть окно</span>':'')+'</div>':'');}
+    html='<div class="h-grid"><div><span class="h-lab">🗓️ '+when+' · '+lessonsWord(real.length)+'</span><div class="h-big">'+(first?'К '+fmt(first.time.start)+' — '+esc(first.info.title):esc(f.info.title))+'</div><div class="h-sub">'+(first?roomTxt(first):'')+'</div></div>'+clockRing(first?fmt(first.time.start):'скоро')+'</div>'+(first?'<div class="h-chips"><span style="--k:0">🔔 '+fmt(first.time.start)+' – '+fmt(last.time.end)+'</span><span style="--k:1">🎒 '+lessonsWord(real.length)+'</span>'+(ls.some(l=>!l.info)?'<span style="--k:2">☕ есть окно</span>':'')+'</div>':'');}
   else if(cur>=0){const l=ls[cur];const left=Math.max(1,Math.ceil(l.time.end-nm));const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));const C=2*Math.PI*38;const off=(C*(1-p)).toFixed(1);const nx=ls.slice(cur+1).find(x=>x.info);sig='now'+SEL+CLS+cur+S.emoji;
-    html='<span class="h-lab"><span class="dot"></span>Сейчас · '+esc(l.num)+' урок</span><div class="h-grid"><div><div class="h-big">'+(S.emoji?l.info.icon+' ':'')+esc(l.info.title)+'</div><div class="h-sub">'+roomTxt(l)+(roomTxt(l)?' · ':'')+'до '+fmt(l.time.end)+'</div></div><div class="ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg><div class="c"><b id="hLeft" data-to="'+left+'">'+left+'</b><small>мин</small></div></div></div>'+(nx?'<div class="h-next"><span class="e">'+em(nx)+'</span><div><span class="o">Дальше:</span> '+esc(nx.info.title)+(nx.info.rooms.length?' · каб. '+esc(nx.info.rooms.join(' / ')):'')+'</div></div>':'<div class="h-next"><span class="e">🏁</span><div>Последний урок — ещё чуть-чуть!</div></div>');
+    html='<div class="h-grid"><div><span class="h-lab"><span class="dot"></span>Сейчас · '+esc(l.num)+' урок</span><div class="h-big">'+(S.emoji?l.info.icon+' ':'')+esc(l.info.title)+'</div><div class="h-sub">'+roomTxt(l)+(roomTxt(l)?' · ':'')+'до '+fmt(l.time.end)+'</div></div><div class="ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg>'+ringDecoSvg()+'<div class="c"><b id="hLeft" data-to="'+left+'">'+left+'</b><small>мин</small></div></div></div>'+(nx?'<div class="h-next"><span class="e">'+em(nx)+'</span><div><span class="o">Дальше:</span> '+esc(nx.info.title)+(nx.info.rooms.length?' · каб. '+esc(nx.info.rooms.join(' / ')):'')+'</div></div>':'<div class="h-next"><span class="e">🏁</span><div>Последний урок — ещё чуть-чуть!</div></div>');
     upd=()=>{const fg=$('hFg');if(fg)fg.style.strokeDashoffset=off;const b=$('hLeft');if(b){b.textContent=left;b.dataset.to=left;}};}
   else if(nxt>=0){const l=ls[nxt];const wait=Math.ceil(l.time.start-nm);const before=l===first;sig='wait'+SEL+CLS+nxt+S.emoji;
-    html='<span class="h-lab">'+(before?'☀️ Скоро уроки':'🔔 Перемена')+'</span><div class="h-grid"><div><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):'')+'</div></div>'+clockRing('сейчас')+'</div>';
+    html='<div class="h-grid"><div><span class="h-lab">'+(before?'☀️ Скоро уроки':'🔔 Перемена')+'</span><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):'')+'</div></div>'+clockRing('сейчас')+'</div>';
     upd=()=>{const w=$('hWait');if(w)w.textContent=dur(wait);};}
-  else{sig='done'+SEL+CLS;html='<span class="h-lab">🎉 Свобода</span><div class="h-grid"><div><div class="h-big">Уроки закончились!</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. Хорошего вечера!</div></div>'+clockRing('сейчас')+'</div>';
+  else{sig='done'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">🎉 Свобода</span><div class="h-big">Уроки закончились!</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. Хорошего вечера!</div></div>'+clockRing('сейчас')+'</div>';
     const key='sched-party-'+SEL;if(!localStorage.getItem(key)){try{localStorage.setItem(key,'1');}catch(e){}setTimeout(()=>{const r=$('hero').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,140);},700);}}
   sig+='|'+CUR_THEME.id;
   if(HERO_SIG===sig){if(upd)upd();return;}
