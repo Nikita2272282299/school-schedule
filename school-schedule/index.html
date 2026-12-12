@@ -201,9 +201,29 @@ html.noanim .ring .ring-spin{animation:none!important}
 .h-chips span{font-size:13px;font-weight:700;padding:7px 11px;border-radius:12px;background:rgba(255,255,255,.18);animation:pop .55s var(--spring) both;animation-delay:calc(.35s + var(--k,0) * .08s)}
 
 /* ---------- lessons ---------- */
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 4px 12px}
-.sec h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
-.sec span{font-size:13.5px;color:var(--muted);font-weight:700}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 4px 12px}
+.sec-l{min-width:0}
+.sec h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.sec span{display:block;margin-top:2px;font-size:13px;color:var(--muted);font-weight:700}
+.nhw-add{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--text);transition:transform .2s var(--spring),border-color .2s}
+.nhw-add:active{transform:scale(.94)}
+.mega .nhw-add{background:rgba(4,18,36,.82);border-color:rgba(125,211,252,.48);color:#BAE6FD}
+.nhw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.nhw-chips button{padding:6px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--pill);border:1px solid var(--line);transition:transform .2s var(--spring),background .2s,color .2s}
+.nhw-chips button:active{transform:scale(.93)}
+.nhw-chips button.on{color:#fff;background:var(--sel);border-color:transparent}
+.nhw-sel-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.nhw-sel-row label{font-size:12.5px;font-weight:700;color:var(--muted);flex:none}
+.nhw-sel-row select{flex:1;min-width:0;font:inherit;font-size:14px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.nhw-match{margin-top:10px;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.35}
+.nhw-match.found{border-color:var(--live);color:var(--text)}
+.nhw-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.nhw-list-h{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:0 4px 2px}
+.dt-nhw{margin-top:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,var(--c2),var(--pill));border:1px solid var(--c3)}
+.dt-nhw small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.dt-nhw p{margin:5px 0 0;font-size:14.5px;font-weight:700;line-height:1.35;white-space:pre-wrap}
+.dt-nhw-btns{display:flex;gap:8px;margin-top:9px}
+.dt-nhw-btns button{padding:6px 11px;border-radius:10px;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--text)}
 ol{list-style:none;margin:0;padding:0}
 .ls{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;animation:rise .6s var(--spring) both;animation-delay:calc(.2s + var(--i,0) * 55ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}
@@ -657,7 +677,7 @@ html.noanim .mega-banner::after{animation:none!important}
 
   <main id="dayView">
     <section class="hero" id="hero" aria-live="polite"><span class="hbg"></span><span class="hdeco" id="hdeco"></span><span class="snowcap"></span><span class="shine"></span><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span><div id="heroIn"></div></section>
-    <div class="sec"><h2 id="secTitle">Уроки</h2><span id="summary"></span></div>
+    <div class="sec"><div class="sec-l"><h2 id="secTitle">Уроки</h2><span id="summary"></span></div><button type="button" class="nhw-add glass" id="nextHwBtn">📝 ДЗ на след. урок</button></div>
     <div id="dayNotes"></div>
     <div id="hwBar"></div>
     <ol id="lessons"></ol>
@@ -761,6 +781,30 @@ html.noanim .mega-banner::after{animation:none!important}
   <div class="grab"></div>
   <div class="sh-head"><h3 id="dtHead">Урок</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
   <div id="dtBody"></div>
+</section>
+
+<section class="sheet" id="nextHwSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="ДЗ на следующий урок">
+  <div class="grab"></div>
+  <div class="sh-head"><h3 id="nhwHead">ДЗ на след. урок</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="dt-hw" style="margin-top:4px">
+    <div class="dt-hw-head"><small>📚 Предмет</small><span class="dt-hw-st">Напомнит, когда будет урок</span></div>
+    <div class="nhw-chips" id="nhwChips"></div>
+    <div class="nhw-sel-row"><label for="nhwSubj">Или выбери:</label><select id="nhwSubj"></select></div>
+    <textarea id="nhwText" placeholder="Что задали? Например: стр. 42 упр. 5, выучить слова…"></textarea>
+    <div class="hw-presets" id="nhwWhen">
+      <button type="button" data-w="eve_and_before" class="on">Накануне 18:00 + до урока</button>
+      <button type="button" data-w="eve">Накануне 18:00</button>
+      <button type="button" data-w="morning">Утром в 7:30</button>
+      <button type="button" data-w="before">За 30 мин до урока</button>
+    </div>
+    <div class="nhw-match" id="nhwMatchInfo">⏳ Проверяю расписание…</div>
+    <div class="hw-actions">
+      <button type="button" class="btn pri" id="nhwSave">Сохранить</button>
+      <button type="button" class="btn" id="nhwDone" style="display:none">✓ Готово</button>
+      <button type="button" class="btn" id="nhwDel" style="display:none">Удалить</button>
+    </div>
+  </div>
+  <div class="nhw-list" id="nhwList"></div>
 </section>
 
 <div class="toast glass" id="toast"></div>
@@ -1159,7 +1203,7 @@ function renderList(st){
   const nb=$('dayNotes');
   if(nb){nb.className=notes.length?'day-notes':'';nb.innerHTML=notes.map(nt=>'<div class="day-note glass"><span>📌</span><div>'+esc(nt)+'</div></div>').join('');}
   const doneN=live?ls.filter(l=>l.time&&nm>=l.time.end).length:-1;
-  const hwSig=ls.map(l=>{const h=getHw(SEL,CLS,l.num);return h?(h.text.length+':'+(h.remindAt||0)+':'+(h.done?1:0)):'';}).join(',');
+  const hwSig=ls.map(l=>{const h=getHw(SEL,CLS,l.num);const nh=getNextHwForLesson(SEL,CLS,l);return (h?(h.text.length+':'+(h.remindAt||0)+':'+(h.done?1:0)):'')+'/'+(nh.length?nh.map(x=>x.id+':'+(x.done?1:0)).join('+'):'');}).join(',')+'|'+NEXT_HW.length;
   const sig=[SEL,CLS,cur,nxt,doneN,S.emoji,CUR_THEME.id,live,notes.join('|'),hwSig].join('|');
   renderHwBar();
   const ol=$('lessons');
@@ -1181,7 +1225,8 @@ function renderList(st){
     let pg='';if(cls.includes('now')){const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));pg='<span class="pg"><i id="pgNow" style="width:'+(p*100).toFixed(1)+'%"></i></span>';}
     const badge=cls.includes('now')?'<span class="badge">сейчас</span>':cls.includes('next')?'<span class="badge">далее</span>':'';
     const hw=getHw(SEL,CLS,l.num);
-    const hwBadge=hw?(hw.done?'<span class="hw-tag done">✓ ДЗ</span>':(hw.remindAt?'<span class="hw-tag rem">📝 ⏰ '+esc(fmtRemindShort(hw.remindAt))+'</span>':'<span class="hw-tag">📝 ДЗ</span>')):'';
+    const nhw=getNextHwForLesson(SEL,CLS,l);
+    const hwBadge=hw?(hw.done?'<span class="hw-tag done">✓ ДЗ</span>':(hw.remindAt?'<span class="hw-tag rem">📝 ⏰ '+esc(fmtRemindShort(hw.remindAt))+'</span>':'<span class="hw-tag">📝 ДЗ</span>')):(nhw.length?'<span class="hw-tag rem">📝 ДЗ</span>':'');
     const icon=S.emoji?inf.icon:esc(inf.title.charAt(0));
     out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
   });
@@ -1861,14 +1906,86 @@ syncInstallUi();
 
 /* ---------- homework & custom reminders ---------- */
 const LS_HW='sched-hw-v1';
+const LS_NHW='sched-nhw-v1';
 let HW={};try{HW=JSON.parse(localStorage.getItem(LS_HW)||'{}')||{};}catch(e){}
 if(!HW||typeof HW!=='object')HW={};
+let NEXT_HW=[];try{NEXT_HW=JSON.parse(localStorage.getItem(LS_NHW)||'[]')||[];}catch(e){}
+if(!Array.isArray(NEXT_HW))NEXT_HW=[];
 function hwKey(dateK,cls,num){return dateK+'|'+cls+'|'+num;}
 function getHw(dateK,cls,num){return HW[hwKey(dateK,cls,num)]||null;}
 function saveHw(){
   const ks=Object.keys(HW);
   if(ks.length>150){ks.sort((a,b)=>(HW[a].updatedAt||0)-(HW[b].updatedAt||0)).slice(0,ks.length-120).forEach(k=>delete HW[k]);}
   try{localStorage.setItem(LS_HW,JSON.stringify(HW));}catch(e){}
+}
+function saveNextHw(){
+  if(NEXT_HW.length>80)NEXT_HW=NEXT_HW.slice(-60);
+  try{localStorage.setItem(LS_NHW,JSON.stringify(NEXT_HW));}catch(e){}
+}
+function normSubj(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
+function subjectMatches(lessonTitle,hwSubj){
+  const a=normSubj(lessonTitle),b=normSubj(hwSubj);
+  if(!a||!b)return false;
+  if(a===b)return true;
+  const parts=a.split('/').map(x=>x.trim()).filter(Boolean);
+  for(const p of parts){if(p===b||p.indexOf(b)===0||b.indexOf(p)===0)return true;}
+  return false;
+}
+function findNextLessonForHw(h){
+  if(!h||!h.subject)return null;
+  const cls=h.cls||CLS;
+  const afterDate=h.createdDate||'';
+  const afterMin=Number(h.afterEnd)||0;
+  for(const k of keysSorted()){
+    if(afterDate&&k<afterDate)continue;
+    const day=getDay(k);if(!day)continue;
+    const ls=day.classes[cls]||[];
+    for(const l of ls){
+      if(!l||!l.info)continue;
+      if(k===afterDate&&afterMin>0){
+        const stM=l.time?l.time.start:0;
+        if(stM<=afterMin)continue;
+      }
+      if(subjectMatches(l.info.title,h.subject))return{date:k,lesson:l};
+    }
+  }
+  return null;
+}
+function getNextHwForLesson(dateK,cls,l){
+  if(!l||!l.info)return[];
+  const out=[];
+  for(const h of NEXT_HW){
+    if(!h||h.done||h.cls!==cls)continue;
+    const m=findNextLessonForHw(h);
+    if(m&&m.date===dateK&&String(m.lesson.num)===String(l.num))out.push(h);
+  }
+  return out;
+}
+function allSubjectChoices(){
+  const seen=new Map();
+  const add=(name,icon)=>{
+    const clean=String(name||'').trim();if(!clean)return;
+    const k=normSubj(clean);
+    if(!seen.has(k))seen.set(k,{name:clean,icon:icon||'📘'});
+  };
+  for(const k of keysSorted()){
+    const day=getDay(k);if(!day)continue;
+    for(const l of (day.classes[CLS]||[])){
+      if(!l||!l.info||l.info.long)continue;
+      const parts=l.info.title.split('/').map(x=>x.trim()).filter(Boolean);
+      for(const p of parts){const lk=lookup(p.split(' ')[0]);add(p,lk.icon||l.info.icon);}
+    }
+  }
+  const defaults=[['Английский','🇬🇧'],['Алгебра','➗'],['Геометрия','📐'],['Русский язык','📝'],['Литература','📚'],['Физика','⚛️'],['Химия','🧪'],['Биология','🧬'],['История','🏛️'],['География','🌍'],['Информатика','💻'],['Обществознание','⚖️'],['Вероятность и статистика','🎲'],['Физкультура','⚽'],['Труд','🛠️'],['ОБЗР','🛡️']];
+  for(const [n,ic] of defaults)add(n,ic);
+  return Array.from(seen.values());
+}
+function fmtNextMatchShort(m){
+  if(!m)return '⏳ ждёт урок';
+  const d=fromIso(m.date),diff=dayDiff(d);
+  if(diff===0)return '🔔 сегодня'+(m.lesson.time?' '+fmt(m.lesson.time.start):'');
+  if(diff===1)return '🔜 завтра'+(m.lesson.time?' '+fmt(m.lesson.time.start):'');
+  return '🔜 '+WD_SHORT[d.getDay()]+', '+d.getDate()+'.'+pad(d.getMonth()+1);
 }
 function toLocalDtVal(ts){
   if(!ts)return '';
@@ -1895,24 +2012,73 @@ function fmtRemindFull(ts){
 }
 function renderHwBar(){
   const box=$('hwBar');if(!box)return;
-  const items=Object.entries(HW).filter(([,h])=>h&&h.cls===CLS&&!h.done&&(h.text||h.remindAt))
-    .sort((a,b)=>((a[1].remindAt||9e15)-(b[1].remindAt||9e15))).slice(0,4);
-  if(!items.length){box.className='';box.innerHTML='';return;}
   const tms=Date.now();
-  box.className='hw-bar';
-  box.innerHTML=items.map(([k,h])=>{
+  const rows=[];
+  for(const h of NEXT_HW){
+    if(!h||h.cls!==CLS||h.done)continue;
+    const m=findNextLessonForHw(h);
+    const due=!!(m&&dayDiff(fromIso(m.date))<=0);
+    rows.push({sort:m?fromIso(m.date).getTime():8e15,html:'<button type="button" class="hw-item glass'+(due?' due':'')+'" data-nhw="'+esc(h.id)+'"><span class="hw-l"><span>'+esc(h.icon||'📝')+'</span><span class="hw-tx">'+esc(h.subject)+' · след. урок<small>'+esc(h.text)+'</small></span></span><span class="hw-tm">'+esc(fmtNextMatchShort(m))+'</span></button>'});
+  }
+  for(const [k,h] of Object.entries(HW)){
+    if(!h||h.cls!==CLS||h.done||(!h.text&&!h.remindAt))continue;
     const due=h.remindAt&&h.remindAt<=tms;
     const tm=h.remindAt?(due?'⏰ Пора!':'⏰ '+fmtRemindShort(h.remindAt)):'📝 ДЗ';
-    return '<button type="button" class="hw-item glass'+(due?' due':'')+'" data-hw="'+esc(k)+'"><span class="hw-l"><span>📝</span><span class="hw-tx">'+esc(h.subject||'Урок')+'<small>'+esc(h.text||'Напоминание по уроку')+'</small></span></span><span class="hw-tm">'+esc(tm)+'</span></button>';
-  }).join('');
+    rows.push({sort:h.remindAt||9e15,html:'<button type="button" class="hw-item glass'+(due?' due':'')+'" data-hw="'+esc(k)+'"><span class="hw-l"><span>📝</span><span class="hw-tx">'+esc(h.subject||'Урок')+'<small>'+esc(h.text||'Напоминание по уроку')+'</small></span></span><span class="hw-tm">'+esc(tm)+'</span></button>'});
+  }
+  if(!rows.length){box.className='';box.innerHTML='';return;}
+  rows.sort((a,b)=>a.sort-b.sort);
+  box.className='hw-bar';
+  box.innerHTML=rows.slice(0,5).map(r=>r.html).join('');
 }
 if($('hwBar'))$('hwBar').onclick=e=>{
+  const nb=e.target.closest('[data-nhw]');
+  if(nb){openNextHwSheet({id:nb.dataset.nhw});return;}
   const b=e.target.closest('[data-hw]');if(!b)return;
   const h=HW[b.dataset.hw];if(!h)return;
   if(h.date&&DAYS[h.date]&&h.date!==SEL){SEL=h.date;USER_PICK=true;HERO_SIG=LIST_SIG='';render();}
   const idx=CUR_LS.findIndex(l=>String(l.num)===String(h.num));
   if(idx>=0)openLessonDetail(idx);
 };
+function checkNextHwReminders(){
+  const t=now(),tms=t.getTime(),tk=iso(t);
+  let changed=false;
+  for(const h of NEXT_HW){
+    if(!h||h.done||h.cls!==CLS)continue;
+    const m=findNextLessonForHw(h);
+    if(!m)continue;
+    const d=fromIso(m.date);
+    const stM=m.lesson.time?m.lesson.time.start:8*60;
+    const enM=m.lesson.time?m.lesson.time.end:stM+40;
+    const lessonStart=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(stM/60),stM%60).getTime();
+    const lessonEnd=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(enM/60),enM%60).getTime();
+    const eveTs=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1,18,0).getTime();
+    const mornTs=new Date(d.getFullYear(),d.getMonth(),d.getDate(),7,30).getTime();
+    const preTs=lessonStart-30*60e3;
+    const w=h.when||'eve_and_before';
+    if((w==='eve_and_before'||w==='eve')&&!h.firedEve&&tms>=eveTs&&tms<lessonStart){
+      h.firedEve=true;changed=true;
+      const head=(m.date===tk?'📝 Сегодня ':'📝 Завтра ')+h.subject+'!';
+      const body='Не забудь ДЗ: '+(h.text||'проверь задание');
+      notifySys(head,body,'nhw-eve-'+h.id);
+      toast(head+' '+(h.text.length>36?h.text.slice(0,36)+'…':h.text));
+    }else if(w==='morning'&&!h.firedPre&&tms>=mornTs&&tms<lessonStart){
+      h.firedPre=true;changed=true;
+      const head='🌅 Сегодня '+h.subject+'!';
+      const body='ДЗ: '+(h.text||'проверь задание');
+      notifySys(head,body,'nhw-morn-'+h.id);
+      toast(head+' '+(h.text.length>36?h.text.slice(0,36)+'…':h.text));
+    }else if((w==='eve_and_before'||w==='before')&&!h.firedPre&&tms>=preTs&&tms<=lessonEnd){
+      h.firedPre=true;changed=true;
+      const head='⏰ Скоро '+h.subject+(m.lesson.time?' ('+fmt(stM)+')':'')+'!';
+      const body='ДЗ: '+(h.text||'проверь задание');
+      notifySys(head,body,'nhw-pre-'+h.id);
+      toast(head+' '+(h.text.length>36?h.text.slice(0,36)+'…':h.text));
+    }
+  }
+  if(changed)saveNextHw();
+  return changed;
+}
 function checkHwReminders(){
   const tms=Date.now();
   let changed=false;
@@ -1926,8 +2092,95 @@ function checkHwReminders(){
       toast('⏰ ДЗ ('+subj+'): '+(body.length>42?body.slice(0,42)+'…':body));
     }
   }
-  if(changed){saveHw();LIST_SIG='';renderHwBar();render();}
+  const nChanged=checkNextHwReminders();
+  if(changed)saveHw();
+  if(changed||nChanged){LIST_SIG='';renderHwBar();render();}
 }
+let NHW_EDIT_ID='',NHW_CTX=null;
+function openNextHwSheet(opts){
+  opts=opts||{};
+  const choices=allSubjectChoices();
+  const editItem=opts.id?NEXT_HW.find(x=>x.id===opts.id):null;
+  NHW_EDIT_ID=editItem?editItem.id:'';
+  const tNow=now();
+  NHW_CTX=editItem?{createdDate:editItem.createdDate,afterEnd:editItem.afterEnd||0}:{createdDate:opts.createdDate||iso(tNow),afterEnd:opts.afterEnd!=null?opts.afterEnd:(tNow.getHours()*60+tNow.getMinutes())};
+  const initSubj=editItem?editItem.subject:(opts.subject||(choices[0]?choices[0].name:'Английский'));
+  if(initSubj&&!choices.some(c=>normSubj(c.name)===normSubj(initSubj))){
+    const lk=lookup(initSubj.split(' ')[0]);choices.unshift({name:initSubj,icon:lk.icon||'📘'});
+  }
+  const sel=$('nhwSubj'),chips=$('nhwChips'),txt=$('nhwText'),whenBox=$('nhwWhen'),matchEl=$('nhwMatchInfo');
+  $('nhwHead').textContent=editItem?'Изменить ДЗ на след. урок':'ДЗ на следующий урок';
+  sel.innerHTML=choices.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.icon+' '+c.name)+'</option>').join('');
+  const matchedChoice=choices.find(c=>normSubj(c.name)===normSubj(initSubj))||choices[0];
+  sel.value=matchedChoice?matchedChoice.name:'';
+  chips.innerHTML=choices.slice(0,8).map(c=>'<button type="button" data-subj="'+esc(c.name)+'" class="'+(c.name===sel.value?'on':'')+'">'+esc(c.icon+' '+c.name)+'</button>').join('');
+  txt.value=editItem?editItem.text:(opts.text||'');
+  const curWhen=editItem?(editItem.when||'eve_and_before'):'eve_and_before';
+  whenBox.querySelectorAll('button[data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===curWhen));
+  $('nhwDone').style.display=editItem?'':'none';
+  $('nhwDone').textContent=editItem&&editItem.done?'Вернуть':'✓ Готово';
+  $('nhwDel').style.display=editItem?'':'none';
+  const syncMatch=()=>{
+    const subj=sel.value;
+    chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.subj===subj));
+    const probe={cls:CLS,subject:subj,createdDate:NHW_CTX.createdDate,afterEnd:NHW_CTX.afterEnd};
+    const m=findNextLessonForHw(probe);
+    if(m){
+      const d=fromIso(m.date);
+      matchEl.className='nhw-match found';
+      matchEl.textContent='🔜 Ближайший урок в расписании: '+WD_SHORT[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()]+' · '+m.lesson.num+' урок'+(m.lesson.time?' ('+fmt(m.lesson.time.start)+')':'')+'. Напомню автоматически!';
+    }else{
+      matchEl.className='nhw-match';
+      matchEl.textContent='⏳ Этого урока пока нет в расписании — как только он появится, сразу привяжется и напомнит!';
+    }
+  };
+  sel.onchange=syncMatch;
+  chips.onclick=e=>{const b=e.target.closest('button[data-subj]');if(!b)return;buzz();sel.value=b.dataset.subj;syncMatch();};
+  whenBox.onclick=e=>{const b=e.target.closest('button[data-w]');if(!b)return;buzz();whenBox.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));};
+  syncMatch();
+  const listEl=$('nhwList');
+  const activeAll=NEXT_HW.filter(h=>h&&h.cls===CLS&&!h.done);
+  if(activeAll.length){
+    listEl.innerHTML='<div class="nhw-list-h">Активные ДЗ на след. уроки ('+activeAll.length+')</div>'+activeAll.map(h=>{
+      const m=findNextLessonForHw(h);
+      return '<button type="button" class="hw-item glass" data-edit-nhw="'+esc(h.id)+'"><span class="hw-l"><span>'+esc(h.icon||'📝')+'</span><span class="hw-tx">'+esc(h.subject)+'<small>'+esc(h.text)+'</small></span></span><span class="hw-tm">'+esc(fmtNextMatchShort(m))+'</span></button>';
+    }).join('');
+  }else listEl.innerHTML='';
+  listEl.onclick=e=>{const b=e.target.closest('[data-edit-nhw]');if(!b)return;buzz();openNextHwSheet({id:b.dataset.editNhw});};
+  openSheet('nextHwSheet');
+}
+if($('nextHwBtn'))$('nextHwBtn').onclick=()=>{buzz();openNextHwSheet();};
+if($('nhwSave'))$('nhwSave').onclick=async()=>{
+  buzz();
+  const subj=($('nhwSubj').value||'').trim();
+  const text=($('nhwText').value||'').trim();
+  if(!subj){toast('Выбери предмет');return;}
+  if(!text){toast('Напиши, что задали по «'+subj+'»');$('nhwText').focus();return;}
+  const actW=$('nhwWhen').querySelector('button.on');
+  const when=actW?actW.dataset.w:'eve_and_before';
+  const lk=lookup(subj.split(' ')[0]);
+  if(('Notification' in window)&&Notification.permission==='default'){
+    await ensureNotifPerm();syncWebNotifUi();
+  }
+  const ex=NHW_EDIT_ID?NEXT_HW.find(x=>x.id===NHW_EDIT_ID):null;
+  if(ex){
+    ex.subject=subj;ex.icon=lk.icon||'📝';ex.text=text;ex.when=when;ex.done=false;ex.firedEve=false;ex.firedPre=false;ex.updatedAt=Date.now();
+  }else{
+    NEXT_HW.push({id:'nhw_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),cls:CLS,subject:subj,icon:lk.icon||'📝',text,createdDate:NHW_CTX?NHW_CTX.createdDate:iso(now()),afterEnd:NHW_CTX?NHW_CTX.afterEnd:0,when,done:false,firedEve:false,firedPre:false,createdAt:Date.now(),updatedAt:Date.now()});
+  }
+  saveNextHw();LIST_SIG='';render();closeSheet();checkNextHwReminders();
+  const m=findNextLessonForHw(ex||NEXT_HW[NEXT_HW.length-1]);
+  toast(m?'📝 Записано! Напомню к уроку «'+subj+'» ('+fmtNextMatchShort(m)+')':'📝 Записано! Напомню, как только появится «'+subj+'»');
+};
+if($('nhwDone'))$('nhwDone').onclick=()=>{
+  buzz();const ex=NEXT_HW.find(x=>x.id===NHW_EDIT_ID);if(!ex)return;
+  ex.done=!ex.done;ex.updatedAt=Date.now();saveNextHw();LIST_SIG='';render();closeSheet();
+  toast(ex.done?'✅ ДЗ выполнено!':'↩️ ДЗ возвращено');
+};
+if($('nhwDel'))$('nhwDel').onclick=()=>{
+  buzz();NEXT_HW=NEXT_HW.filter(x=>x.id!==NHW_EDIT_ID);saveNextHw();LIST_SIG='';render();closeSheet();
+  toast('🗑️ ДЗ удалено');
+};
 
 /* ---------- detail ---------- */
 function openLessonDetail(idx){
@@ -1936,12 +2189,14 @@ function openLessonDetail(idx){
   let status='';if(st.live&&l.time){if(st.nm>=l.time.end)status='✅ Уже прошёл';else if(st.nm>=l.time.start)status='🟢 Идёт сейчас · осталось '+dur(l.time.end-st.nm);else status='⏳ Через '+dur(l.time.start-st.nm);}
   const hk=hwKey(SEL,CLS,l.num);
   const existing=HW[hk]||null;
+  const matchedNhw=getNextHwForLesson(SEL,CLS,l);
   const subjName=inf?inf.title:'Окно';
   $('dtHead').textContent=l.num+' урок';
   $('dtBody').innerHTML='<div class="dt-hero" style="--c:'+c+';--c2:'+rgba(c,.18)+';--c3:'+rgba(c,.4)+'"><div class="dt-emoji">'+(inf?inf.icon:'☕')+'</div><div class="dt-t">'+esc(subjName)+'</div><div class="dt-s">'+(l.time?fmt(l.time.start)+' – '+fmt(l.time.end)+' · '+(l.time.end-l.time.start)+' мин':'')+'</div></div>'+
     '<div class="dt-grid"><div class="dt-box"><small>Кабинет</small><b>'+(inf&&inf.rooms.length?esc(inf.rooms.join(' / ')):'—')+'</b></div><div class="dt-box"><small>День</small><b>'+WD_SHORT[st.d.getDay()]+', '+st.d.getDate()+' '+MONTHS[st.d.getMonth()]+'</b></div></div>'+
     (status?'<div class="dt-box wide">'+status+'</div>':'')+
     (inf&&inf.groups?'<div class="dt-box wide"><small>Группы</small>'+inf.groups.map(g=>'<div>'+esc(g)+'</div>').join('')+'</div>':'')+
+    (matchedNhw.length?matchedNhw.map(nh=>'<div class="dt-nhw" style="--c:'+c+';--c2:'+rgba(c,.16)+';--c3:'+rgba(c,.38)+'"><small>📝 ДЗ к этому уроку (записано заранее)</small><p>'+esc(nh.text)+'</p><div class="dt-nhw-btns"><button type="button" data-nhw-done="'+esc(nh.id)+'">✓ Готово</button><button type="button" data-nhw-edit="'+esc(nh.id)+'">Изменить</button></div></div>').join(''):'')+
     '<div class="dt-hw">'+
       '<div class="dt-hw-head"><small>📝 Домашка и напоминание</small><span class="dt-hw-st" id="hwSt">'+(existing&&existing.done?'✅ Выполнено':(existing&&existing.remindAt?'⏰ '+esc(fmtRemindFull(existing.remindAt)):'Не задано'))+'</span></div>'+
       '<textarea id="hwText" placeholder="Например: §12, №345, выучить формулы…">'+esc(existing?existing.text:'')+'</textarea>'+
@@ -1955,10 +2210,21 @@ function openLessonDetail(idx){
       '<div class="hw-dt-row"><label for="hwTime">Напомнить:</label><input type="datetime-local" id="hwTime" value="'+esc(existing&&existing.remindAt?toLocalDtVal(existing.remindAt):'')+'"></div>'+
       '<div class="hw-actions">'+
         '<button type="button" class="btn pri" id="hwSave">Сохранить</button>'+
+        (inf?'<button type="button" class="btn" id="hwToNext">➡️ На след. урок</button>':'')+
         (existing?'<button type="button" class="btn" id="hwDone">'+(existing.done?'Вернуть':'✓ Готово')+'</button><button type="button" class="btn" id="hwDel">Удалить</button>':'')+
       '</div>'+
     '</div>'+
     (inf?'<div class="dt-raw"><small>Как записано в таблице</small>'+esc(inf.raw)+'</div>':'');
+  $('dtBody').querySelectorAll('[data-nhw-done]').forEach(b=>b.onclick=()=>{
+    buzz();const it=NEXT_HW.find(x=>x.id===b.dataset.nhwDone);if(!it)return;
+    it.done=true;it.updatedAt=Date.now();saveNextHw();LIST_SIG='';render();closeSheet();toast('✅ ДЗ выполнено!');
+  });
+  $('dtBody').querySelectorAll('[data-nhw-edit]').forEach(b=>b.onclick=()=>{buzz();openNextHwSheet({id:b.dataset.nhwEdit});});
+  if($('hwToNext'))$('hwToNext').onclick=()=>{
+    buzz();
+    const firstSubj=subjName.split('/')[0].trim();
+    openNextHwSheet({subject:firstSubj,text:($('hwText').value||'').trim(),createdDate:SEL,afterEnd:l.time?l.time.end:1440});
+  };
   const timeInp=$('hwTime'),stEl=$('hwSt'),txtInp=$('hwText');
   const updSt=()=>{const v=timeInp.value?new Date(timeInp.value).getTime():0;stEl.textContent=v&&!isNaN(v)?'⏰ '+fmtRemindFull(v):'Без напоминания';};
   timeInp.onchange=updSt;
@@ -2302,7 +2568,7 @@ async function load(manual){
   finally{
     LIVE=ok?'live':(mirror==='partial'?'partial':(mirror?'mirror':false));LOADING=false;rb.classList.remove('spin');
     if(CHANGED)HERO_SIG=LIST_SIG='';
-    try{autoSel();render();notifyScheduleDiff(prevSnap);}catch(e){}
+    try{autoSel();render();notifyScheduleDiff(prevSnap);checkHwReminders();}catch(e){}
     pushNative();
   }
   if(manual)toast(ok?'✅ Расписание из таблицы':mirror==='partial'?'⚠️ Данные могут быть неполными':mirror?'✅ Обновлено с сервера':'📡 Нет связи — показываю сохранённое');
