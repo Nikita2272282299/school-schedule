@@ -38,9 +38,9 @@ const THEMES=[
   v:{orb:'rgba(224,242,254,.50)',acc:'#E0F2FE',live:'#3B82F6',bg:'#F1F6FF',b1:'#BFDBFE',b2:'#C7D2FE',b3:'#A5F3FC',text:'#0F1B33',muted:'rgba(15,27,51,.64)',dim:'rgba(15,27,51,.42)',hero:'linear-gradient(120deg,#3B82F6,#6366F1,#8B5CF6,#2563EB,#3B82F6)',glow:'rgba(99,102,241,.5)',sel:'linear-gradient(150deg,#60A5FA,#6366F1)',title:'linear-gradient(90deg,#1E3A8A,#4F46E5,#7C3AED,#2563EB,#1E3A8A)',tag:'linear-gradient(90deg,#BFDBFE,#DDD6FE)'}},
  {id:'newyear',tg:['🎄','🎁','✨','🌟'],name:'Новый год',e:'🎄',dark:1,fx:'ny',fxc:'#FFFFFF',fxc2:'#FFD166',conf:['#EF4444','#FFD166','#22C55E','#FFFFFF','#F59E0B'],
   v:{orb:'rgba(255,209,102,.38)',acc:'#FFD166',live:'#FFD166',bg:'#06100C',b1:'#B91C1C',b2:'#15803D',b3:'#D4A017',bo:'.5',hero:'linear-gradient(120deg,#B91C1C,#DC2626,#9F1239,#14532D,#166534,#B91C1C)',glow:'rgba(220,38,38,.6)',sel:'linear-gradient(150deg,#EF4444,#B91C1C)',title:'linear-gradient(90deg,#FFFFFF,#FFE8A3,#FFD166,#FFFFFF,#FCA5A5,#FFFFFF)',tag:'linear-gradient(90deg,#FFD166,#F59E0B)',tagtext:'#3A1A00'}},
- {id:'graphite',tg:['🖤','⚡','🌑','🌙'],name:'Чёрная',e:'🖤',dark:1,vip:1,fx:'graphite',fxc:'#E5E7EB',fxc2:'#71717A',conf:['#FFFFFF','#D4D4D8','#71717A','#27272A','#F4F4F5'],
+ {id:'graphite',tg:['🖤','⚡','🌑','🌙'],name:'Чёрная',e:'🖤',dark:1,fx:'graphite',fxc:'#E5E7EB',fxc2:'#71717A',conf:['#FFFFFF','#D4D4D8','#71717A','#27272A','#F4F4F5'],
   v:{orb:'rgba(255,255,255,.16)',acc:'#F4F4F5',live:'#E4E4E7',bg:'#000000',sheet:'rgba(6,6,8,.985)',card:'rgba(255,255,255,.045)',cardhi:'rgba(255,255,255,.09)',line:'rgba(255,255,255,.10)',b1:'#18181B',b2:'#27272A',b3:'#09090B',bo:'.28',hero:'linear-gradient(135deg,#040406,#121216,#1D1D22,#0A0A0D,#020203)',glow:'rgba(255,255,255,.18)',sel:'linear-gradient(150deg,#F4F4F5,#A1A1AA)',title:'linear-gradient(90deg,#FFFFFF,#D4D4D8,#71717A,#F4F4F5,#FFFFFF)',tag:'linear-gradient(90deg,#F4F4F5,#D4D4D8)',tagtext:'#000000'}},
- {id:'vip',tg:['👑','✨','🥂','🌙'],name:'VIP',e:'👑',dark:1,vip:1,fx:'vip',fxc:'#F6D365',fxc2:'#FFF6D6',conf:['#FDE68A','#D4A034','#FFF8DC','#F59E0B','#FFFFFF'],
+ {id:'vip',tg:['👑','✨','🥂','🌙'],name:'Золото',e:'👑',dark:1,fx:'vip',fxc:'#F6D365',fxc2:'#FFF6D6',conf:['#FDE68A','#D4A034','#FFF8DC','#F59E0B','#FFFFFF'],
   v:{orb:'rgba(253,230,138,.36)',acc:'#FDE68A',live:'#F5C451',bg:'#07060A',b1:'#9A6B16',b2:'#C8962E',b3:'#4A2C0A',bo:'.36',hero:'linear-gradient(125deg,#181209,#3D2B10,#7C5518,#B78328,#5A3B0E,#1A1309)',glow:'rgba(245,196,81,.65)',sel:'linear-gradient(135deg,#F6D365,#C9932B)',title:'linear-gradient(90deg,#FFFDF5,#FDE68A,#D4A034,#FFF8DC,#F5C451,#FFFDF5)',tag:'linear-gradient(90deg,#FDE68A,#E2AD3B)',tagtext:'#1D1202'}},
  {id:'mega',tg:['🐟','🎣','🏆','🌊'],name:'Налим',e:'🐟',dark:1,mega:1,fx:'mega',fxc:'#7DD3FC',fxc2:'#38BDF8',conf:['#38BDF8','#60A5FA','#22D3EE','#93C5FD','#FFFFFF'],
   v:{orb:'rgba(56,189,248,.36)',acc:'#7DD3FC',live:'#38BDF8',bg:'#040F1C',sheet:'rgba(6,17,30,.975)',b1:'#0369A1',b2:'#1D4ED8',b3:'#0E7490',bo:'.22',hero:'linear-gradient(125deg,rgba(6,24,44,.82),rgba(14,74,122,.72),rgba(37,99,235,.68),rgba(4,16,32,.84))',glow:'rgba(56,189,248,.6)',sel:'linear-gradient(135deg,#38BDF8,#2563EB)',title:'linear-gradient(90deg,#FFFFFF,#BAE6FD,#38BDF8,#93C5FD,#FFFFFF)',tag:'linear-gradient(90deg,#7DD3FC,#38BDF8)',tagtext:'#041C32'}}
@@ -55,10 +55,9 @@ const QA_THEME=QS.get('theme');
 if(QA_THEME)S.theme=QA_THEME;
 function saveS(){try{localStorage.setItem(SET_KEY,JSON.stringify(S));}catch(e){}}
 function hasVipFormat(t){return typeof t==='string'&&/^VIP1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);}
-function hasVipLocal(){return !!(VIP_OK||(S.vipId&&S.vipSession)||hasVipFormat(S.vipToken));}
-function hasMegaLocal(){return !!(hasVipLocal()&&(+S.megaUntil||0)>Date.now());}
-function isMegaActive(){return !!(VIP_OK&&MEGA_OK&&(+S.megaUntil||0)>Date.now());}
-function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.mega&&!hasMegaLocal())return THEMES[0];if(f&&f.vip&&!hasVipLocal())return THEMES[0];return f||THEMES[0];}
+function hasMegaLocal(){return !!((+S.megaUntil||0)>Date.now()&&(MEGA_OK||(S.vipId&&S.vipSession)||hasVipFormat(S.vipToken)));}
+function isMegaActive(){return !!(MEGA_OK&&(+S.megaUntil||0)>Date.now());}
+function themeById(id){if(id==='auto')return themeById(matchMedia('(prefers-color-scheme: light)').matches?'ice':'aurora');const f=THEMES.find(t=>t.id===id);if(f&&f.mega&&!hasMegaLocal())return THEMES[0];return f||THEMES[0];}
 let CUR_THEME=THEMES[0];
 function applyTheme(){const t=themeById(S.theme);CUR_THEME=t;const r=document.documentElement;const v=Object.assign({},t.dark?DARK:LIGHT,t.v);for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.mode=t.dark?'dark':'light';r.dataset.theme=t.id;r.classList.toggle('ny',t.id==='newyear');r.classList.toggle('vip',t.id==='vip');r.classList.toggle('mega',t.id==='mega');r.classList.toggle('grf',t.id==='graphite');r.style.colorScheme=t.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.v.bg);const mv=document.getElementById('megaBg');if(mv){if(t.id==='mega'&&!(document.body&&document.body.classList.contains('sheet-open'))){try{mv.play().catch(()=>{});}catch(e){}}else{try{mv.pause();}catch(e){}}}if(window.AndroidApp&&window.AndroidApp.setBars){try{window.AndroidApp.setBars(String(t.v.bg),!t.dark);}catch(e){}}if(window.AndroidApp&&window.AndroidApp.setIcon){try{window.AndroidApp.setIcon(String(t.id));}catch(e){}}}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('noanim',!S.anim);r.classList.toggle('compact',!!S.compact);r.classList.toggle('nobreaks',!S.breaks);r.classList.toggle('mega-trans',S.megaOpaque===false);r.style.setProperty('--zoom',{s:.92,m:1,l:1.1}[S.size]||1);}
@@ -599,6 +598,13 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero{animation:none!important}
 .mega-hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 18px;text-align:center;background:linear-gradient(135deg,rgba(4,18,36,.82),rgba(14,74,122,.72),rgba(37,99,235,.68)),url('assets/nalim-card.jpg') center/cover no-repeat;color:#fff;box-shadow:0 16px 36px -18px rgba(56,189,248,.75)}
 .mega-best{display:table;margin:0 auto 8px;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg,#BAE6FD,#38BDF8);color:#041528;font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
 .mega-pv-badge{position:absolute;left:7px;bottom:6px;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#BAE6FD,#38BDF8);color:#041528;font-size:9px;font-weight:900;letter-spacing:.04em}
+.th.locked .pv::after{content:"";position:absolute;inset:0;background:rgba(3,9,18,.58);pointer-events:none}
+.lock-ov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
+.lock-ov svg{width:100%;height:100%;display:block}
+.th.locked .mega-pv-badge{opacity:.58}
+.th.locked .tn{color:var(--muted)}
+@keyframes lockShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-3deg)}40%{transform:translateX(4px) rotate(3deg)}60%{transform:translateX(-3px) rotate(-2deg)}80%{transform:translateX(3px) rotate(2deg)}}
+.th.locked.shake .lock-ov{animation:lockShake .4s ease}
 html.noanim .mega-banner::after{animation:none!important}
 @media (max-width:420px){
   .app{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 28px)}
@@ -642,7 +648,7 @@ html.noanim .mega-banner::after{animation:none!important}
     <div class="greet" id="greetRow"><span id="greet">Привет</span><span class="wave" id="greetE">👋</span><span class="clock glass" id="clock"></span></div>
     <div class="garland" id="garland" aria-hidden="true"></div>
     <h1 class="title" id="weekday">Расписание</h1>
-    <div class="sub-t"><span id="date"></span><span id="dayTag"></span><span class="tag ny-tag" id="nyTag"></span><span class="tag vip-tag" id="vipTag">👑 VIP</span><span class="tag mega-tag" id="megaTag">🐟 НАЛИМ-РЕЖИМ · ЛУЧШАЯ ТЕМА</span></div>
+    <div class="sub-t"><span id="date"></span><span id="dayTag"></span><span class="tag ny-tag" id="nyTag"></span><span class="tag mega-tag" id="megaTag">🐟 НАЛИМ-РЕЖИМ · ЛУЧШАЯ ТЕМА</span></div>
   </section>
 
   <div class="weekwrap glass"><span class="wk-ind" id="wkInd"></span><nav class="week" id="week" aria-label="Дни недели"></nav></div>
@@ -670,7 +676,7 @@ html.noanim .mega-banner::after{animation:none!important}
 <section class="sheet" id="settings" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Настройки">
   <div class="grab"></div>
   <div class="sh-head"><h3>Настройки</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
-  <div class="grp" style="--g:0"><div class="gl">🎨 Тема</div><div class="themes" id="themes"></div><button type="button" class="vip-banner" id="vipOpenBtn"><span class="vb-ic">👑</span><span class="vb-tx"><b id="vipBtnTitle">VIP-подписка · 25 ₽</b><small id="vipBtnSub">Открывает темы «👑 VIP» и «🖤 Чёрная»</small></span><span class="vb-go" id="vipBtnGo">→</span></button><button type="button" class="mega-banner" id="megaOpenBtn"><span class="mb-ic">🐟</span><span class="vb-tx"><b id="megaBtnTitle">МЕГА VIP · 50 ₽ / мес</b><small id="megaBtnSub">🏆 Лучшая тема: гифка на фоне + налимы вместо карточек</small></span><span class="vb-go" id="megaBtnGo" style="color:#5EEAD4">→</span></button></div>
+  <div class="grp" style="--g:0"><div class="gl">🎨 Тема</div><div class="themes" id="themes"></div><button type="button" class="mega-banner show" id="megaOpenBtn"><span class="mb-ic">🐟</span><span class="vb-tx"><b id="megaBtnTitle">Тема «Налим» · 50 ₽ / мес</b><small id="megaBtnSub">🏆 Лучшая тема: гифка на фоне + налимы вместо карточек</small></span><span class="vb-go" id="megaBtnGo" style="color:#5EEAD4">→</span></button></div>
   <div class="grp" style="--g:1"><div class="gl">🏫 Класс</div><div class="box"><div class="row"><span>Мой класс</span><select id="cls2"></select></div></div></div>
   <div class="grp" style="--g:2"><div class="gl">✨ Анимации</div><div class="box">
     <label class="row"><span>Анимации<small>Плавные переходы и эффекты</small></span><input type="checkbox" class="sw" data-set="anim"></label>
@@ -693,58 +699,19 @@ html.noanim .mega-banner::after{animation:none!important}
   <div class="sh-btns"><button class="btn pri" id="setRefresh">Обновить сейчас</button><button class="btn" id="setClear">Очистить</button></div></div>
 </section>
 
-<section class="sheet" id="vipSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="VIP-подписка">
+<section class="sheet" id="megaSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Тема «Налим»">
   <div class="grab"></div>
-  <div class="sh-head"><h3>VIP-подписка</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
-  <div class="vip-hero">
-    <div class="vip-crown">👑</div>
-    <div class="vip-title">Эксклюзивный VIP</div>
-    <div class="vip-price">25 ₽ · навсегда</div>
-  </div>
-  <div class="vip-perks">
-    <div><span>✨</span><span>Две эксклюзивные темы: золотая «👑 VIP» и «🖤 Чёрная» (скрыты у обычных пользователей)</span></div>
-    <div><span>🌟</span><span>Золотые искры, особый круг времени и корона в шапке</span></div>
-    <div><span>📱</span><span>Можно перенести на второе устройство по VIP-ссылке</span></div>
-  </div>
-  <div id="vipLocked">
-    <div class="vip-btns">
-      <a class="btn gold" id="vipPayBtn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Перевести 25 ₽ (Ozon Банк / СБП)</a>
-    </div>
-    <div class="rcpt-guide">
-      <b>🧾 Где взять номер чека?</b>
-      <span>1. Переведи <b>25 ₽</b> по кнопке выше через любой банк (СБП).</span>
-      <span>2. Открой перевод в <b>Истории операций</b> своего банка → нажми <b>«Чек»</b> или <b>«Детали операции»</b>.</span>
-      <span>3. Скопируй <b>Идентификатор операции СБП</b> (строго <b>32 символа</b>, начинается с <code>A</code> или <code>B</code>, например <code>A6...</code>) и вставь ниже:</span>
-    </div>
-    <div class="vip-key-box">
-      <input type="text" id="vipRcptInp" placeholder="Код операции СБП (32 символа, A... / B...)" autocomplete="off" spellcheck="false">
-      <button type="button" id="vipRcptBtn">Ок</button>
-    </div>
-    <p class="vip-note" id="vipPayStatus">Обычные цифры не подходят — нужен полный 32-значный код СБП. Чек одноразовый.</p>
-  </div>
-  <div id="vipUnlocked" style="display:none">
-    <div class="vip-owner" id="vipOwnerLabel">👑 VIP активен</div>
-    <div class="vip-btns">
-      <button type="button" class="btn gold" id="vipUseThemeBtn">👑 Включить тему VIP</button>
-      <button type="button" class="btn sub" id="vipShareBtn">🔗 Перенести VIP на 2-е устройство (1 раз)</button>
-    </div>
-    <p class="vip-note">Одноразовая ссылка действует 15 минут. После переноса на новое устройство на этом VIP отключится.</p>
-  </div>
-</section>
-
-<section class="sheet" id="megaSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="МЕГА VIP">
-  <div class="grab"></div>
-  <div class="sh-head"><h3>МЕГА VIP</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="sh-head"><h3>Тема «Налим»</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
   <div class="mega-hero">
     <div class="mega-best">🏆 Лучшая тема</div>
     <div class="vip-crown">🐟</div>
-    <div class="vip-title">Налим · МЕГА VIP</div>
+    <div class="vip-title">Подписка «Налим»</div>
     <div class="vip-price">50 ₽ / месяц</div>
   </div>
   <div class="vip-perks">
     <div><span>🎬</span><span>Та самая гифка играет на всём фоне сайта</span></div>
-    <div><span>🐟</span><span>Налимы вместо карточек уроков, иконок и плавающие рыбы</span></div>
-    <div><span>🏆</span><span>Эксклюзивный статус «Лучшая тема» (доступно только с VIP)</span></div>
+    <div><span>🐟</span><span>Налимы вместо карточек уроков, бегущая строка и плавающие рыбы</span></div>
+    <div><span>📱</span><span>Можно перенести на второе устройство по одноразовой ссылке</span></div>
   </div>
   <div id="megaLocked">
     <div class="vip-btns">
@@ -760,18 +727,20 @@ html.noanim .mega-banner::after{animation:none!important}
       <input type="text" id="megaRcptInp" placeholder="Код операции СБП на 50 ₽ (32 символа)…" autocomplete="off" spellcheck="false">
       <button type="button" id="megaRcptBtn">Ок</button>
     </div>
-    <p class="vip-note" id="megaPayStatus">Подписка МЕГА VIP активируется на 30 дней. Чек одноразовый.</p>
+    <p class="vip-note" id="megaPayStatus">Обычные цифры не подходят — нужен полный 32-значный код СБП. Активируется на 30 дней.</p>
   </div>
   <div id="megaUnlocked" style="display:none">
-    <div class="vip-owner" id="megaStatusLabel">🐟 МЕГА VIP активен · Лучшая тема</div>
+    <div class="vip-owner" id="megaStatusLabel">🐟 Налим активен · Лучшая тема</div>
     <div class="vip-btns">
       <button type="button" class="btn gold" id="megaUseThemeBtn">🐟 Включить «Лучшую тему»</button>
+      <button type="button" class="btn sub" id="megaShareBtn">🔗 Перенести «Налим» на 2-е устройство (1 раз)</button>
       <a class="btn sub" id="megaExtendLink" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a264c9-b573-7440-a990-7575405e3573" target="_blank" rel="noopener">💳 Продлить ещё на месяц · 50 ₽</a>
     </div>
     <div class="vip-key-box">
       <input type="text" id="megaExtInp" placeholder="Код операции СБП (32 символа, +30 дн.)…" autocomplete="off" spellcheck="false">
       <button type="button" id="megaExtBtn">Ок</button>
     </div>
+    <p class="vip-note">Одноразовая ссылка переноса действует 15 минут. После переноса на этом устройстве подписка отключится.</p>
   </div>
 </section>
 
@@ -1252,24 +1221,40 @@ document.querySelectorAll('.sheet').forEach(s=>{let y0=null,dy=0;
 });
 
 /* ---------- settings ---------- */
+const LOCK_OV_HTML='<span class="lock-ov" aria-hidden="true">'
+  +'<svg viewBox="0 0 200 72" preserveAspectRatio="none">'
+  +'<g stroke="#0F172A" stroke-width="8.5" stroke-linecap="round"><line x1="-6" y1="6" x2="206" y2="66"/><line x1="-6" y1="66" x2="206" y2="6"/></g>'
+  +'<g stroke="#94A3B8" stroke-width="5.2" stroke-dasharray="10 6" stroke-linecap="round"><line x1="-6" y1="6" x2="206" y2="66"/><line x1="-6" y1="66" x2="206" y2="6"/></g>'
+  +'<g stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6 10" stroke-dashoffset="4" stroke-linecap="round"><line x1="-6" y1="6" x2="206" y2="66"/><line x1="-6" y1="66" x2="206" y2="6"/></g>'
+  +'</svg>'
+  +'<svg viewBox="0 0 40 40" style="position:absolute;width:34px;height:34px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.95))">'
+  +'<path d="M13 18V13a7 7 0 0 1 14 0v5" fill="none" stroke="#CBD5E1" stroke-width="3.6" stroke-linecap="round"/>'
+  +'<rect x="9" y="17" width="22" height="17" rx="4.5" fill="#F59E0B" stroke="#451A03" stroke-width="1.6"/>'
+  +'<rect x="11" y="19" width="18" height="4" rx="2" fill="#FEF3C7" opacity=".45"/>'
+  +'<circle cx="20" cy="24.5" r="2.3" fill="#451A03"/>'
+  +'<path d="M19.1 26h1.8l.7 4h-3.2z" fill="#451A03"/>'
+  +'</svg></span>';
 function renderThemes(){
-  const opts=[{id:'auto',name:'Авто',e:'🌓'}].concat(THEMES.filter(t=>(!t.vip||VIP_OK)&&(!t.mega||isMegaActive())));
+  const opts=[{id:'auto',name:'Авто',e:'🌓'}].concat(THEMES);
   const box=$('themes');
   const rem=opts.length%3;
   const halfFrom=rem===2?opts.length-2:(rem===1?opts.length-4:999);
   box.classList.toggle('packed',opts.length>=12);
+  const megaOn=isMegaActive();
   box.innerHTML=opts.map((o,idx)=>{const t=themeById(o.id);const light=!t.dark;
+    const isLocked=o.id==='mega'&&!megaOn;
     let pv=o.id==='auto'?'<span class="pv" style="background:linear-gradient(135deg,#0A0814 50%,#F1F6FF 50%)"><i style="background:linear-gradient(120deg,#5B47F5,#D9468F,#3B82F6,#8B5CF6)"></i><b class="a"></b><b class="b"></b><span class="pe">'+o.e+'</span></span>'
       :'<span class="pv'+(light?' l':'')+'" style="background:radial-gradient(circle at 20% 110%,'+t.v.b1+',transparent 60%),radial-gradient(circle at 100% 0%,'+t.v.b2+',transparent 55%),'+t.v.bg+'"><i style="background:'+t.v.hero+'"></i><b class="a"></b><b class="b"></b><span class="pe">'+o.e+'</span></span>';
     if(o.id==='newyear'){pv='<span class="pv" style="background:radial-gradient(circle at 15% 120%,'+t.v.b1+',transparent 60%),radial-gradient(circle at 100% 0%,'+t.v.b2+',transparent 55%),'+t.v.bg+'"><span class="mini-g">'+Array.from({length:10},(_,j)=>'<u style="--c:'+G_COLS[j%5]+';--d:'+(-(j%4)*.35)+'s"></u>').join('')+'</span><i style="background:'+t.v.hero+'"></i><b class="a"></b><b class="b"></b><span class="pe">🎄</span></span>';}
     if(o.id==='graphite'){pv='<span class="pv" style="background:radial-gradient(circle at 80% 18%,rgba(255,255,255,.16),transparent 52%),#000000"><span class="vip-pv-rim" style="border-color:rgba(255,255,255,.32)"></span><i style="background:linear-gradient(125deg,#040406,#18181B,#27272A,#09090B)"></i><b class="a" style="background:rgba(255,255,255,.16)"></b><b class="b" style="background:rgba(255,255,255,.10)"></b><span class="pe">🖤</span></span>';}
     if(o.id==='vip'){pv='<span class="pv" style="background:radial-gradient(circle at 80% 18%,rgba(253,230,138,.45),transparent 52%),radial-gradient(circle at 15% 110%,#9A6B16,transparent 60%),#07060A"><span class="vip-pv-ray"></span><span class="vip-pv-rim"></span><i style="background:linear-gradient(125deg,#3D2B10,#C8962E,#FDE68A,#7C5518)"></i><b class="a" style="background:rgba(253,230,138,.28)"></b><b class="b" style="background:rgba(253,230,138,.18)"></b><span class="pe">👑</span></span>';}
-    if(o.id==='mega'){pv='<span class="pv" style="background:linear-gradient(180deg,rgba(4,15,28,.25),rgba(4,15,28,.68)),url(assets/nalim-card.jpg) center/cover no-repeat"><span class="vip-pv-rim" style="border-color:rgba(125,211,252,.65)"></span><span class="mega-pv-badge">🏆 ЛУЧШАЯ ТЕМА</span><span class="pe">🐟</span></span>';}
+    if(o.id==='mega'){pv='<span class="pv" style="background:linear-gradient(180deg,rgba(4,15,28,.25),rgba(4,15,28,.68)),url(assets/nalim-card.jpg) center/cover no-repeat"><span class="vip-pv-rim" style="border-color:rgba(125,211,252,.65)"></span><span class="mega-pv-badge">🏆 ЛУЧШАЯ ТЕМА</span><span class="pe">🐟</span>'+(isLocked?LOCK_OV_HTML:'')+'</span>';}
     const isHalf=idx>=halfFrom;
-    return '<button class="th'+(isHalf?' half':'')+(S.theme===o.id?' on':'')+'" data-theme="'+o.id+'">'+pv+'<span class="tn">'+o.name+'</span></button>';}).join('');
+    return '<button class="th'+(isHalf?' half':'')+(isLocked?' locked':'')+(S.theme===o.id&&!isLocked?' on':'')+'" data-theme="'+o.id+'">'+pv+'<span class="tn">'+(isLocked?'🔒 ':'')+o.name+'</span></button>';}).join('');
 }
 const vtStyle=document.createElement('style');vtStyle.textContent='::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}';document.head.appendChild(vtStyle);
 function setTheme(id,x,y){
+  if(id==='mega'&&!isMegaActive()){buzz();syncVipUi();openSheet('megaSheet');return;}
   if(S.theme===id)return;buzz();
   const prevId=CUR_THEME.id;
   const go=()=>{S.theme=id;saveS();applyTheme();sizeFx();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();};
@@ -1278,7 +1263,16 @@ function setTheme(id,x,y){
   const vt=document.startViewTransition(go);
   vt.ready.then(()=>{document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:520,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'});}).catch(()=>{});
 }
-$('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;const r=b.getBoundingClientRect();setTheme(b.dataset.theme,r.left+r.width/2,r.top+r.height/2);};
+$('themes').onclick=e=>{
+  const b=e.target.closest('.th');if(!b)return;
+  if(b.classList.contains('locked')){
+    buzz();
+    b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+    setTimeout(()=>{syncVipUi();openSheet('megaSheet');},260);
+    return;
+  }
+  const r=b.getBoundingClientRect();setTheme(b.dataset.theme,r.left+r.width/2,r.top+r.height/2);
+};
 function syncSwitches(){document.querySelectorAll('[data-set]').forEach(i=>i.checked=!!S[i.dataset.set]);const seg=$('seg');const idx=['s','m','l'].indexOf(S.size);seg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===idx));seg.querySelector('.si').style.transform='translateX('+(idx*100)+'%)';}
 document.querySelectorAll('[data-set]').forEach(i=>i.onchange=()=>{S[i.dataset.set]=i.checked;saveS();applyPrefs();buzz();HERO_SIG='';LIST_SIG='';render();startFx();});
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.size=b.dataset.size;saveS();applyPrefs();syncSwitches();buzz();requestAnimationFrame(placeInd);};
@@ -1330,7 +1324,7 @@ async function verifyVipToken(raw){
 }
 function revokeVip(msg){
   VIP_OK=false;MEGA_OK=false;S.vipId='';S.vipSession='';S.vipToken='';S.vipOwner='';S.megaUntil=0;
-  if(S.theme==='vip'||S.theme==='mega'||S.theme==='graphite')S.theme='aurora';
+  if(S.theme==='mega')S.theme='aurora';
   saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
   if(msg)toast(msg);
 }
@@ -1339,55 +1333,42 @@ function megaDaysLeft(){
   return ms>0?Math.max(1,Math.ceil(ms/864e5)):0;
 }
 function syncVipUi(){
-  const b=$('vipOpenBtn'),bt=$('vipBtnTitle'),bs=$('vipBtnSub'),bg=$('vipBtnGo'),vt=$('vipTag');
-  if(b)b.classList.toggle('on',!!VIP_OK);
-  if(bt)bt.textContent=VIP_OK?'VIP активен 👑':'VIP-подписка · 25 ₽';
-  if(bs)bs.textContent=VIP_OK?'Перенести подписку на 2-е устройство (1 раз)':'Открывает темы «👑 VIP» и «🖤 Чёрная»';
-  if(bg)bg.textContent=VIP_OK?'✓':'→';
-  if(vt)vt.textContent='👑 VIP';
-  const lk=$('vipLocked'),ul=$('vipUnlocked'),ol=$('vipOwnerLabel'),cb=$('vipCheckBtn'),sh=$('vipShareBtn');
-  if(lk)lk.style.display=VIP_OK?'none':'';
-  if(ul)ul.style.display=VIP_OK?'':'none';
-  if(ol)ol.textContent='👑 VIP активен';
-  if(cb)cb.style.display=(!VIP_OK&&S.vipPendingOrder&&S.vipPendingOrder.indexOf('mord_')!==0)?'':'none';
-  if(sh)sh.style.display=(VIP_OK&&S.vipId&&S.vipSession)?'':'none';
-
   const megaOn=isMegaActive(),days=megaDaysLeft();
   const mb=$('megaOpenBtn'),mbt=$('megaBtnTitle'),mbs=$('megaBtnSub'),mbg=$('megaBtnGo');
-  if(mb)mb.classList.toggle('show',!!VIP_OK);
-  if(mbt)mbt.textContent=megaOn?('МЕГА VIP активен · '+days+' дн.'):'МЕГА VIP · 50 ₽ / мес';
+  if(mb)mb.classList.add('show');
+  if(mbt)mbt.textContent=megaOn?('Налим активен · '+days+' дн.'):'Тема «Налим» · 50 ₽ / мес';
   if(mbs)mbs.textContent=megaOn?'🏆 Лучшая тема: гифка на фоне + налимы':'🏆 Лучшая тема: гифка на фоне + налимы вместо карточек';
   if(mbg)mbg.textContent=megaOn?'✓':'→';
-  const mlk=$('megaLocked'),mul=$('megaUnlocked'),mst=$('megaStatusLabel'),mcb=$('megaCheckBtn');
+  const mlk=$('megaLocked'),mul=$('megaUnlocked'),mst=$('megaStatusLabel'),msh=$('megaShareBtn');
   if(mlk)mlk.style.display=megaOn?'none':'';
   if(mul)mul.style.display=megaOn?'':'none';
-  if(mst)mst.textContent='🐟 МЕГА VIP активен · ещё '+days+' '+plural(days,'день','дня','дней');
-  if(mcb)mcb.style.display=(!megaOn&&S.vipPendingOrder&&S.vipPendingOrder.indexOf('mord_')===0)?'':'none';
+  if(mst)mst.textContent='🐟 Налим активен · ещё '+days+' '+plural(days,'день','дня','дней');
+  if(msh)msh.style.display=(megaOn&&S.vipId&&S.vipSession)?'':'none';
 }
 let THX_T=0,VIP_POLL=0;
 function openThanks(mode){
   clearTimeout(THX_T);
-  const isDonate=mode==='donate',isMega=mode==='mega';
-  $('thxHead').textContent=isDonate?'Спасибо за донат!':(isMega?'МЕГА VIP активирован!':'VIP активирован!');
-  $('thxTitle').textContent=isDonate?'Огромное спасибо за поддержку! 💛':(isMega?'🐟 ЛУЧШАЯ ТЕМА открыта!':'Добро пожаловать в VIP! 👑');
-  $('thxSub').textContent=isDonate?'Очень ценю это — благодаря тебе расписание становится лучше!':(isMega?'Гифка на фоне и налимы вместо карточек включены на 30 дней!':'Темы «👑 VIP» и «🖤 Чёрная» включены и добавлены в настройки.');
+  const isDonate=mode==='donate';
+  $('thxHead').textContent=isDonate?'Спасибо за донат!':'Тема «Налим» открыта!';
+  $('thxTitle').textContent=isDonate?'Огромное спасибо за поддержку! 💛':'🐟 ЛУЧШАЯ ТЕМА открыта!';
+  $('thxSub').textContent=isDonate?'Очень ценю это — благодаря тебе расписание становится лучше!':'Гифка на фоне, бегущая строка и налимы включены на 30 дней!';
   openSheet('thanksSheet');
   const vid=$('thxVid');
   if(vid){try{vid.currentTime=0;vid.play().catch(()=>{});}catch(e){}}
-  setTimeout(()=>{confetti(innerWidth/2,innerHeight*.35,120);},200);
-  setTimeout(()=>{confetti(innerWidth*.25,innerHeight*.45,60);confetti(innerWidth*.75,innerHeight*.45,60);},750);
+  setTimeout(()=>{confetti(innerWidth/2,innerHeight*.35,80);},200);
+  setTimeout(()=>{confetti(innerWidth*.25,innerHeight*.45,45);confetti(innerWidth*.75,innerHeight*.45,45);},750);
   THX_T=setTimeout(()=>{if(OPEN===$('thanksSheet'))closeSheet();},5000);
 }
-function enablePaidVip(vipId,sessionToken,megaUntil,showGif,plan){
+function enablePaidVip(vipId,sessionToken,megaUntil,showGif){
   clearInterval(VIP_POLL);VIP_POLL=0;
   VIP_OK=true;S.vipId=vipId;S.vipSession=sessionToken;S.vipPendingOrder='';
-  if(megaUntil&&megaUntil>Date.now()){MEGA_OK=true;S.megaUntil=megaUntil;}
-  const gotMega=(plan==='mega'||(megaUntil&&megaUntil>Date.now()&&showGif&&plan!=='vip'));
-  S.theme=gotMega?'mega':'vip';
+  const until=(megaUntil&&megaUntil>Date.now())?megaUntil:(Date.now()+30*864e5);
+  MEGA_OK=true;S.megaUntil=until;
+  S.theme='mega';
   saveS();
-  applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
-  if(showGif)openThanks(gotMega?'mega':'vip');
-  else toast(gotMega?'🐟 МЕГА VIP активирован!':'👑 VIP активирован');
+  applyTheme();sizeFx();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
+  if(showGif)openThanks('mega');
+  else toast('🐟 Тема «Налим» активирована!');
 }
 async function checkPendingOrder(orderId,quiet){
   const oid=orderId||S.vipPendingOrder;if(!oid)return false;
@@ -1420,9 +1401,9 @@ async function initVip(){
     cleanUrlParam('vip_tr');
     try{
       const res=await vipPost('/api/transfer/claim',{code:trCode,deviceId:getDeviceId()});
-      if(res&&res.ok&&res.vipId&&res.sessionToken){enablePaidVip(res.vipId,res.sessionToken,res.megaUntil||0,true,(res.megaUntil||0)>Date.now()?'mega':'vip');return;}
+      if(res&&res.ok&&res.vipId&&res.sessionToken){enablePaidVip(res.vipId,res.sessionToken,res.megaUntil||0,true);return;}
       toast('⚠️ '+(res&&res.error||'Ссылка уже использована или истекла'));
-    }catch(e){toast('📡 Не удалось проверить VIP-ссылку');}
+    }catch(e){toast('📡 Не удалось проверить ссылку');}
   }
   const retOrder=QS.get('vip_order');
   if(retOrder){
@@ -1436,17 +1417,15 @@ async function initVip(){
   if(urlTok){
     cleanUrlParam('vip');
     const res=await verifyVipToken(urlTok);
-    if(res){
-      const isNew=S.vipToken!==res.token||!VIP_OK;
-      VIP_OK=true;S.vipToken=res.token;
-      const hasM=res.megaUntil>Date.now();
-      if(hasM){MEGA_OK=true;S.megaUntil=res.megaUntil;}
-      S.theme=hasM?'mega':'vip';saveS();
-      applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
-      if(isNew)openThanks(hasM?'mega':'vip');
+    if(res&&res.megaUntil>Date.now()){
+      const isNew=S.vipToken!==res.token||!MEGA_OK;
+      VIP_OK=true;MEGA_OK=true;S.vipToken=res.token;S.megaUntil=res.megaUntil;
+      S.theme='mega';saveS();
+      applyTheme();sizeFx();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
+      if(isNew)openThanks('mega');
       return;
     }
-    toast('⚠️ Неверный VIP-ключ');
+    toast('⚠️ Неверный или истёкший ключ');
   }
   if(S.vipId&&S.vipSession){
     VIP_OK=true;if((+S.megaUntil||0)>Date.now())MEGA_OK=true;syncVipUi();renderThemes();
@@ -1454,18 +1433,17 @@ async function initVip(){
       const res=await vipPost('/api/verify',{vipId:S.vipId,sessionToken:S.vipSession,deviceId:getDeviceId()});
       if(res&&res.ok&&res.valid){
         S.megaUntil=res.megaUntil||0;MEGA_OK=S.megaUntil>Date.now();
-        if(S.theme==='mega'&&!MEGA_OK){S.theme='vip';applyTheme();HERO_SIG='';LIST_SIG='';render();startFx();}
+        if(S.theme==='mega'&&!MEGA_OK){S.theme='aurora';applyTheme();sizeFx();HERO_SIG='';LIST_SIG='';render();startFx();}
         saveS();syncVipUi();renderThemes();
-      }else if(res&&res.ok&&res.valid===false){revokeVip('🔒 VIP перенесён на другое устройство');}
+      }else if(res&&res.ok&&res.valid===false){revokeVip('🔒 Подписка «Налим» перенесена на другое устройство');}
     }catch(e){}
     if(S.vipPendingOrder)startOrderPoll();
     return;
   }
   if(S.vipToken){
     const res=await verifyVipToken(S.vipToken);
-    if(res){
-      VIP_OK=true;S.megaUntil=res.megaUntil||0;MEGA_OK=S.megaUntil>Date.now();
-      if(S.theme==='mega'&&!MEGA_OK){S.theme='vip';saveS();applyTheme();HERO_SIG='';LIST_SIG='';render();startFx();}
+    if(res&&res.megaUntil>Date.now()){
+      VIP_OK=true;S.megaUntil=res.megaUntil;MEGA_OK=true;
       syncVipUi();renderThemes();
     }else revokeVip();
     if(S.vipPendingOrder)startOrderPoll();
@@ -1495,17 +1473,15 @@ async function submitReceipt(plan,inp,btn,stEl){
   const signedTok=extractVipToken(rawVal);
   if(signedTok){
     const res=await verifyVipToken(signedTok);
-    if(res){
-      VIP_OK=true;S.vipToken=res.token;
-      const hasM=res.megaUntil>Date.now();
-      if(hasM){MEGA_OK=true;S.megaUntil=res.megaUntil;}
-      S.theme=hasM?'mega':'vip';saveS();
+    if(res&&res.megaUntil>Date.now()){
+      VIP_OK=true;MEGA_OK=true;S.vipToken=res.token;S.megaUntil=res.megaUntil;
+      S.theme='mega';saveS();
       if(inp)inp.value='';
-      applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
-      openThanks(hasM?'mega':'vip');
+      applyTheme();sizeFx();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();syncVipUi();
+      openThanks('mega');
       return;
     }
-    const msg='⚠️ Неверный VIP-ключ';
+    const msg='⚠️ Неверный или истёкший ключ';
     if(stEl)stEl.textContent=msg;toast(msg);return;
   }
   const code=cleanReceipt(rawVal);
@@ -1543,33 +1519,27 @@ async function submitReceipt(plan,inp,btn,stEl){
     btn.disabled=false;btn.textContent=oldTxt;
   }
 }
-if($('vipOpenBtn'))$('vipOpenBtn').onclick=()=>{buzz();syncVipUi();openSheet('vipSheet');};
-if($('megaOpenBtn'))$('megaOpenBtn').onclick=()=>{if(!VIP_OK)return;buzz();syncVipUi();openSheet('megaSheet');};
-if($('vipRcptBtn'))$('vipRcptBtn').onclick=()=>submitReceipt('vip',$('vipRcptInp'),$('vipRcptBtn'),$('vipPayStatus'));
+if($('megaOpenBtn'))$('megaOpenBtn').onclick=()=>{buzz();syncVipUi();openSheet('megaSheet');};
 if($('megaRcptBtn'))$('megaRcptBtn').onclick=()=>submitReceipt('mega',$('megaRcptInp'),$('megaRcptBtn'),$('megaPayStatus'));
 if($('megaExtBtn'))$('megaExtBtn').onclick=()=>submitReceipt('mega',$('megaExtInp'),$('megaExtBtn'),$('megaStatusLabel'));
-if($('vipRcptInp'))$('vipRcptInp').onkeydown=e=>{if(e.key==='Enter')$('vipRcptBtn').click();};
 if($('megaRcptInp'))$('megaRcptInp').onkeydown=e=>{if(e.key==='Enter')$('megaRcptBtn').click();};
 if($('megaExtInp'))$('megaExtInp').onkeydown=e=>{if(e.key==='Enter')$('megaExtBtn').click();};
-if($('vipUseThemeBtn'))$('vipUseThemeBtn').onclick=()=>{
-  if(!VIP_OK)return;buzz();S.theme='vip';saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();closeSheet();toast('👑 Тема VIP включена');
-};
 if($('megaUseThemeBtn'))$('megaUseThemeBtn').onclick=()=>{
-  if(!isMegaActive())return;buzz();S.theme='mega';saveS();applyTheme();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();closeSheet();toast('🐟 ЛУЧШАЯ ТЕМА включена!');
+  if(!isMegaActive())return;buzz();S.theme='mega';saveS();applyTheme();sizeFx();HERO_SIG='';LIST_SIG='';renderThemes();render();startFx();closeSheet();toast('🐟 ЛУЧШАЯ ТЕМА включена!');
 };
-if($('vipShareBtn'))$('vipShareBtn').onclick=async()=>{
-  if(!VIP_OK||!S.vipId||!S.vipSession)return;buzz();
-  const btn=$('vipShareBtn');btn.disabled=true;btn.textContent='⏳ Создаём одноразовую ссылку…';
+if($('megaShareBtn'))$('megaShareBtn').onclick=async()=>{
+  if(!isMegaActive()||!S.vipId||!S.vipSession)return;buzz();
+  const btn=$('megaShareBtn');btn.disabled=true;btn.textContent='⏳ Создаём одноразовую ссылку…';
   try{
     const res=await vipPost('/api/transfer/create',{vipId:S.vipId,sessionToken:S.vipSession,deviceId:getDeviceId()});
     if(!res||!res.ok||!res.link)throw new Error(res&&res.error||'Ошибка');
-    try{if(navigator.share){await navigator.share({title:'Перенос VIP-подписки',text:'Одноразовая ссылка для переноса VIP (15 мин):',url:res.link});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    try{if(navigator.share){await navigator.share({title:'Перенос темы «Налим»',text:'Одноразовая ссылка для переноса подписки «Налим» (15 мин):',url:res.link});return;}}catch(e){if(e&&e.name==='AbortError')return;}
     await navigator.clipboard.writeText(res.link);
-    toast('🔗 Одноразовая VIP-ссылка скопирована (15 мин)');
+    toast('🔗 Одноразовая ссылка скопирована (15 мин)');
   }catch(e){
     toast('⚠️ Не удалось создать ссылку переноса');
   }finally{
-    btn.disabled=false;btn.textContent='🔗 Перенести VIP на 2-е устройство (1 раз)';
+    btn.disabled=false;btn.textContent='🔗 Перенести «Налим» на 2-е устройство (1 раз)';
   }
 };
 const SS_DON='sched-don-at';
