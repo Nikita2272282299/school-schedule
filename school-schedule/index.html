@@ -567,8 +567,7 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 .mega .wd:disabled{opacity:.62}
 .mega .wd.sel{color:#fff}
 .mega .wd.sel small,.mega .wd.sel i{color:rgba(255,255,255,.85)}
-.mega .hero{position:relative;overflow:visible;min-height:224px;padding:56px 88px 46px 106px;border:0!important;border-radius:0;background:var(--fish-bg,url('assets/nalim-cutout.webp')) center / 100% 100% no-repeat!important;box-shadow:none!important;animation:nalimHeroFloat 4.2s ease-in-out infinite;will-change:transform}
-.mega .hero.f-lesh{min-height:242px;padding:62px 86px 52px 98px}
+.mega .hero{position:relative;overflow:visible;min-height:224px;padding:56px 88px 46px 106px;border:0!important;border-radius:0;background:url('assets/nalim-cutout.webp') center / 100% 100% no-repeat!important;box-shadow:none!important;animation:nalimHeroFloat 4.2s ease-in-out infinite;will-change:transform}
 .mega .hero .hbg,.mega .hero .orb,.mega .hero .shine,.mega .hero .hdeco{display:none!important}
 .mega .hero .h-lab{background:rgba(4,15,28,.74);border:1px solid rgba(125,211,252,.45);color:#BAE6FD;font-size:11px;padding:3px 9px}
 .mega .hero .h-grid{gap:10px;align-items:center}
@@ -583,9 +582,7 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 .mega.mega-trans .hero,.mega.mega-trans .card{opacity:.72!important}
 .mega .ls{position:relative;margin:4px 0}
 .mega .ls.done{opacity:1!important}
-.mega .card{position:relative;overflow:visible;min-height:142px;padding:32px 68px 28px 94px;grid-template-columns:34px 1fr auto;gap:9px;border-radius:0;background:var(--fish-bg,url('assets/nalim-cutout.webp')) center / 100% 100% no-repeat!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;contain:layout style}
-.mega .card.f-lesh{min-height:152px;padding:36px 66px 32px 88px}
-.mega .card.f-sudak{min-height:144px;padding:32px 68px 28px 90px}
+.mega .card{position:relative;overflow:visible;min-height:142px;padding:32px 68px 28px 94px;grid-template-columns:34px 1fr auto;gap:9px;border-radius:0;background:url('assets/nalim-cutout.webp') center / 100% 100% no-repeat!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;contain:layout style}
 .mega .card::before,.mega .card::after{display:none!important}
 .mega .card .sj{color:#F8FCFF;font-size:15.5px;line-height:1.18;text-shadow:0 2px 6px #000,0 0 12px #000,0 1px 2px #000}
 .mega .card .mt{color:#E0F2FE;font-size:12px;font-weight:800;text-shadow:0 1px 5px #000,0 0 8px #000}
@@ -612,7 +609,6 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 .mega .mega-only-row{display:flex}
 @media (max-width:420px){
   .mega .hero{min-height:196px;padding:46px 54px 36px 66px}
-  .mega .hero.f-lesh{min-height:212px;padding:52px 52px 42px 62px}
   .mega .hero .h-big{font-size:18.5px;margin-top:5px}
   .mega .hero .h-sub{font-size:12px}
   .mega .hero .h-emoji{font-size:34px}
@@ -620,8 +616,6 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
   .mega .hero .ring .c b{font-size:14px}
   .mega .hero .ring .c small{font-size:8px}
   .mega .card{min-height:126px;padding:26px 46px 22px 62px;grid-template-columns:30px 1fr auto;gap:6px}
-  .mega .card.f-lesh{min-height:136px;padding:30px 44px 26px 58px}
-  .mega .card.f-sudak{min-height:128px;padding:26px 46px 22px 60px}
   .mega .ic{width:30px!important;height:30px!important;font-size:15px!important}
   .mega .card .sj{font-size:13.5px;line-height:1.15}
   .mega .card .mt{font-size:11px}
@@ -1180,49 +1174,30 @@ function renderHero(st){
     upd=()=>{const w=$('hWait');if(w)w.textContent=dur(wait);};}
   else{sig='done'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 Свобода · на дно!':'🎉 Свобода')+'</span><div class="h-big">'+(isM?'Налимы отплыли домой!':'Уроки закончились!')+'</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. '+(isM?'Клёвого вечера! 🎣':'Хорошего вечера!')+'</div></div>'+statRing(real.length+'/'+real.length,isM?'на дно':'готово',1)+'</div>';
     const key='sched-party-'+SEL;if(!localStorage.getItem(key)){try{localStorage.setItem(key,'1');}catch(e){}setTimeout(()=>{const r=$('hero').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,140);},700);}}
-  const curFishHr=Math.floor(Date.now()/3600000);
-  sig+='|'+CUR_THEME.id+(isM?'|'+curFishHr:'');
+  sig+='|'+CUR_THEME.id;
   if(HERO_SIG===sig){if(upd)upd();return;}
-  HERO_SIG=sig;
-  const heroEl=$('hero');
-  if(heroEl){
-    heroEl.classList.remove('f-nalim','f-sudak','f-lesh');
-    if(isM){
-      const hf=pickCardFish(SEL+'|'+CLS,curFishHr);
-      heroEl.style.setProperty('--fish-bg',"url('"+hf.src+"')");
-      heroEl.classList.add('f-'+hf.k);
-    }else{
-      heroEl.style.removeProperty('--fish-bg');
-    }
-  }
-  box.innerHTML='<div class="h-in">'+html+'</div>';
+  HERO_SIG=sig;box.innerHTML='<div class="h-in">'+html+'</div>';
   const b=$('hLeft');if(b&&S.anim&&!document.documentElement.classList.contains('settled')){const to=+b.dataset.to;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);const e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e);if(k<1&&b.isConnected)requestAnimationFrame(step);};b.textContent='0';requestAnimationFrame(step);}
 }
 
 const FISH_CAT=[
-  {src:'assets/nalim-cutout.webp',k:'nalim',r:.30,nm:'Налим'},
-  {src:'assets/nalim2-cutout.webp',k:'nalim',r:.32,nm:'Налим'},
-  {src:'assets/nalim3-cutout.webp',k:'nalim',r:.26,nm:'Налим'},
-  {src:'assets/nalim4-cutout.webp',k:'nalim',r:.28,nm:'Налим'},
-  {src:'assets/nalim5-cutout.webp',k:'nalim',r:.22,nm:'Налим'},
-  {src:'assets/sudak-cutout.webp',k:'sudak',r:.40,nm:'Судак'},
-  {src:'assets/sudak2-cutout.webp',k:'sudak',r:.40,nm:'Судак'},
-  {src:'assets/sudak3-cutout.webp',k:'sudak',r:.39,nm:'Судак'},
-  {src:'assets/sudak4-cutout.webp',k:'sudak',r:.39,nm:'Судак'},
-  {src:'assets/sudak5-cutout.webp',k:'sudak',r:.39,nm:'Судак'},
-  {src:'assets/lesh-cutout.webp',k:'lesh',r:.55,nm:'Лещ'},
-  {src:'assets/lesh2-cutout.webp',k:'lesh',r:.38,nm:'Лещ'},
-  {src:'assets/lesh3-cutout.webp',k:'lesh',r:.52,nm:'Лещ'},
-  {src:'assets/lesh4-cutout.webp',k:'lesh',r:.53,nm:'Лещ'},
-  {src:'assets/lesh5-cutout.webp',k:'lesh',r:.52,nm:'Лещ'}
+  {src:'assets/nalim-cutout.webp',k:'nalim',r:.30},
+  {src:'assets/nalim2-cutout.webp',k:'nalim',r:.32},
+  {src:'assets/nalim3-cutout.webp',k:'nalim',r:.26},
+  {src:'assets/nalim4-cutout.webp',k:'nalim',r:.28},
+  {src:'assets/nalim5-cutout.webp',k:'nalim',r:.22},
+  {src:'assets/sudak-cutout.webp',k:'sudak',r:.40},
+  {src:'assets/sudak2-cutout.webp',k:'sudak',r:.40},
+  {src:'assets/sudak3-cutout.webp',k:'sudak',r:.39},
+  {src:'assets/sudak4-cutout.webp',k:'sudak',r:.39},
+  {src:'assets/sudak5-cutout.webp',k:'sudak',r:.39},
+  {src:'assets/lesh-cutout.webp',k:'lesh',r:.55},
+  {src:'assets/lesh2-cutout.webp',k:'lesh',r:.38},
+  {src:'assets/lesh3-cutout.webp',k:'lesh',r:.52},
+  {src:'assets/lesh4-cutout.webp',k:'lesh',r:.53},
+  {src:'assets/lesh5-cutout.webp',k:'lesh',r:.52}
 ];
 function fishHash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function pickCardFish(seed,idx){
-  const h=fishHash(seed);
-  const sp=(h+idx)%3;
-  const v=(Math.floor(h/3)+idx*2)%5;
-  return FISH_CAT[sp*5+v];
-}
 
 function renderList(st){
   const{ls,live,cur,nxt,nm}=st;
@@ -1243,10 +1218,7 @@ function renderList(st){
     if(i>0){const p=ls[i-1];if(p.time&&l.time){const g=l.time.start-p.time.end;if(g>0)out+='<li class="br'+(g>=15?' big':'')+'" style="--i:'+n+'" aria-hidden="true"><span></span><span class="bt">'+(isMega?'<b>🫧 клёв '+g+' мин 🎣</b>':(g>=15?'🥪 перемена '+g+' мин':'перемена '+g+' мин'))+'</span></li>';}}
     const tm='<div class="tm">'+(l.time?'<b>'+fmt(l.time.start)+'</b><span>'+fmt(l.time.end)+'</span>':'<b>'+esc(l.num)+'</b>')+'</div>';
     const len=l.time?(l.time.end-l.time.start)+' мин':'';
-    const cf=isMega?pickCardFish(SEL+'|'+CLS,i):null;
-    const cfCls=cf?(' f-'+cf.k):'';
-    const cfSty=cf?(' style="--fish-bg:url(\''+cf.src+'\')"'):'';
-    if(!l.info){out+='<li class="ls win" style="--i:'+(n++)+'">'+tm+'<button class="card glass'+cfCls+'"'+cfSty+' data-i="'+i+'"><span class="ic">'+(isMega?'🐟':(S.emoji?'☕':'—'))+'</span><span class="bd"><span class="sj">'+(isMega?(cf.nm+' отдыхает (Окно)'):'Окно')+'</span><span class="mt">'+esc(l.num)+' урок · свободно</span></span><span></span></button></li>';return;}
+    if(!l.info){out+='<li class="ls win" style="--i:'+(n++)+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+(isMega?'🐟':(S.emoji?'☕':'—'))+'</span><span class="bd"><span class="sj">'+(isMega?'Налим отдыхает (Окно)':'Окно')+'</span><span class="mt">'+esc(l.num)+' урок · свободно</span></span><span></span></button></li>';return;}
     const inf=l.info;let cls='ls';
     if(live&&l.time){if(i===cur)cls+=' now';else if(nm>=l.time.end)cls+=' done';else if(i===nxt&&cur<0)cls+=' next';}
     const c=col(inf.ci);
@@ -1258,7 +1230,7 @@ function renderList(st){
     const nhw=getNextHwForLesson(SEL,CLS,l);
     const hwBadge=hw?(hw.done?'<span class="hw-tag done">✓ ДЗ</span>':(hw.remindAt?'<span class="hw-tag rem">📝 ⏰ '+esc(fmtRemindShort(hw.remindAt))+'</span>':'<span class="hw-tag">📝 ДЗ</span>')):(nhw.length?'<span class="hw-tag rem">📝 ДЗ</span>':'');
     const icon=S.emoji?icHtml(inf.icon):esc(inf.title.charAt(0));
-    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass'+cfCls+'"'+cfSty+' data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
+    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
   });
   ol.innerHTML=out;
 }
@@ -1326,73 +1298,152 @@ $('themes').onclick=e=>{
   const b=e.target.closest('.th');if(!b)return;
   const r=b.getBoundingClientRect();setTheme(b.dataset.theme,r.left+r.width/2,r.top+r.height/2);
 };
-const FISH_HOUR_MOODS=[
-  'Налим проспал будильник — судаки дежурят вместо него',
-  'Лещ открыл ларёк с мотылём прямо за школьной столовой',
-  'Судак сдал контрольную по плаванию на 5+ и важничает',
-  'Совет Пруда временно запретил двойки и унылые лица',
-  'Налим поспорил с лещом кто толще — весы сломались',
-  'Судаки тестируют школьный Wi-Fi через мокрые жабры',
-  'Лещ объявил налоговый сбор в виде школьных сухариков',
-  'В омуте час турбо-клёва: налимы катаются по течению',
-  'Налим записался на допы по физике, чтобы победить гравитацию',
-  'Судак прикинулся дежурным и всех пускает без сменки',
-  'Лещи устроили тихий час под корягой (не будить!)',
-  'Налим требует внести «Бульканье» в ЕГЭ как обязательный предмет',
-  'Судак украл указку и дирижирует хором из 15 рыб',
-  'Метеоцентр Пруда обещает осадки из чешуи и удачи',
-  'Лещ стал старостой аквариума и отменил домашку на час',
-  'Налим застрял в учебнике геометрии и стал прямоугольным',
-  'Судаки гоняют пузырьки по коридору быстрее звонка',
-  'Налим изобрёл вечный двигатель из хвоста и перемены',
-  'Лещ провёл перепись класса — всех записал как «караси»',
-  'Судак раздаёт автографы плавником в раздевалке',
-  'Налим включил ночной жор — берегите бутерброды в портфеле',
-  'Лещи переплыли на золотой уровень и светятся в темноте',
-  'Судак объявил внезапный чемпионат по гляделкам на уроке',
-  'В пруду идеальный баланс: 5 налимов, 5 судаков, 5 лещей!'
+const FG_ACTORS=[
+  'Налим','Судак','Лещ','Дедушка-налим','Совет Пруда','Тайный клуб лещей','Боевой судак',
+  'Директор Омута','Профессор Налим','Метеоцентр Дна','Водяной дежурный','Налим в очках',
+  'Ночной судак-философ','Комитет по пузырькам','Главный лещ-инспектор','Сонный налим',
+  'Староста аквариума','Школьный судак'
 ];
-const FISH_TIERS=[
-  {max:0,tags:['0% · Пруд высох','0% · Тишина','0% · Забастовка'],
-   reacts:['🏜️ Все рыбы обиделись и уплыли в соседний пруд!','🕳️ Налим выключил свет и спит в иле. Тишина…','🚫 0%: Судак ушёл на больничный, лещ — на диету.','😶 Ни одной чешуйки! Даже пузырьки в шоке.','🪑 Пруд на проветривании — рыбы ждут, пока покрутишь шкалу.']},
-  {max:20,tags:['штиль','разведка','лещ бдит'],
-   reacts:['🐟 Пара сонных налимов проверяет, не забыл ли ты ДЗ.','👀 Из-за коряги выглянул лещ и строго на тебя смотрит.','🫧 Тихий омут: 1 судак дежурит, остальные в столовой.','🎣 Клёв слабый — рыбы пока только разминают плавники.','😴 Налимы плывут на первой передаче, экономят батарейку.']},
-  {max:45,tags:['клёв идёт','косяк бодр','омут жив'],
-   reacts:['🐠 Судаки вышли на патруль — уроки под охраной!','🐡 Лещи собрали совет и одобрили твоё расписание.','🐟 Нормальный такой клёв: налим машет хвостом!','🌊 Косяк бодро кружит вокруг оценок и отгоняет тройки.','✨ Все 15 видов по очереди здороваются с экраном!']},
-  {max:70,tags:['жор пошёл!','рыбный час','движуха'],
-   reacts:['⚡ ВНИМАНИЕ: в пруду началась рыбная дискотека!','🐟 Налимы, судаки и лещи спорят, кто главнее на фоне!','🌪️ Плотность чешуи растёт — телефон скоро станет аквариумом!','🎺 Оркестр лещей играет марш перед звонком!','🔥 Судаки разогнались до сверхзвукового бульканья!']},
-  {max:95,tags:['ПЕРЕГРУЗ!','шторм рыб','аквариум!'],
-   reacts:['🚨 ОСТОРОЖНО: гифка уже почти сдалась под напором налимов!','🌊 ЦУНАМИ ИЗ ЛЕЩЕЙ! Экрана почти не видно — красота!','🐟 Налимы захватили 90% сайта и требуют прибавку к корму!','😵 Судаки обплывают друг друга как профи в час пик!','🤯 Столько рыбы, что даже браузер пахнет речкой!']},
-  {max:100,tags:['100% · ЗАТОПЛЕНИЕ!','100% · ПОЛНЫЙ ОМУТ!','100% · ЦАРЬ ПРУДА!'],
-   reacts:['🌊 100% ЗАТОПЛЕНИЕ! Заднего фона больше нет — ТОЛЬКО РЫБЫ!','👑 АБСОЛЮТНЫЙ НАЛИМ-МАКСИМУМ! 15 видов правят экраном!','🚨 ТРЕВОГА: сайт официально признан водохранилищем!','🐟🐠🐡 БЕСКОНЕЧНЫЙ КОСЯК! Налимы, судаки и лещи победили!','🏆 МЕДАЛЬ ЗА ОТВАГУ: ты выкрутил шкалу рыб на максимум!']}
+const FG_VERBS=[
+  'подписал указ про','тайно изобрёл','сдал на 5+','запретил на этот час','раздаёт бесплатно',
+  'проверил через жабры','вынес на голосование','украл из учительской','превратил в аквариум',
+  'запустил стартап про','протестировал на перемене','обменял на сухарики','засекретил на дне',
+  'придумал лайфхак про','выставил на аукцион','одобрил плавником','переизобрёл','оформил патент на'
 ];
-const FISH_EGGS={
-  50:'⚖️ Ровно 50% — идеальный баланс между налимом и судаком по заветам Леща!',
-  65:'🎣 65% — секретный уровень дедушки-налима: клёв пятёрок +200%!',
-  85:'🌊 85% — порог затопления пройден! Гифка начинает уходить под воду…'
-};
-let FISH_REACT_SEQ=0,FISH_LAST_TIER=-1,FISH_LAST_TOAST=0;
+const FG_OBJS=[
+  'вечный звонок с урока','школьный Wi-Fi из водорослей','антигравитационную сменку',
+  'контрольную по бульканью','рецепт идеального списывания','налог в виде бутербродов',
+  'турбо-перемену на 40 минут','портал в столовую','диплом почётного налима',
+  'медаль за сон на парте','секретный чат 15 рыб','лифт на 4-й этаж без очереди',
+  'курс валюты в мотылях','закон сохранения пятёрки','расписание из параллельного пруда',
+  'надувную парту с подогревом','кнопку отмены домашки','супер-клей для дневника',
+  'бесплатные пятёрки для {CLS}','генератор отмазок по «{SUBJ}»'
+];
+const FG_TWISTS=[
+  'клёв вырос на {N}%','судаки в лёгком шоке','лещи аплодируют плавниками',
+  'даже звонок растерялся','одобрено без вопросов','весы в столовой сломались',
+  'пузырьки пошли вверх','дневники засияли','коряга в полном восторге',
+  'действует ровно до следующего часа','просили никому не говорить','заверено хвостом',
+  'остальные рыбы завидуют','буфет перешёл в турборежим','гравитация отдыхает',
+  'учителя пока не догадываются'
+];
+const FG_RTAGS=[
+  ['0% · Пруд высох','0% · Тишина','0% · Забастовка','0% · Пустой ил','0% · Выходной'],
+  ['штиль','разведка','лещ бдит','сонный клёв','тихий омут'],
+  ['клёв идёт','косяк бодр','омут жив','рыбы в деле','бодрый пруд'],
+  ['жор пошёл!','рыбный час','движуха','турбо-клёв','косяк растёт'],
+  ['ПЕРЕГРУЗ!','шторм рыб','аквариум!','цунами чешуи','полный ход!'],
+  ['100% · ЗАТОПЛЕНИЕ!','100% · ПОЛНЫЙ ОМУТ!','100% · ЦАРЬ ПРУДА!','100% · ТОЛЬКО РЫБЫ!']
+];
+const FG_RPARTS=[
+  {em:['🏜️','🕳️','🚫','😶','🪑','💤'],
+   a:['Все 15 рыб','Налимы и судаки','Лещи и налимы','Обитатели омута','Даже пузырьки','Трофейные налимы'],
+   b:['обиделись и уплыли в соседний пруд','выключили свет и уснули в иле','ушли на обед в школьную столовую','объявили тихий час без чешуи','сидят под корягой и ждут ползунок','свернули аквариум до лучших времён'],
+   c:['полная тишина','экран пересох','ни одной чешуйки','пруд на проветривании']},
+  {em:['🐟','👀','🫧','🎣','😴','🛶'],
+   a:['Сонный налим','Разведчик-судак','Любопытный лещ','Тихий налим','Дежурный судак','Смелый подлещик'],
+   b:['проверяет твоё расписание одним глазом','выглянул из-за коряги и кивает','плывёт на первой передаче','разминает плавники перед уроком','экономно пускает редкие пузырьки','патрулирует углы экрана'],
+   c:['клёв только разогревается','батарейка довольна','режим скрытого пруда','тихий клёв на {V}%']},
+  {em:['🐠','🐡','🐟','🌊','✨','🎯'],
+   a:['Косяк из 15 видов','Весёлый омут','Рыбный патруль','Совет пруда','Отряд налимов','Клуб судаков и лещей'],
+   b:['бодро кружит вокруг оценок','отгоняет двойки и уныние','машет хвостами в такт урокам','устроил тренировку по обплыванию','проверяет, чтобы домашка не кусалась','здоровается с каждым уроком'],
+   c:['уверенные {V}% клёва','баланс пруда в норме','полный порядок на дне','настроение +{N}%']},
+  {em:['⚡','🌪️','🎺','🔥','🪩','📣'],
+   a:['Оркестр лещей','Турбо-косяк','Парад налимов','Рыбный карнавал','Косяк на форсаже','Хор судаков'],
+   b:['разогнался быстрее школьного звонка','спорит, кто красивее на фоне','превращает экран в настоящий аквариум','играет торжественный марш плавниками','устроил гонки без столкновений','захватывает всё больше пространства'],
+   c:['уровень шума {V}%','клёв пробивает потолок','гифка начинает нервничать','жаркий рыбный час']},
+  {em:['🚨','🌊','😵','🤯','💥','🐋'],
+   a:['Толпа лещей','Стая налимов','Армада из 15 видов','Стая судаков в час пик','Волна чешуи','Рыбная лавина'],
+   b:['почти полностью спрятала фон','требует двойную порцию сухариков','обплывает друг друга как профи','заполнила {V}% водохранилища','устроила пробки прямо за уроками','доказала, что рыб много не бывает'],
+   c:['до затопления один шаг','телефон пахнет речкой','гифка почти под водой','экран на грани омута']},
+  {em:['🌊','👑','🚨','🏆','🐟','🎆'],
+   a:['Абсолютный Налим-Максимум','Главный косяк пруда','Великий омут','Царский косяк из 15 рыб','Бесконечный пруд','Тотальный рыбный шторм'],
+   b:['официально захватил 100% экрана','отменил задний фон навсегда','превратил расписание в водохранилище','выдал тебе медаль Царя Пруда','заполнил каждый миллиметр рыбами','объявил эру налимов, судаков и лещей'],
+   c:['ТОЛЬКО РЫБЫ','фон ушёл на дно','максимальный клёв 100%','легендарный уровень']}
+];
+function fishRng(seed){
+  let a=(seed>>>0)||1;
+  return function(){a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+}
+function pickLiveSchedBits(rng){
+  let cls=CLS||'8Г',subj='Химия';
+  try{
+    const d=getDay(SEL);
+    const ks=d&&d.classes?Object.keys(d.classes):[];
+    if(ks.length)cls=ks[Math.floor(rng()*ks.length)];
+    const arr=(d&&d.classes&&d.classes[cls])||[];
+    const subs=[];
+    for(let i=0;i<arr.length;i++){const inf=arr[i]&&arr[i].info;if(inf&&inf.title)subs.push(inf.title);}
+    if(subs.length)subj=subs[Math.floor(rng()*subs.length)];
+  }catch(e){}
+  return{cls,subj};
+}
+const LS_HR_HIST='sched-fhr-v1';
+let HR_MOOD_CACHE={hr:0,text:''};
+function genHourlyMood(hr){
+  if(HR_MOOD_CACHE.hr===hr&&HR_MOOD_CACHE.text)return HR_MOOD_CACHE.text;
+  let hist=[];
+  try{hist=JSON.parse(localStorage.getItem(LS_HR_HIST)||'[]')||[];if(!Array.isArray(hist))hist=[];}catch(e){hist=[];}
+  for(let i=0;i<hist.length;i++){if(hist[i]&&hist[i].h===hr&&hist[i].t){HR_MOOD_CACHE={hr,text:hist[i].t};return hist[i].t;}}
+  const used={};for(let i=0;i<hist.length;i++){if(hist[i]&&hist[i].t)used[hist[i].t]=1;}
+  let text='';
+  for(let attempt=0;attempt<12;attempt++){
+    const rng=fishRng(fishHash('hr-mood-'+hr+'-'+attempt));
+    const bits=pickLiveSchedBits(rng);
+    const actor=FG_ACTORS[Math.floor(rng()*FG_ACTORS.length)];
+    const verb=FG_VERBS[Math.floor(rng()*FG_VERBS.length)];
+    const obj=FG_OBJS[Math.floor(rng()*FG_OBJS.length)].replace('{CLS}',bits.cls).replace('{SUBJ}',bits.subj);
+    const twist=FG_TWISTS[Math.floor(rng()*FG_TWISTS.length)].replace('{N}',String(25+Math.floor(rng()*38)*10));
+    const cand=actor+' '+verb+' '+obj+' — '+twist;
+    if(!used[cand]){text=cand;break;}
+  }
+  if(!text)text='Налим #'+((hr%99)+1)+' открыл новый час пруда — клёв обновился!';
+  hist.push({h:hr,t:text});
+  if(hist.length>60)hist=hist.slice(hist.length-60);
+  try{localStorage.setItem(LS_HR_HIST,JSON.stringify(hist));}catch(e){}
+  HR_MOOD_CACHE={hr,text};
+  return text;
+}
+let FISH_REACT_SEQ=0,FISH_LAST_TIER=-1,FISH_LAST_TOAST=0,SEEN_REACTS=[],CUR_REACT_OBJ=null;
 function hourlyFishLevel(hr){
   const steps=[15,25,35,45,55,65,75,85,95,100];
   const h=fishHash('pond-hr-'+hr);
   return steps[h%steps.length];
 }
-function pickFishReaction(v,rotate){
-  let ti=0;for(let i=0;i<FISH_TIERS.length;i++){if(v<=FISH_TIERS[i].max){ti=i;break;}}
-  const tier=FISH_TIERS[ti];
+function fishTierIdx(v){return v<=0?0:v<=20?1:v<=45?2:v<=70?3:v<=95?4:5;}
+function genFishReaction(v,rotate){
+  const ti=fishTierIdx(v);
   const hr=Math.floor(Date.now()/3600000);
+  if(!rotate&&CUR_REACT_OBJ&&CUR_REACT_OBJ.v===v&&CUR_REACT_OBJ.hr===hr)return CUR_REACT_OBJ;
   if(rotate)FISH_REACT_SEQ++;
-  const rIdx=(hr+FISH_REACT_SEQ)%tier.reacts.length;
-  const tIdx=(hr+FISH_REACT_SEQ)%tier.tags.length;
-  const tag=v===0||v>=100?tier.tags[tIdx]:(v+'% · '+tier.tags[tIdx]);
-  const msg=(!rotate&&FISH_EGGS[v])?FISH_EGGS[v]:((rotate&&FISH_EGGS[v]&&FISH_REACT_SEQ%2===0)?FISH_EGGS[v]:tier.reacts[rIdx]);
-  return{ti,tag,msg};
+  const tags=FG_RTAGS[ti];
+  const rp=FG_RPARTS[ti];
+  let msg='',tag='';
+  for(let attempt=0;attempt<10;attempt++){
+    const seed=fishHash('react-'+hr+'-'+v+'-'+FISH_REACT_SEQ+'-'+attempt+'-'+(rotate?Date.now()%9973:0));
+    const rng=fishRng(seed);
+    const em=rp.em[Math.floor(rng()*rp.em.length)];
+    const a=rp.a[Math.floor(rng()*rp.a.length)];
+    const b=rp.b[Math.floor(rng()*rp.b.length)].replace('{V}',String(v));
+    const c=rp.c[Math.floor(rng()*rp.c.length)].replace('{V}',String(v)).replace('{N}',String(15+Math.floor(rng()*45)*5));
+    const cand=em+' '+a+' '+b+' — '+c+'!';
+    if(SEEN_REACTS.indexOf(cand)===-1){
+      msg=cand;
+      const tRaw=tags[Math.floor(rng()*tags.length)];
+      tag=(v===0||v>=100)?tRaw:(v+'% · '+tRaw);
+      break;
+    }
+  }
+  if(!msg){msg='🐟 '+v+'% — косяк из 15 видов рыб в движении!';tag=v+'%';}
+  SEEN_REACTS.push(msg);if(SEEN_REACTS.length>45)SEEN_REACTS.shift();
+  CUR_REACT_OBJ={ti,v,hr,tag,msg};
+  return CUR_REACT_OBJ;
 }
 function renderFishScaleUi(rotate){
   const v=Math.max(0,Math.min(100,S.megaFish==null?35:+S.megaFish));
   const mf=$('megaFishSlider'),mv=$('megaFishVal'),mr=$('megaFishReact'),mh=$('megaFishHour');
   if(mf)mf.value=v;
-  const info=pickFishReaction(v,rotate);
+  const info=genFishReaction(v,rotate);
   if(mv)mv.textContent=info.tag;
   if(mr){
     mr.textContent=info.msg;
@@ -1401,7 +1452,7 @@ function renderFishScaleUi(rotate){
   if(mh){
     const d=new Date(),hr=Math.floor(d.getTime()/3600000);
     const leftM=Math.max(1,60-d.getMinutes());
-    const mood=FISH_HOUR_MOODS[hr%FISH_HOUR_MOODS.length];
+    const mood=genHourlyMood(hr);
     mh.innerHTML='<span>🕐 '+esc(mood)+'</span><b>обновится через '+leftM+' мин</b>';
   }
   return info;
@@ -1419,7 +1470,7 @@ function checkFishHour(silent){
   const info=renderFishScaleUi(true);
   syncMegaBgOpacity();
   if(CUR_THEME.id==='mega'){
-    HERO_SIG='';render();startFx();
+    startFx();
     if(hadPrev&&!silent&&!document.hidden)toast('🕐 Новый час пруда! Шкала → '+S.megaFish+'%');
   }
   return true;
