@@ -544,13 +544,17 @@ html.noanim .vip-banner::after,html.noanim .vip .hero::before,html.noanim .vip .
 .mega .blob{display:none!important}
 .mega-tag{display:none!important}
 .mega .mega-tag{display:inline-flex!important}
-.mega-ticker{display:none;overflow:hidden;margin:12px 0 -4px;padding:6px 0;border-radius:999px;background:rgba(4,18,36,.88);border:1px solid rgba(125,211,252,.38);contain:layout paint;cursor:pointer}
-.mega .mega-ticker{display:block}
-.mega-ticker-track{display:inline-flex;white-space:nowrap;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:#BAE6FD;animation:megaMarquee 26s linear infinite;will-change:transform}
-.mega-ticker-track span{padding-right:28px}
+.mega-ticker{display:none;align-items:center;overflow:hidden;margin:12px 0 -4px;padding:0;height:30px;border-radius:999px;background:rgba(4,18,36,.92);border:1px solid rgba(125,211,252,.42);contain:layout paint;cursor:pointer}
+.mega .mega-ticker{display:flex}
+.mega-tv-badge{flex:none;display:inline-flex;align-items:center;gap:5px;height:100%;padding:0 10px 0 11px;background:linear-gradient(135deg,#DC2626,#991B1B);color:#fff;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;z-index:2;box-shadow:6px 0 14px rgba(4,18,36,.95)}
+.mega-tv-badge i{width:6px;height:6px;border-radius:50%;background:#fff;animation:tvBlink 1.1s ease-in-out infinite}
+@keyframes tvBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.mega-ticker-view{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
+.mega-ticker-track{display:inline-flex;white-space:nowrap;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:#E0F2FE;animation:megaMarquee 42s linear infinite;will-change:transform}
+.mega-ticker-track span{padding-right:32px}
 @keyframes megaMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 body.sheet-open .mega-ticker-track,body.sheet-open .mega .ring .ring-spin,body.sheet-open .mega .hero{animation-play-state:paused!important}
-html.noanim .mega-ticker-track,html.noanim .mega .hero{animation:none!important}
+html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badge i{animation:none!important}
 @keyframes nalimHeroFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
 .mega .title{text-shadow:0 2px 14px rgba(0,0,0,.85)}
 .mega .greet,.mega .sub-t{text-shadow:0 2px 10px rgba(0,0,0,.95)}
@@ -681,7 +685,7 @@ html.noanim .mega-banner::after{animation:none!important}
 
   <div class="weekwrap glass"><span class="wk-ind" id="wkInd"></span><nav class="week" id="week" aria-label="Дни недели"></nav></div>
 
-  <div class="mega-ticker" id="megaTicker" title="Нажми для свежих новостей пруда"><div class="mega-ticker-track" id="megaTickerTrack"></div></div>
+  <div class="mega-ticker" id="megaTicker" title="Лента новостей пруда — нажми для свежей порции"><span class="mega-tv-badge"><i></i>ПРУД ТВ</span><div class="mega-ticker-view"><div class="mega-ticker-track" id="megaTickerTrack"></div></div></div>
 
   <main id="dayView">
     <section class="hero" id="hero" aria-live="polite"><span class="hbg"></span><span class="hdeco" id="hdeco"></span><span class="snowcap"></span><span class="shine"></span><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span><div id="heroIn"></div></section>
@@ -2431,10 +2435,13 @@ function refreshMegaTicker(force){
   for(const s of MEGA_NEWS){if(!seen.has(s)){seen.add(s);absurdPool.push(s);}}
   const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
   shuf(realPool);shuf(absurdPool);
-  const picked=shuf(realPool.slice(0,4).concat(absurdPool.slice(0,4)));
-  const line=picked.join(' · ')+' · ';
+  const picked=shuf(realPool.slice(0,6).concat(absurdPool.slice(0,6)));
+  const line=picked.join('  •  ')+'  •  ';
+  const durSec=Math.max(26,Math.min(75,Math.round(line.length*0.145)));
+  tr.style.animationDuration=durSec+'s';
   tr.innerHTML='<span>'+esc(line)+'</span><span>'+esc(line)+'</span>';
 }
+if($('megaTickerTrack'))$('megaTickerTrack').addEventListener('animationiteration',()=>{if(CUR_THEME.id==='mega')refreshMegaTicker(true);});
 if($('megaTicker'))$('megaTicker').onclick=()=>{buzz();refreshMegaTicker(true);toast('🐟 Свежие новости пруда обновлены!');};
 const NALIM_QUOTES=[
   '🐟 Налим одобрил твой день! +100 к клёву',
@@ -2803,6 +2810,21 @@ async function load(manual){
     try{const rows=await fetchXlsx(6000);
       if(rows&&rows.length&&addCsv(rows,ts,'replace')){ok=true;LAST=ts;SRC_AT=ts;try{localStorage.setItem(LS_LAST,LAST);}catch(e){}}
     }catch(e){}
+    // Параллельно подтягиваем свежие AI-новости пруда из ai-schedule.json (даже если XLSX сработал напрямую).
+    if(ok){
+      fetchJ('ai-schedule.json?t='+ts,4000).then(ai=>{
+        if(ai&&Array.isArray(ai.pond_news)&&ai.pond_news.length){
+          const prev=JSON.stringify(AI_POND_NEWS);
+          const next=ai.pond_news.map(s=>String(s||'').trim()).filter(Boolean).slice(0,20);
+          if(JSON.stringify(next)!==prev){
+            AI_POND_NEWS=next;
+            try{localStorage.setItem(LS_PNEWS,JSON.stringify(AI_POND_NEWS));}catch(e){}
+            if(CUR_THEME.id==='mega')refreshMegaTicker(true);
+            else MEGA_TICKER_INIT=false;
+          }
+        }
+      }).catch(()=>{});
+    }
     // 2. Резерв: готовое расписание от ИИ-парсера на GitHub Actions (быстро, без CORS, с заметками).
     if(!ok){
       try{const ai=await fetchJ('ai-schedule.json?t='+ts,4000);
@@ -2829,8 +2851,8 @@ async function load(manual){
   }catch(e){}
   finally{
     LIVE=ok?'live':(mirror==='partial'?'partial':(mirror?'mirror':false));LOADING=false;rb.classList.remove('spin');
-    if(CHANGED)HERO_SIG=LIST_SIG='';
-    try{autoSel();render();notifyScheduleDiff(prevSnap);checkHwReminders();}catch(e){}
+    if(CHANGED){HERO_SIG=LIST_SIG='';MEGA_TICKER_INIT=false;}
+    try{autoSel();render();if(CHANGED&&CUR_THEME.id==='mega')refreshMegaTicker(true);notifyScheduleDiff(prevSnap);checkHwReminders();}catch(e){}
     pushNative();
   }
   if(manual)toast(ok?'✅ Расписание из таблицы':mirror==='partial'?'⚠️ Данные могут быть неполными':mirror?'✅ Обновлено с сервера':'📡 Нет связи — показываю сохранённое');
