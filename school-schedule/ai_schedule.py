@@ -26,31 +26,64 @@ from pathlib import Path
 
 import app
 
-GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions"
-DEFAULT_MODEL = "gpt-4o-mini"
+GITHUB_MODELS_URL = "https://models.github.ai/inference/chat/completions"
+DEFAULT_MODEL = "openai/gpt-4o-mini"
+FALLBACK_MODELS = ("openai/gpt-4.1-mini", "openai/gpt-4o-mini")
 
 # Фразы, которые в таблице пишут в ячейке урока, но это объявление/заметка, а не урок.
 NOTE_PATTERNS = (
     re.compile(r"^\s*с\s+\d{1,2}[:.]\d{2}\b", re.I),
     re.compile(r"^\s*к\s+\d{1,2}[:.]\d{2}\b", re.I),
-    re.compile(r"^\s*(приходить|приходим|сбор|линейка|медосмотр|экскурси|собрание|родительск)", re.I),
+    re.compile(r"^\s*(приходить|приходим|сбор|линейка|медосмотр|экскурси|собрание|родительск|дистант|самоподготовк|отмен[её]н|урок\s+перенес)", re.I),
     re.compile(r"\bв\s+\d{2,3}\s*каб(?:инет[еа]?)?\.?\s*$", re.I),
 )
 
+# Частые опечатки из школьных Google Таблиц, которые чиним локально и после ИИ.
+TYPO_FIXES = (
+    (re.compile(r"\bаргл\b", re.I), "англ"),
+    (re.compile(r"\bанг\.?яз\.?", re.I), "англ"),
+    (re.compile(r"\bматматик\w*", re.I), "математика"),
+    (re.compile(r"\bрусскй\b", re.I), "русский"),
+    (re.compile(r"\bфизкльтур\w*", re.I), "физкультура"),
+    (re.compile(r"\bбиолги\w*", re.I), "биология"),
+    (re.compile(r"\bинформтик\w*", re.I), "информатика"),
+    (re.compile(r"\bобщство\w*", re.I), "обществознание"),
+    (re.compile(r"\bгеогрфи\w*", re.I), "география"),
+    (re.compile(r"\bлитертур\w*", re.I), "литература"),
+    (re.compile(r"\bфизиак\b", re.I), "физика"),
+)
+
 SYSTEM_PROMPT = (
-    "Ты компактный парсер школьного расписания из Google Таблиц. "
-    "Твоя задача — по строкам таблицы составить чистый JSON расписания для всех классов.\n"
+    "Ты точный ИИ-парсер школьного расписания из Google Таблиц. "
+    "Твоя задача — по строкам таблицы составить чистый JSON расписания для ВСЕХ классов и ВСЕХ дней.\n"
     "Правила:\n"
     "1. Выведи СТРОГО валидный JSON без markdown и пояснений.\n"
     "2. Формат ответа:\n"
     '{"days":[{"date":"YYYY-MM-DD","weekday":"Понедельник","classes":{"8Г":{"notes":[],"lessons":[{"n":"1","time":"8:00-8:40","raw":"Информатика / Труд 423"}]}}}]}\n'
-    "3. НЕ выдумывай уроки, которых нет в таблице. Сохраняй точные номера уроков, время, кабинеты, деление на группы и профиль/базу (П/Б). "
+    "3. НЕ выдумывай и НЕ пропускай уроки или классы. Сохраняй точные номера уроков, время, кабинеты, деление на подгруппы (/), внеурочку (в/д) и профиль/базу (П/Б). "
     "При этом ИСПРАВЛЯЙ очевидные опечатки, склеенные с номером кабинета слова, разрядку буквами и кривые сокращения "
-    "(например: «аргл 319» -> «Английский 319», «англ319» -> «Английский 319», «Т Р Е Н И Н Г» -> «Тренинг», «матматика 207» -> «Математика 207», «русскй 409» -> «Русский язык 409», «физкльтура» -> «Физкультура»).\n"
-    "4. Если в строке записано объявление/заметка, а не урок (например «с 8.50 в 405 кабинете», «приходить ко 2 уроку», «медосмотр»), "
-    "НЕ включай его в lessons — перенеси в массив notes этого класса (с заглавной буквы, аккуратно оформив время через двоеточие).\n"
-    "5. Пустые ячейки в начале и конце дня отбрасывай. Пустые ячейки между уроками (окна) можно не удалять или оставлять raw=\"\"."
+    "(например: «аргл 319» -> «Английский 319», «англ319/308» -> «Английский 319/308», «Т Р Е Н И Н Г» -> «Тренинг», «матматика 207» -> «Математика 207», «русскй 409» -> «Русский язык 409», «физкльтура» -> «Физкультура»).\n"
+    "4. Если в строке записано объявление/заметка, а не урок (например «с 8.50 в 405 кабинете», «приходить ко 2 уроку», «медосмотр», «дистант», «урок отменён»), "
+    "НЕ включай его в lessons — перенеси в массив notes этого класса (с заглавной буквы, время через двоеточие).\n"
+    "5. Пустые ячейки в начале и конце дня отбрасывай. Если между уроками есть окно — оставь его с raw=\"\"."
 )
+
+
+def normalize_lesson_raw(text):
+    """Чистит очевидные опечатки, разрядку буквами и склеенные с кабинетом названия уроков."""
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not s:
+        return ""
+    # Убираем разрядку буквами: «Т Р Е Н И Н Г» -> «Тренинг»
+    def _collapse_spaced(m):
+        word = re.sub(r"\s+", "", m.group(1)).lower()
+        return m.group(0)[:len(m.group(0)) - len(m.group(1))] + word.capitalize()
+    s = re.sub(r"(?:^|\s)((?:[А-ЯЁа-яё]\s+){3,}[А-ЯЁа-яё])(?=\s|$)", _collapse_spaced, s)
+    for pat, repl in TYPO_FIXES:
+        s = pat.sub(repl, s)
+    # Отделяем склеенный кабинет: «англ319/308» -> «англ 319/308»
+    s = re.sub(r"([А-ЯЁа-яё])(\d{2,4}\b)", r"\1 \2", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def is_note_cell(text):
@@ -114,7 +147,7 @@ def build_rules_schedule(rows, today=None):
                 lessons.append({
                     "n": str(l.get("n", "")),
                     "time": l.get("time", ""),
-                    "raw": raw,
+                    "raw": normalize_lesson_raw(raw),
                 })
             while lessons and not lessons[-1]["raw"]:
                 lessons.pop()
@@ -149,43 +182,52 @@ def call_ai(rows, today):
         return None, "no_token"
 
     prompt_text = compact_rows_for_prompt(rows, today)
-    payload = {
-        "model": model,
-        "temperature": 0,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt_text},
-        ],
-    }
+    models_to_try = [model]
+    if url == GITHUB_MODELS_URL and not os.getenv("AI_MODEL", "").strip():
+        for fm in FALLBACK_MODELS:
+            if fm not in models_to_try:
+                models_to_try.append(fm)
 
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "school-schedule-ai/1.0",
+        "User-Agent": "school-schedule-ai/2.0",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers=headers,
-        method="POST",
-    )
     timeout = int(os.getenv("AI_TIMEOUT", "45"))
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        content = body["choices"][0]["message"]["content"]
-        # На случай, если модель обернула JSON в ```json ... ```
-        m = re.search(r"\{[\s\S]*\}", content)
-        if not m:
-            return None, "invalid_json"
-        parsed = json.loads(m.group(0))
-        return parsed, f"ai:{model}"
-    except (urllib.error.URLError, urllib.error.HTTPError, KeyError, IndexError, ValueError, TimeoutError) as e:
-        return None, f"error:{type(e).__name__}:{e}"
+    last_err = "unknown"
+    for mdl in models_to_try:
+        payload = {
+            "model": mdl,
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt_text},
+            ],
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["choices"][0]["message"]["content"]
+            m = re.search(r"\{[\s\S]*\}", content)
+            if not m:
+                last_err = "invalid_json"
+                continue
+            parsed = json.loads(m.group(0))
+            return parsed, f"ai:{mdl}"
+        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, IndexError, ValueError, TimeoutError) as e:
+            last_err = f"error:{type(e).__name__}:{e}"
+            continue
+    return None, last_err
 
 
 def merge_and_validate(ai_data, rules_days):
@@ -238,9 +280,9 @@ def merge_and_validate(ai_data, rules_days):
                     continue
                 num = str(l.get("n", l.get("num", ""))).strip()
                 tm = app.clean_time(str(l.get("time", ""))) or (app.BELLS.get(int(num), "") if num.isdigit() else "")
-                raw = re.sub(r"\s+", " ", str(l.get("raw", "") or "")).strip()
+                raw = normalize_lesson_raw(l.get("raw", "") or "")
                 if not raw and l.get("subject"):
-                    raw = (str(l.get("subject")) + " " + str(l.get("room") or "")).strip()
+                    raw = normalize_lesson_raw(str(l.get("subject")) + " " + str(l.get("room") or ""))
                 if raw and is_note_cell(raw):
                     nt = normalize_note(raw)
                     if nt and nt not in notes:
@@ -267,13 +309,16 @@ def merge_and_validate(ai_data, rules_days):
     if not used_ai:
         return rules_days, False
 
-    # Дополняем классы/дни, которые нейросеть могла пропустить, из rules_days.
+    # Дополняем классы/дни, которые нейросеть могла пропустить или сильно обрезать, из rules_days.
     for iso, rday in rules_days.items():
         if iso not in validated:
             validated[iso] = rday
             continue
         for cls, rentry in rday["classes"].items():
-            if cls not in validated[iso]["classes"]:
+            ai_entry = validated[iso]["classes"].get(cls)
+            r_nonempty = sum(1 for x in rentry.get("lessons", []) if x.get("raw"))
+            a_nonempty = sum(1 for x in (ai_entry or {}).get("lessons", []) if x.get("raw"))
+            if not ai_entry or (r_nonempty >= 3 and a_nonempty * 2 < r_nonempty):
                 validated[iso]["classes"][cls] = rentry
 
     return dict(sorted(validated.items())), True
