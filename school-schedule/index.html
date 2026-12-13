@@ -1625,7 +1625,7 @@ $('setClear').onclick=()=>{
   clearTimeout(CLEAR_ARM);CLEAR_ARM=0;b.textContent='Очистить';b.classList.remove('danger');
   DAYS={};PARSED={};try{localStorage.removeItem(LS_DAYS);localStorage.removeItem(LS_LAST);}catch(e){}LAST=0;seedAll();USER_PICK=false;SEL=autoKey();HERO_SIG=LIST_SIG='';render();toast('🧹 Кэш очищен');load(true);
 };
-function pickClass(v){CLS=v;try{localStorage.setItem(LS_CLS,v);}catch(e){}history.replaceState(null,'','#'+encodeURIComponent(v));render();pushNative();if(S.notifNew&&('Notification' in window)&&Notification.permission==='granted')syncWebPush(true).then(()=>syncWebNotifUi());else syncWebNotifUi();}
+function pickClass(v){CLS=v;try{localStorage.setItem(LS_CLS,v);}catch(e){}history.replaceState(null,'','#'+encodeURIComponent(v));render();pushNative();queuePushSync();syncWebNotifUi();}
 $('cls').onchange=e=>pickClass(e.target.value);
 $('cls2').onchange=e=>pickClass(e.target.value);
 
@@ -1693,8 +1693,46 @@ async function ensureNotifPerm(){
   if(Notification.permission==='denied')return 'denied';
   return await Notification.requestPermission();
 }
+function buildPushPayload(subJson){
+  const hwList=[];
+  if(typeof HW!=='undefined'&&HW){
+    for(const [k,h] of Object.entries(HW)){
+      if(h&&h.cls===CLS&&!h.done&&h.remindAt)hwList.push({k,text:h.text||'',remindAt:+h.remindAt||0,subject:h.subject||'',done:false});
+    }
+  }
+  const nhwList=[];
+  if(typeof NEXT_HW!=='undefined'&&Array.isArray(NEXT_HW)){
+    for(const h of NEXT_HW){
+      if(h&&h.cls===CLS&&!h.done)nhwList.push({id:h.id,subject:h.subject||'',text:h.text||'',createdDate:h.createdDate||'',afterEnd:+h.afterEnd||0,when:h.when||'eve_and_before',done:false});
+    }
+  }
+  return{
+    subscription:subJson,
+    'class':CLS,
+    tzOffset:-new Date().getTimezoneOffset(),
+    prefs:{notifNew:!!S.notifNew,notifLes:!!S.notifLes,notifMin:Number(S.notifMin)||5,notifBreak:!!S.notifBreak},
+    hw:hwList,
+    nextHw:nhwList
+  };
+}
+function needsBgPush(){
+  if(S.notifNew||S.notifLes||S.notifBreak)return true;
+  if(typeof HW!=='undefined'&&HW&&Object.values(HW).some(h=>h&&h.cls===CLS&&!h.done&&h.remindAt))return true;
+  if(typeof NEXT_HW!=='undefined'&&Array.isArray(NEXT_HW)&&NEXT_HW.some(h=>h&&h.cls===CLS&&!h.done))return true;
+  return false;
+}
+let PUSH_SYNC_T=0;
+function queuePushSync(){
+  if(window.AndroidApp||!API_BASE)return;
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  clearTimeout(PUSH_SYNC_T);
+  PUSH_SYNC_T=setTimeout(()=>{syncWebPush(needsBgPush()).then(()=>syncWebNotifUi());},350);
+}
 async function syncWebPush(enable){
   if(!API_BASE){PUSH_STATE={ok:false,reason:'none'};return false;}
+  if(!webReg&&'serviceWorker' in navigator&&window.isSecureContext){
+    try{webReg=await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),2500))]);}catch(e){}
+  }
   if(!webReg||!('PushManager' in window)){PUSH_STATE={ok:false,reason:'unsupported'};return false;}
   try{
     let sub=await webReg.pushManager.getSubscription();
@@ -1709,7 +1747,7 @@ async function syncWebPush(enable){
     const oldKey=sub&&sub.options.applicationServerKey;
     if(sub&&oldKey&&Array.from(new Uint8Array(oldKey)).join(',')!==Array.from(bytes).join(',')){await sub.unsubscribe();sub=null;}
     if(!sub)sub=await webReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
-    await pushPost('/api/push/subscribe',{subscription:sub.toJSON(),'class':CLS});
+    await pushPost('/api/push/subscribe',buildPushPayload(sub.toJSON()));
     PUSH_STATE={ok:true,reason:''};
     return true;
   }catch(e){PUSH_STATE={ok:false,reason:'server'};return false;}
@@ -1808,28 +1846,30 @@ function syncWebNotifUi(){
     return;
   }
   wNew.checked=!!S.notifNew;wLes.checked=!!S.notifLes;if(wBrk)wBrk.checked=!!S.notifBreak;
-  if(S.notifNew&&PUSH_STATE.ok)webStatus('✅ Уведомления и Web Push активны для '+CLS);
-  else if(S.notifNew&&PUSH_STATE.reason==='server')webStatus('✅ Локально для '+CLS+' · сервер пушей недоступен');
-  else if(S.notifNew||S.notifLes||S.notifBreak)webStatus('✅ Уведомления включены для '+CLS+' · нажми, чтобы проверить');
-  else webStatus('Разрешены · включи нужные переключатели или напоминания по ДЗ');
+  const anyOn=needsBgPush();
+  if(anyOn&&PUSH_STATE.ok)webStatus('✅ Фоновые push работают даже при закрытом сайте · '+CLS);
+  else if(anyOn&&PUSH_STATE.reason==='server')webStatus('⚠️ Нет связи с push-сервером — пока только при открытом сайте');
+  else if(anyOn&&PUSH_STATE.reason==='unsupported')webStatus('⚠️ Браузер не поддерживает фоновые push (на iPhone добавь на экран Домой)');
+  else if(anyOn)webStatus('⏳ Подключаю фоновые уведомления для '+CLS+'…');
+  else webStatus('Разрешены · включи переключатели выше или запиши ДЗ');
 }
 async function initWeb(){
   if(window.AndroidApp)return;
   if('serviceWorker' in navigator&&window.isSecureContext){
     try{webReg=await navigator.serviceWorker.register('sw.js');webReg=await navigator.serviceWorker.ready;}catch(e){}
     navigator.serviceWorker.addEventListener('message',e=>{
-      if(e.data&&e.data.type==='push-resubscribe'&&e.data.subscription&&S.notifNew){
-        pushPost('/api/push/subscribe',{subscription:e.data.subscription,'class':CLS}).then(()=>{PUSH_STATE={ok:true,reason:''};syncWebNotifUi();}).catch(()=>{});
+      if(e.data&&e.data.type==='push-resubscribe'&&e.data.subscription&&needsBgPush()){
+        pushPost('/api/push/subscribe',buildPushPayload(e.data.subscription)).then(()=>{PUSH_STATE={ok:true,reason:''};syncWebNotifUi();}).catch(()=>{});
       }
     });
   }
   syncWebNotifUi();
-  if(S.notifNew&&('Notification' in window)&&Notification.permission==='granted'){syncWebPush(true).then(()=>syncWebNotifUi());}
+  if(('Notification' in window)&&Notification.permission==='granted'&&needsBgPush()){syncWebPush(true).then(()=>syncWebNotifUi());}
   const toggle=async(key,el)=>{
     buzz();
     if(!el.checked){
       S[key]=false;saveS();
-      if(key==='notifNew')await syncWebPush(false);
+      await syncWebPush(needsBgPush());
       syncWebNotifUi();toast('🔕 Уведомление выключено');return;
     }
     const perm=await ensureNotifPerm();
@@ -1838,15 +1878,15 @@ async function initWeb(){
       toast(perm==='denied'?'⚠️ Разреши уведомления в настройках браузера':'Разрешение не получено');return;
     }
     S[key]=true;saveS();syncWebNotifUi();
+    const pushed=await syncWebPush(true);
+    syncWebNotifUi();
     if(key==='notifNew'){
-      const pushed=await syncWebPush(true);
-      syncWebNotifUi();
-      toast(pushed?'🔔 Включено (фон + Web Push)':(API_BASE?'🔔 Включено локально (сервер пушей недоступен)':'🔔 Уведомления о новом расписании включены'));
+      toast(pushed?'🔔 Включено 24/7 (придёт даже при закрытом сайте)':'🔔 Включено локально (push-сервер недоступен)');
     }else if(key==='notifLes'){
-      toast('⏰ Напоминания за '+(Number(S.notifMin)||5)+' мин до урока включены');
+      toast(pushed?'⏰ Напоминания за '+(Number(S.notifMin)||5)+' мин включены (работают в фоне!)':'⏰ Напоминания за '+(Number(S.notifMin)||5)+' мин включены локально');
       checkLessonNotif();
     }else{
-      toast('🔔 Напоминания о переменах включены');
+      toast(pushed?'🔔 Напоминания о переменах включены (работают в фоне!)':'🔔 Напоминания о переменах включены локально');
       checkLessonNotif();
     }
   };
@@ -1855,7 +1895,7 @@ async function initWeb(){
   if($('wBrk'))$('wBrk').onchange=e=>toggle('notifBreak',e.target);
   if($('wMinPills'))$('wMinPills').onclick=e=>{
     const b=e.target.closest('button[data-min]');if(!b)return;
-    S.notifMin=+b.dataset.min||5;saveS();buzz();syncWebNotifUi();
+    S.notifMin=+b.dataset.min||5;saveS();buzz();syncWebNotifUi();queuePushSync();
     toast('⏰ Напоминать за '+S.notifMin+' мин до урока');
     if(S.notifLes)checkLessonNotif();
   };
@@ -1864,25 +1904,27 @@ async function initWeb(){
     const perm=await ensureNotifPerm();
     if(perm!=='granted'){syncWebNotifUi();toast(perm==='denied'?'⚠️ Уведомления заблокированы в браузере':'Сначала разреши уведомления');return;}
     let sentViaPush=false;
-    if(S.notifNew&&PUSH_STATE.ok&&webReg){
-      try{
-        const sub=await webReg.pushManager.getSubscription();
-        if(sub){await pushPost('/api/push/test',{subscription:sub.toJSON()});sentViaPush=true;}
-      }catch(e){PUSH_STATE={ok:false,reason:'server'};}
+    if(API_BASE){
+      const okSub=PUSH_STATE.ok||await syncWebPush(true);
+      if(okSub&&webReg){
+        try{
+          const sub=await webReg.pushManager.getSubscription();
+          if(sub){await pushPost('/api/push/test',{subscription:sub.toJSON()});sentViaPush=true;}
+        }catch(e){PUSH_STATE={ok:false,reason:'server'};}
+      }
     }
     if(sentViaPush){
-      toast('✅ Тестовый Web Push отправлен!');
+      toast('✅ Фоновый Web Push отправлен! Придёт даже при закрытом сайте');
       syncWebNotifUi();
       return;
     }
     const st=state();const nxt=st.ls.find(l=>l.info);
     const sample=nxt?(nxt.num+' урок · '+nxt.info.icon+' '+nxt.info.title+(nxt.info.rooms.length?' (каб. '+nxt.info.rooms.join('/')+')':'')):'Расписание для '+CLS+' готово к работе!';
     const sent=await notifySys('🔔 Расписание · '+CLS,sample,'test-'+Date.now());
-    toast(sent?'✅ Тестовое уведомление отправлено!':'⚠️ Не удалось показать уведомление');
+    toast(sent?'✅ Локальное уведомление отправлено (сервер пушей недоступен)':'⚠️ Не удалось показать уведомление');
     syncWebNotifUi();
   };
 }
-initWeb();
 let DEFERRED_INSTALL=null;
 function syncInstallUi(){
  const btn=$('pwaInstallBtn'),hint=$('pwaInstallHint'),ic=$('pwaInstallIc');
@@ -1911,16 +1953,19 @@ let HW={};try{HW=JSON.parse(localStorage.getItem(LS_HW)||'{}')||{};}catch(e){}
 if(!HW||typeof HW!=='object')HW={};
 let NEXT_HW=[];try{NEXT_HW=JSON.parse(localStorage.getItem(LS_NHW)||'[]')||[];}catch(e){}
 if(!Array.isArray(NEXT_HW))NEXT_HW=[];
+initWeb();
 function hwKey(dateK,cls,num){return dateK+'|'+cls+'|'+num;}
 function getHw(dateK,cls,num){return HW[hwKey(dateK,cls,num)]||null;}
 function saveHw(){
   const ks=Object.keys(HW);
   if(ks.length>150){ks.sort((a,b)=>(HW[a].updatedAt||0)-(HW[b].updatedAt||0)).slice(0,ks.length-120).forEach(k=>delete HW[k]);}
   try{localStorage.setItem(LS_HW,JSON.stringify(HW));}catch(e){}
+  queuePushSync();
 }
 function saveNextHw(){
   if(NEXT_HW.length>80)NEXT_HW=NEXT_HW.slice(-60);
   try{localStorage.setItem(LS_NHW,JSON.stringify(NEXT_HW));}catch(e){}
+  queuePushSync();
 }
 function normSubj(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
 function subjectMatches(lessonTitle,hwSubj){
