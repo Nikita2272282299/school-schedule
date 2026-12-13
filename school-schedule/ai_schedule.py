@@ -55,17 +55,21 @@ TYPO_FIXES = (
 
 SYSTEM_PROMPT = (
     "Ты точный ИИ-парсер школьного расписания из Google Таблиц. "
-    "Твоя задача — по строкам таблицы составить чистый JSON расписания для ВСЕХ классов и ВСЕХ дней.\n"
+    "Твоя задача — по строкам таблицы составить чистый JSON расписания для ВСЕХ классов и ВСЕХ дней, "
+    "а также придумать смешные безобидные абсурдные «новости пруда» про это расписание.\n"
     "Правила:\n"
     "1. Выведи СТРОГО валидный JSON без markdown и пояснений.\n"
     "2. Формат ответа:\n"
-    '{"days":[{"date":"YYYY-MM-DD","weekday":"Понедельник","classes":{"8Г":{"notes":[],"lessons":[{"n":"1","time":"8:00-8:40","raw":"Информатика / Труд 423"}]}}}]}\n'
+    '{"days":[{"date":"YYYY-MM-DD","weekday":"Понедельник","classes":{"8Г":{"notes":[],"lessons":[{"n":"1","time":"8:00-8:40","raw":"Информатика / Труд 423"}]}}}],"pond_news":["🐟 НАЛИМ НЕДОВОЛЕН 6В: У НИХ ВСЕГО 3 УРОКА!"]}\n'
     "3. НЕ выдумывай и НЕ пропускай уроки или классы. Сохраняй точные номера уроков, время, кабинеты, деление на подгруппы (/), внеурочку (в/д) и профиль/базу (П/Б). "
     "При этом ИСПРАВЛЯЙ очевидные опечатки, склеенные с номером кабинета слова, разрядку буквами и кривые сокращения "
     "(например: «аргл 319» -> «Английский 319», «англ319/308» -> «Английский 319/308», «Т Р Е Н И Н Г» -> «Тренинг», «матматика 207» -> «Математика 207», «русскй 409» -> «Русский язык 409», «физкльтура» -> «Физкультура»).\n"
     "4. Если в строке записано объявление/заметка, а не урок (например «с 8.50 в 405 кабинете», «приходить ко 2 уроку», «медосмотр», «дистант», «урок отменён»), "
     "НЕ включай его в lessons — перенеси в массив notes этого класса (с заглавной буквы, время через двоеточие).\n"
-    "5. Пустые ячейки в начале и конце дня отбрасывай. Если между уроками есть окно — оставь его с raw=\"\"."
+    "5. Пустые ячейки в начале и конце дня отбрасывай. Если между уроками есть окно — оставь его с raw=\"\".\n"
+    "6. В поле pond_news добавь 8-10 коротких супер-бредовых, смешных и полностью безобидных заголовков ЗАГЛАВНЫМИ с эмодзи рыб (🐟, 🐠, 🐡, 🎣, 🫧) "
+    "про Налима, Судака и Леща: половина про РЕАЛЬНЫЕ факты из этой таблицы (у какого класса меньше всего/больше всего уроков, кто спит до 2-3 урока, у кого два одинаковых урока подряд — например «🐟 НАЛИМ НЕДОВОЛЕН 4Г: У НИХ ВСЕГО 2 УРОКА!»), "
+    "а половина — чистый абсурдный рыбный бред про школу и пруд."
 )
 
 
@@ -324,6 +328,94 @@ def merge_and_validate(ai_data, rules_days):
     return dict(sorted(validated.items())), True
 
 
+def _plural_ru(n, a, b, c):
+    m10, m100 = n % 10, n % 100
+    if m10 == 1 and m100 != 11:
+        return a
+    if 2 <= m10 <= 4 and not (12 <= m100 <= 14):
+        return b
+    return c
+
+
+def build_rules_pond_news(days):
+    """Генерирует смешные безобидные новости пруда на основе реального расписания всех классов."""
+    news = []
+    if not days:
+        return news
+    latest_iso = sorted(days.keys())[-1]
+    day = days[latest_iso]
+    classes = day.get("classes") or {}
+    stats = []
+    doubles = []
+    late_starts = []
+    total_lessons = 0
+
+    for cls, entry in classes.items():
+        ls = [l for l in (entry.get("lessons") or []) if (l.get("raw") or "").strip()]
+        if not ls:
+            continue
+        total_lessons += len(ls)
+        stats.append((len(ls), cls, ls))
+        first_n = str(ls[0].get("n") or "").strip()
+        first_t = str(ls[0].get("time") or "").split("-")[0].strip()
+        if first_n.isdigit() and int(first_n) >= 2 and first_t:
+            late_starts.append((int(first_n), cls, first_t))
+        seen = {}
+        for l in ls:
+            w = re.sub(r"\d+.*$", "", str(l.get("raw") or "")).strip().split("/")[0].strip()
+            if len(w) >= 3:
+                k = w.lower()[:5]
+                seen[k] = (seen.get(k, (0, w))[0] + 1, w)
+        for cnt, w in seen.values():
+            if cnt >= 2:
+                doubles.append((cnt, cls, w))
+
+    if stats:
+        stats.sort(key=lambda x: (x[0], x[1]))
+        min_n, min_cls, _ = stats[0]
+        max_n, max_cls, _ = stats[-1]
+        u_min = _plural_ru(min_n, "УРОК", "УРОКА", "УРОКОВ")
+        u_max = _plural_ru(max_n, "УРОК", "УРОКА", "УРОКОВ")
+        news.append(f"🐟 НАЛИМ НЕДОВОЛЕН {min_cls}: У НИХ ВСЕГО {min_n} {u_min}, ПОКА ОСТАЛЬНЫЕ ПЛЫВУТ ПО ПОЛНОЙ!")
+        if max_cls != min_cls and max_n > min_n:
+            news.append(f"🐠 СУДАК СОЧУВСТВУЕТ {max_cls} — ЦЕЛЫХ {max_n} {u_max}, ДАЖЕ ПЛАВНИКИ УСТАЛИ!")
+        if len(stats) >= 3:
+            mid_n, mid_cls, _ = stats[len(stats) // 2]
+            news.append(f"🐡 ЛЕЩ ПРОВЕРИЛ {mid_cls}: {mid_n} {_plural_ru(mid_n, 'УРОК', 'УРОКА', 'УРОКОВ')} — ОДОБРЕНО СОВЕТОМ ПРУДА!")
+    if late_starts:
+        late_starts.sort(reverse=True)
+        _, l_cls, l_t = late_starts[0]
+        news.append(f"🐡 ЛЕЩ ЗАВИДУЕТ {l_cls}: МОЖНО СПАТЬ НА ДНЕ ДО {l_t}!")
+    if doubles:
+        doubles.sort(reverse=True)
+        d_cnt, d_cls, d_subj = doubles[0]
+        news.append(f"🐟 СЕНСАЦИЯ: У {d_cls} СРАЗУ {d_cnt}× «{d_subj.upper()}» — НАЛИМ В ШОКЕ!")
+    if total_lessons:
+        wd = (day.get("weekday") or "СЕГОДНЯ").upper()
+        news.append(f"🎣 {wd} В ШКОЛЕ {total_lessons} УРОКОВ НА ВСЕХ — КЛЁВ ПЯТЁРОК РЕКОРДНЫЙ!")
+    news.extend([
+        "🫧 СРОЧНО: НАЛИМ ПРОГЛОТИЛ ЗВОНОК — ПЕРЕМЕНА ПРОДЛЕНА НА ПОЛСЕКУНДЫ",
+        "🐠 КОСЯК СУДАКОВ ЗАНЯЛ СТОЛОВУЮ И ТРЕБУЕТ КОМПОТ ИЗ ВОДОРОСЛЕЙ",
+        "🐡 ЛЕЩ НАУЧИЛСЯ РЕШАТЬ УРАВНЕНИЯ ХВОСТОМ И ПОЛУЧИЛ 5+",
+        "🐟 НАЛИМ ПРЕДУПРЕЖДАЕТ: КТО НЕ ВЫУЧИТ ДЗ, ТОТ ПЛЫВЁТ ПРОТИВ ТЕЧЕНИЯ",
+    ])
+    return news
+
+
+def extract_pond_news(ai_data, days):
+    """Собирает новости пруда от ИИ и дополняет динамическими новостями по реальному расписанию."""
+    out = []
+    if isinstance(ai_data, dict) and isinstance(ai_data.get("pond_news"), list):
+        for item in ai_data["pond_news"]:
+            s = re.sub(r"\s+", " ", str(item or "")).strip()
+            if 10 <= len(s) <= 160 and s not in out:
+                out.append(s)
+    for item in build_rules_pond_news(days):
+        if item not in out:
+            out.append(item)
+    return out[:16]
+
+
 def compile_schedule(rows, out_path, today=None, force=False):
     """Компилирует расписание из rows и записывает ai-schedule.json. Возвращает итоговый dict."""
     out_path = Path(out_path)
@@ -333,7 +425,7 @@ def compile_schedule(rows, out_path, today=None, force=False):
     if not force and out_path.is_file():
         try:
             existing = json.loads(out_path.read_text(encoding="utf-8"))
-            if existing.get("sheet_hash") == h and existing.get("days"):
+            if existing.get("sheet_hash") == h and existing.get("days") and existing.get("pond_news"):
                 print(f"[ai] Таблица не изменилась (hash {h[:8]}), использую кэш {out_path.name}")
                 return existing
         except Exception:
@@ -354,6 +446,7 @@ def compile_schedule(rows, out_path, today=None, force=False):
         "sheet_hash": h,
         "source": source,
         "days": days,
+        "pond_news": extract_pond_news(ai_raw, days),
     }
     out_path.write_text(
         json.dumps(result, ensure_ascii=False, separators=(",", ":")),

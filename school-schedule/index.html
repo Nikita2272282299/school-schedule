@@ -673,7 +673,7 @@ html.noanim .mega-banner::after{animation:none!important}
   </header>
 
   <section class="head">
-    <div class="greet" id="greetRow"><span id="greet">Привет</span><span class="wave" id="greetE">👋</span><span class="clock glass" id="clock"></span></div>
+    <div class="greet" id="greetRow"><span id="greet">Привет</span><span class="wave" id="greetE">👋</span></div>
     <div class="garland" id="garland" aria-hidden="true"></div>
     <h1 class="title" id="weekday">Расписание</h1>
     <div class="sub-t"><span id="date"></span><span id="dayTag"></span><span class="tag ny-tag" id="nyTag"></span><span class="tag mega-tag" id="megaTag">🐟 НАЛИМ-РЕЖИМ · ЛУЧШАЯ ТЕМА</span></div>
@@ -714,7 +714,7 @@ html.noanim .mega-banner::after{animation:none!important}
     <label class="row"><span>Эмодзи предметов<small>🧪 🏛️ ➗ вместо букв</small></span><input type="checkbox" class="sw" data-set="emoji"></label>
     <label class="row"><span>Показывать перемены</span><input type="checkbox" class="sw" data-set="breaks"></label>
     <label class="row"><span>Компактные карточки<small>Больше уроков на экране</small></span><input type="checkbox" class="sw" data-set="compact"></label>
-    <label class="row"><span>Приветствие и часы</span><input type="checkbox" class="sw" data-set="greet"></label>
+    <label class="row"><span>Приветствие</span><input type="checkbox" class="sw" data-set="greet"></label>
     <label class="row mega-only-row"><span>Непрозрачные налимы<small>Только для темы «Налим»</small></span><input type="checkbox" class="sw" data-set="megaOpaque"></label>
     <div class="row mega-only-row mega-slider-row"><div class="ms-head"><span>🐟 Шкала налимов<small>Налимы, судаки и лещи на фоне (100% — одни рыбы!)</small></span><b id="megaFishVal">35%</b></div><input type="range" id="megaFishSlider" min="0" max="100" step="5" value="35"></div>
     <div class="row"><span>Размер</span><div class="seg" id="seg"><span class="si"></span><button data-size="s">Мельче</button><button data-size="m">Обычный</button><button data-size="l">Крупнее</button></div></div>
@@ -982,7 +982,15 @@ function jsonLessons(ls){const a=(ls||[]).map(l=>({num:String(l.n==null?'':l.n),
 function addJson(j,mode){if(!j||!Array.isArray(j.days))return 0;const at=(+j.updated||+j.saved_at||0)*1000;const cls=norm(j['class']||DEFAULT_CLASS);let n=0;
   for(const d of j.days){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.date||''))continue;const ls=jsonLessons(d.lessons);if(!ls.length&&!(d.notes&&d.notes.length))continue;const o={};o[cls]=ls;const no={};if(d.notes&&d.notes.length)no[cls]=d.notes;putDay(d.date,o,at,mode,no);n++;}
   if(n)saveDays();return n;}
+const LS_PNEWS='sched-pnews-v1';
+let AI_POND_NEWS=[];try{AI_POND_NEWS=JSON.parse(localStorage.getItem(LS_PNEWS)||'[]')||[];}catch(e){}
+if(!Array.isArray(AI_POND_NEWS))AI_POND_NEWS=[];
 function addAiJson(j,mode){if(!j||!j.days||typeof j.days!=='object')return 0;const at=(+j.updated||0)*1000;let n=0;
+  if(Array.isArray(j.pond_news)&&j.pond_news.length){
+    AI_POND_NEWS=j.pond_news.map(s=>String(s||'').trim()).filter(Boolean).slice(0,20);
+    try{localStorage.setItem(LS_PNEWS,JSON.stringify(AI_POND_NEWS));}catch(e){}
+    if(typeof refreshMegaTicker==='function'&&CUR_THEME.id==='mega')refreshMegaTicker(true);
+  }
   const list=Array.isArray(j.days)?j.days:Object.values(j.days);
   for(const d of list){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.date||'')||!d.classes)continue;const cl={},no={};
     for(const rawCls in d.classes){const cls=norm(rawCls);const e=d.classes[rawCls];if(!e)continue;
@@ -1060,7 +1068,7 @@ function buildGarland(){const g=$('garland');if(CUR_THEME.id!=='newyear'){G_SIG=
       b+='<i style="left:'+x.toFixed(1)+'px;top:'+(y+1).toFixed(1)+'px;--c:'+G_COLS[k%5]+';--d:'+(-(k%4)*.4-(k%3)*.13).toFixed(2)+'s;--r:'+r+'deg"></i>';k++;}}
   g.innerHTML='<svg viewBox="0 0 '+w+' 34" preserveAspectRatio="none"><path d="'+d+'"/></svg>'+b;}
 function nyText(){const t=now();if(t.getMonth()===0&&t.getDate()<=8)return '🎆 С Новым годом!';const ny=new Date(t.getFullYear()+1,0,1);const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());const n=Math.round((ny-t0)/864e5);return '🎄 '+n+' '+plural(n,'день','дня','дней')+' до НГ';}
-function tickClock(){const t=now();const hh=pad(t.getHours())+':'+pad(t.getMinutes());$('clock').textContent=hh;const hc=$('hClk');if(hc)hc.textContent=hh;const hfg=$('hClkFg');if(hfg){const C=2*Math.PI*38,p=((t.getHours()*60+t.getMinutes())%720)/720;hfg.style.strokeDashoffset=(C*(1-p)).toFixed(1);}const g=greeting();$('greet').textContent=g[0];if($('greetE').textContent!==g[1])$('greetE').textContent=g[1];$('nyTag').textContent=nyText();$('greetRow').style.display=S.greet?'':'none';}
+function tickClock(){const g=greeting();$('greet').textContent=g[0];if($('greetE').textContent!==g[1])$('greetE').textContent=g[1];$('nyTag').textContent=nyText();$('greetRow').style.display=S.greet?'':'none';}
 
 function classList(day){const names=new Set();for(const k of keysSorted())for(const n of Object.keys(getDay(k).classes))names.add(n);return Array.from(names).sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b,'ru'));}
 function fillSelect(sel,list){const k=list.join();if(sel.dataset.k!==k){sel.innerHTML=list.map(c=>'<option value="'+esc(c)+'">'+esc(c)+' класс</option>').join('');sel.dataset.k=k;}sel.value=CLS;}
@@ -1179,10 +1187,9 @@ function ringDecoSvg(){
   }
   return '';
 }
-function clockRing(sub){
-  const t=now(),hh=pad(t.getHours())+':'+pad(t.getMinutes());
-  const C=2*Math.PI*38,p=((t.getHours()*60+t.getMinutes())%720)/720,off=(C*(1-p)).toFixed(1);
-  return '<div class="ring clk-ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hClkFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg>'+ringDecoSvg()+'<div class="c"><b id="hClk">'+hh+'</b><small>'+(sub||'сейчас')+'</small></div></div>';
+function statRing(big,sub,prog){
+  const C=2*Math.PI*38,p=Math.max(0.08,Math.min(1,prog==null?1:prog)),off=(C*(1-p)).toFixed(1);
+  return '<div class="ring clk-ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg>'+ringDecoSvg()+'<div class="c"><b>'+esc(big)+'</b><small>'+esc(sub||'')+'</small></div></div>';
 }
 function renderHero(st){
   const{ls,real,first,last,diff,d,cur,nxt,nm,isLatest}=st;
@@ -1190,19 +1197,20 @@ function renderHero(st){
   const isM=CUR_THEME.id==='mega';
   const roomTxt=l=>l.info.rooms.length?(isM?'омут ':'каб. ')+'<b>'+esc(l.info.rooms.join(' / '))+'</b>':'';
   const em=l=>icHtml(S.emoji?l.info.icon:'📚');
-  const cSub=s=>isM?(s==='отдых'?'БУЛЬ':'КЛЁВ'):s;
-  if(!getDay(SEL).classes[CLS]){sig='missing'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+esc(CLS)+'</span><div class="h-big">'+(isM?'Налим не нашёл данных':'Нет данных')+'</div><div class="h-sub">'+(isM?'Косяк этого класса ещё не приплыл':'Расписание этого класса за выбранный день не сохранено')+'</div></div>'+clockRing(cSub('сейчас'))+'</div>';}
-  else if(!real.length){sig='none'+CLS;html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 '+esc(CLS)+' · ДНО':esc(CLS))+'</span><div class="h-big">'+(isM?'Налим спит на дне!':'Уроков нет')+'</div><div class="h-sub">'+(isM?'В таблице пусто — можно спокойно булькать':'В таблице для этого класса пусто — можно отдыхать')+'</div></div>'+clockRing(cSub('отдых'))+'</div>';}
-  else if(diff<0){sig='past'+SEL+isLatest;html='<div class="h-grid"><div><span class="h-lab">'+(isLatest?(isM?'🎣 Ждём свежий улов':'⏳ Ждём новое расписание'):(isM?'🫧 Архив пруда':'🗂️ Архив'))+'</span><div class="h-big">'+(isLatest?(isM?'Налим ещё плывёт с расписанием':'Новое расписание ещё не выложили'):(isM?'Улов за '+d.getDate()+' '+MONTHS[d.getMonth()]:'Расписание за '+d.getDate()+' '+MONTHS[d.getMonth()]))+'</div><div class="h-sub">'+(isLatest?(isM?'Как только доплывёт — сразу выскочит из воды':'Как только его выложат, оно появится здесь само'):'Сохранённая версия дня · '+lessonsWord(real.length))+'</div></div>'+clockRing(cSub('сейчас'))+'</div>';}
+  const lesLbl=n=>isM?'улов':plural(n,'урок','урока','уроков');
+  if(!getDay(SEL).classes[CLS]){sig='missing'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+esc(CLS)+'</span><div class="h-big">'+(isM?'Налим не нашёл данных':'Нет данных')+'</div><div class="h-sub">'+(isM?'Косяк этого класса ещё не приплыл':'Расписание этого класса за выбранный день не сохранено')+'</div></div>'+statRing('—',isM?'омут':'пусто',.25)+'</div>';}
+  else if(!real.length){sig='none'+CLS;html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 '+esc(CLS)+' · ДНО':esc(CLS))+'</span><div class="h-big">'+(isM?'Налим спит на дне!':'Уроков нет')+'</div><div class="h-sub">'+(isM?'В таблице пусто — можно спокойно булькать':'В таблице для этого класса пусто — можно отдыхать')+'</div></div>'+statRing('0',isM?'буль':'отдых',1)+'</div>';}
+  else if(diff<0){sig='past'+SEL+isLatest;html='<div class="h-grid"><div><span class="h-lab">'+(isLatest?(isM?'🎣 Ждём свежий улов':'⏳ Ждём новое расписание'):(isM?'🫧 Архив пруда':'🗂️ Архив'))+'</span><div class="h-big">'+(isLatest?(isM?'Налим ещё плывёт с расписанием':'Новое расписание ещё не выложили'):(isM?'Улов за '+d.getDate()+' '+MONTHS[d.getMonth()]:'Расписание за '+d.getDate()+' '+MONTHS[d.getMonth()]))+'</div><div class="h-sub">'+(isLatest?(isM?'Как только доплывёт — сразу выскочит из воды':'Как только его выложат, оно появится здесь само'):'Сохранённая версия дня · '+lessonsWord(real.length))+'</div></div>'+statRing(String(real.length),lesLbl(real.length),1)+'</div>';}
   else if(diff>0){const when=diff===1?'Завтра':WEEKDAYS[d.getDay()];const f=first||real[0];sig='fut'+SEL+CLS+S.emoji;
-    html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 ':'🗓️ ')+when+' · '+lessonsWord(real.length)+'</span><div class="h-big">'+(first?'К '+fmt(first.time.start)+' — '+esc(first.info.title):esc(f.info.title))+'</div><div class="h-sub">'+(first?roomTxt(first):'')+'</div></div>'+clockRing(first?fmt(first.time.start):cSub('скоро'))+'</div>'+(first?'<div class="h-chips"><span style="--k:0">🔔 '+fmt(first.time.start)+' – '+fmt(last.time.end)+'</span><span style="--k:1">'+(isM?'🐟 ':'🎒 ')+lessonsWord(real.length)+'</span>'+(ls.some(l=>!l.info)?'<span style="--k:2">'+(isM?'🫧 есть окно':'☕ есть окно')+'</span>':'')+'</div>':'');}
+    html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 ':'🗓️ ')+when+' · '+lessonsWord(real.length)+'</span><div class="h-big">'+(first?'К '+fmt(first.time.start)+' — '+esc(first.info.title):esc(f.info.title))+'</div><div class="h-sub">'+(first?roomTxt(first):'')+'</div></div>'+statRing(String(real.length),lesLbl(real.length),.78)+'</div>'+(first?'<div class="h-chips"><span style="--k:0">🔔 '+fmt(first.time.start)+' – '+fmt(last.time.end)+'</span><span style="--k:1">'+(isM?'🐟 ':'🎒 ')+lessonsWord(real.length)+'</span>'+(ls.some(l=>!l.info)?'<span style="--k:2">'+(isM?'🫧 есть окно':'☕ есть окно')+'</span>':'')+'</div>':'');}
   else if(cur>=0){const l=ls[cur];const left=Math.max(1,Math.ceil(l.time.end-nm));const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));const C=2*Math.PI*38;const off=(C*(1-p)).toFixed(1);const nx=ls.slice(cur+1).find(x=>x.info);sig='now'+SEL+CLS+cur+S.emoji;
     html='<div class="h-grid"><div><span class="h-lab"><span class="dot"></span>'+(isM?'🎣 Клюёт · ':'Сейчас · ')+esc(l.num)+' урок</span><div class="h-big">'+(S.emoji?icHtml(l.info.icon)+' ':'')+esc(l.info.title)+'</div><div class="h-sub">'+roomTxt(l)+(roomTxt(l)?' · ':'')+'до '+fmt(l.time.end)+'</div></div><div class="ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg>'+ringDecoSvg()+'<div class="c"><b id="hLeft" data-to="'+left+'">'+left+'</b><small>'+(isM?'буль':'мин')+'</small></div></div></div>'+(nx?'<div class="h-next"><span class="e">'+em(nx)+'</span><div><span class="o">Дальше:</span> '+esc(nx.info.title)+(nx.info.rooms.length?' · '+(isM?'омут ':'каб. ')+esc(nx.info.rooms.join(' / ')):'')+'</div></div>':'<div class="h-next"><span class="e">'+(isM?'🐟':'🏁')+'</span><div>'+(isM?'Последний налим дня — скоро в пруд!':'Последний урок — ещё чуть-чуть!')+'</div></div>');
     upd=()=>{const fg=$('hFg');if(fg)fg.style.strokeDashoffset=off;const b=$('hLeft');if(b){b.textContent=left;b.dataset.to=left;}};}
   else if(nxt>=0){const l=ls[nxt];const wait=Math.ceil(l.time.start-nm);const before=l===first;sig='wait'+SEL+CLS+nxt+S.emoji;
-    html='<div class="h-grid"><div><span class="h-lab">'+(before?(isM?'🐟 Налимы собираются':'☀️ Скоро уроки'):(isM?'🫧 Перемена · поплыли!':'🔔 Перемена'))+'</span><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):'')+'</div></div>'+clockRing(cSub('сейчас'))+'</div>';
+    const waitRing=wait<=99?statRing(String(wait),isM?'клёв':'мин',Math.max(.1,1-wait/60)):statRing(String(real.length),lesLbl(real.length),.78);
+    html='<div class="h-grid"><div><span class="h-lab">'+(before?(isM?'🐟 Налимы собираются':'☀️ Скоро уроки'):(isM?'🫧 Перемена · поплыли!':'🔔 Перемена'))+'</span><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):'')+'</div></div>'+waitRing+'</div>';
     upd=()=>{const w=$('hWait');if(w)w.textContent=dur(wait);};}
-  else{sig='done'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 Свобода · на дно!':'🎉 Свобода')+'</span><div class="h-big">'+(isM?'Налимы отплыли домой!':'Уроки закончились!')+'</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. '+(isM?'Клёвого вечера! 🎣':'Хорошего вечера!')+'</div></div>'+clockRing(cSub('сейчас'))+'</div>';
+  else{sig='done'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 Свобода · на дно!':'🎉 Свобода')+'</span><div class="h-big">'+(isM?'Налимы отплыли домой!':'Уроки закончились!')+'</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. '+(isM?'Клёвого вечера! 🎣':'Хорошего вечера!')+'</div></div>'+statRing(real.length+'/'+real.length,isM?'на дно':'готово',1)+'</div>';
     const key='sched-party-'+SEL;if(!localStorage.getItem(key)){try{localStorage.setItem(key,'1');}catch(e){}setTimeout(()=>{const r=$('hero').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,140);},700);}}
   sig+='|'+CUR_THEME.id;
   if(HERO_SIG===sig){if(upd)upd();return;}
@@ -2376,13 +2384,55 @@ const MEGA_NEWS=[
   '🫧 ХРОНИКИ ПРУДА: ЛЕЩ ВЫМЕНЯЛ У НАЛИМА ШПАРГАЛКУ НА ТРИ ПУЗЫРЬКА'
 ];
 let MEGA_TICKER_INIT=false;
+function buildLocalSchedNews(){
+  const out=[];
+  const day=getDay(SEL)||getDay(latestKey());
+  if(!day||!day.classes)return out;
+  const stats=[],doubles=[],lates=[];
+  let total=0;
+  for(const cls in day.classes){
+    const ls=(day.classes[cls]||[]).filter(l=>l&&l.info);
+    if(!ls.length)continue;
+    total+=ls.length;
+    stats.push({n:ls.length,cls,ls});
+    const first=ls.find(l=>l.time);
+    if(first&&Number(first.num)>=2)lates.push({num:+first.num,cls,t:fmt(first.time.start)});
+    const cnt={};
+    for(const l of ls){const nm=l.info.title.split('/')[0].trim();cnt[nm]=(cnt[nm]||0)+1;}
+    for(const nm in cnt){if(cnt[nm]>=2)doubles.push({c:cnt[nm],cls,nm});}
+  }
+  if(stats.length){
+    stats.sort((a,b)=>a.n-b.n||a.cls.localeCompare(b.cls,'ru'));
+    const mn=stats[0],mx=stats[stats.length-1];
+    out.push('🐟 НАЛИМ НЕДОВОЛЕН '+mn.cls+': У НИХ ВСЕГО '+mn.n+' '+plural(mn.n,'УРОК','УРОКА','УРОКОВ').toUpperCase()+', ПОКА ОСТАЛЬНЫЕ ПЛЫВУТ ПО ПОЛНОЙ!');
+    if(mx.cls!==mn.cls&&mx.n>mn.n)out.push('🐠 СУДАК СОЧУВСТВУЕТ '+mx.cls+' — ЦЕЛЫХ '+mx.n+' '+plural(mx.n,'УРОК','УРОКА','УРОКОВ').toUpperCase()+', ДАЖЕ ПЛАВНИКИ УСТАЛИ!');
+    const mine=stats.find(s=>s.cls===CLS);
+    if(mine)out.push('🐡 ЛЕЩ ПРОВЕРИЛ '+CLS+': '+mine.n+' '+plural(mine.n,'УРОК','УРОКА','УРОКОВ').toUpperCase()+' — ОДОБРЕНО СОВЕТОМ ПРУДА!');
+  }
+  if(lates.length){
+    lates.sort((a,b)=>b.num-a.num);
+    out.push('🐡 ЛЕЩ ЗАВИДУЕТ '+lates[0].cls+': МОЖНО СПАТЬ НА ДНЕ ДО '+lates[0].t+'!');
+  }
+  if(doubles.length){
+    doubles.sort((a,b)=>b.c-a.c);
+    out.push('🐟 СЕНСАЦИЯ: У '+doubles[0].cls+' СРАЗУ '+doubles[0].c+'× «'+doubles[0].nm.toUpperCase()+'» — НАЛИМ В ШОКЕ!');
+  }
+  if(total)out.push('🎣 ВСЕГО В ШКОЛЕ '+total+' УРОКОВ НА ВСЕХ — КЛЁВ ПЯТЁРОК РЕКОРДНЫЙ!');
+  return out;
+}
 function refreshMegaTicker(force){
   const tr=$('megaTickerTrack');if(!tr)return;
   if(MEGA_TICKER_INIT&&!force)return;
   MEGA_TICKER_INIT=true;
-  const pool=MEGA_NEWS.slice();
-  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;}
-  const line=pool.slice(0,7).join(' · ')+' · ';
+  const seen=new Set(),realPool=[],absurdPool=[];
+  const addReal=s=>{if(s&&!seen.has(s)){seen.add(s);realPool.push(s);}};
+  for(const s of AI_POND_NEWS)addReal(s);
+  for(const s of buildLocalSchedNews())addReal(s);
+  for(const s of MEGA_NEWS){if(!seen.has(s)){seen.add(s);absurdPool.push(s);}}
+  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
+  shuf(realPool);shuf(absurdPool);
+  const picked=shuf(realPool.slice(0,4).concat(absurdPool.slice(0,4)));
+  const line=picked.join(' · ')+' · ';
   tr.innerHTML='<span>'+esc(line)+'</span><span>'+esc(line)+'</span>';
 }
 if($('megaTicker'))$('megaTicker').onclick=()=>{buzz();refreshMegaTicker(true);toast('🐟 Свежие новости пруда обновлены!');};
