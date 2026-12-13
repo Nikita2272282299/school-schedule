@@ -12,8 +12,19 @@ PUBLIC = ('index.html', 'config.js', 'offline-data.js', 'sheet-data.json', 'ai-s
           'assets/nalim-card.jpg',
           'assets/nalim-cutout.webp',
           'assets/nalim2-cutout.webp',
+          'assets/nalim3-cutout.webp',
+          'assets/nalim4-cutout.webp',
+          'assets/nalim5-cutout.webp',
           'assets/sudak-cutout.webp',
-          'assets/lesh-cutout.webp')
+          'assets/sudak2-cutout.webp',
+          'assets/sudak3-cutout.webp',
+          'assets/sudak4-cutout.webp',
+          'assets/sudak5-cutout.webp',
+          'assets/lesh-cutout.webp',
+          'assets/lesh2-cutout.webp',
+          'assets/lesh3-cutout.webp',
+          'assets/lesh4-cutout.webp',
+          'assets/lesh5-cutout.webp')
 BASE = Path(__file__).resolve().parent
 OUT = BASE / 'pages-dist'
 

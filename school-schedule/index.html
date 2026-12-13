@@ -47,7 +47,7 @@ const THEMES=[
 ];
 const SET_KEY='sched-settings-v1';
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S={theme:'aurora',anim:true,fx:true,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false,notifMin:5,notifBreak:false,vipToken:'',vipId:'',vipSession:'',vipOwner:'',vipPendingOrder:'',megaUntil:0,megaOpaque:true,megaFish:35};
+let S={theme:'aurora',anim:true,fx:true,emoji:true,breaks:true,compact:false,size:'m',greet:true,notifNew:false,notifLes:false,notifMin:5,notifBreak:false,vipToken:'',vipId:'',vipSession:'',vipOwner:'',vipPendingOrder:'',megaUntil:0,megaOpaque:true,megaFish:35,megaFishHr:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(SET_KEY)||'{}'));}catch(e){}
 let VIP_OK=false,MEGA_OK=false;
 const QS=new URLSearchParams(location.search);
@@ -369,10 +369,14 @@ footer p{margin:2px 0 0;font-size:12px;color:var(--dim);font-weight:600}
 .ic .flag-ic{width:24px;height:16px;border-radius:4px;vertical-align:0}
 .mega .ic .flag-ic{width:20px;height:13px}
 .dt-emoji .flag-ic{width:56px;height:36px;border-radius:7px;vertical-align:0}
-.mega-slider-row{flex-direction:column;align-items:stretch!important;gap:8px!important}
+.mega-slider-row{flex-direction:column;align-items:stretch!important;gap:7px!important}
 .ms-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-.ms-head b{font-size:13px;font-weight:800;color:#7DD3FC;white-space:nowrap}
+.ms-head b{font-size:12.5px;font-weight:800;color:#7DD3FC;white-space:nowrap}
 .mega-slider-row input[type=range]{width:100%;height:6px;border-radius:999px;accent-color:#38BDF8;cursor:pointer;margin:2px 0 0}
+.ms-react{font-size:12px;font-weight:800;line-height:1.35;color:#E0F2FE;background:rgba(56,189,248,.13);border:1px solid rgba(125,211,252,.28);border-radius:12px;padding:7px 10px;transition:transform .2s var(--spring)}
+.ms-react.pop{transform:scale(1.03)}
+.ms-hour{font-size:11px;line-height:1.3;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ms-hour b{color:#7DD3FC;font-weight:800}
 @media (min-width:600px){.app{padding-top:40px}.title{font-size:48px}}
 html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition-duration:0s!important}
 .dt-raw small,.dt-box.wide small{display:block;margin-bottom:6px}
@@ -564,7 +568,8 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 .mega .wd:disabled{opacity:.62}
 .mega .wd.sel{color:#fff}
 .mega .wd.sel small,.mega .wd.sel i{color:rgba(255,255,255,.85)}
-.mega .hero{position:relative;overflow:visible;min-height:224px;padding:56px 88px 46px 106px;border:0!important;border-radius:0;background:url('assets/nalim-cutout.webp') center / 100% 100% no-repeat!important;box-shadow:none!important;animation:nalimHeroFloat 4.2s ease-in-out infinite;will-change:transform}
+.mega .hero{position:relative;overflow:visible;min-height:224px;padding:56px 88px 46px 106px;border:0!important;border-radius:0;background:var(--fish-bg,url('assets/nalim-cutout.webp')) center / 100% 100% no-repeat!important;box-shadow:none!important;animation:nalimHeroFloat 4.2s ease-in-out infinite;will-change:transform}
+.mega .hero.f-lesh{min-height:242px;padding:62px 86px 52px 98px}
 .mega .hero .hbg,.mega .hero .orb,.mega .hero .shine,.mega .hero .hdeco{display:none!important}
 .mega .hero .h-lab{background:rgba(4,15,28,.74);border:1px solid rgba(125,211,252,.45);color:#BAE6FD;font-size:11px;padding:3px 9px}
 .mega .hero .h-grid{gap:10px;align-items:center}
@@ -579,10 +584,12 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 .mega.mega-trans .hero,.mega.mega-trans .card{opacity:.72!important}
 .mega .ls{position:relative;margin:4px 0}
 .mega .ls.done{opacity:1!important}
-.mega .card{position:relative;overflow:visible;min-height:142px;padding:32px 68px 28px 94px;grid-template-columns:34px 1fr auto;gap:9px;border-radius:0;background:url('assets/nalim-cutout.webp') center / 100% 100% no-repeat!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;contain:layout style}
+.mega .card{position:relative;overflow:visible;min-height:142px;padding:32px 68px 28px 94px;grid-template-columns:34px 1fr auto;gap:9px;border-radius:0;background:var(--fish-bg,url('assets/nalim-cutout.webp')) center / 100% 100% no-repeat!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;contain:layout style}
+.mega .card.f-lesh{min-height:152px;padding:36px 66px 32px 88px}
+.mega .card.f-sudak{min-height:144px;padding:32px 68px 28px 90px}
 .mega .card::before,.mega .card::after{display:none!important}
-.mega .card .sj{color:#F8FCFF;font-size:15.5px;line-height:1.18;text-shadow:0 2px 5px #000,0 0 10px rgba(0,0,0,.95)}
-.mega .card .mt{color:#BAE6FD;font-size:12px;font-weight:800;text-shadow:0 1px 4px #000}
+.mega .card .sj{color:#F8FCFF;font-size:15.5px;line-height:1.18;text-shadow:0 2px 6px #000,0 0 12px #000,0 1px 2px #000}
+.mega .card .mt{color:#E0F2FE;font-size:12px;font-weight:800;text-shadow:0 1px 5px #000,0 0 8px #000}
 .mega .card .rm{min-width:46px;background:rgba(4,15,28,.74);border:1px solid rgba(125,211,252,.44);border-radius:11px;padding:3px 7px;margin-right:0}
 .mega .card .rm b{font-size:16px;color:#F8FCFF;text-shadow:0 1px 4px #000}
 .mega .card .rm small{font-size:9.5px;color:#7DD3FC}
@@ -606,6 +613,7 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 .mega .mega-only-row{display:flex}
 @media (max-width:420px){
   .mega .hero{min-height:196px;padding:46px 54px 36px 66px}
+  .mega .hero.f-lesh{min-height:212px;padding:52px 52px 42px 62px}
   .mega .hero .h-big{font-size:18.5px;margin-top:5px}
   .mega .hero .h-sub{font-size:12px}
   .mega .hero .h-emoji{font-size:34px}
@@ -613,6 +621,8 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
   .mega .hero .ring .c b{font-size:14px}
   .mega .hero .ring .c small{font-size:8px}
   .mega .card{min-height:126px;padding:26px 46px 22px 62px;grid-template-columns:30px 1fr auto;gap:6px}
+  .mega .card.f-lesh{min-height:136px;padding:30px 44px 26px 58px}
+  .mega .card.f-sudak{min-height:128px;padding:26px 46px 22px 60px}
   .mega .ic{width:30px!important;height:30px!important;font-size:15px!important}
   .mega .card .sj{font-size:13.5px;line-height:1.15}
   .mega .card .mt{font-size:11px}
@@ -720,7 +730,7 @@ html.noanim .mega-banner::after{animation:none!important}
     <label class="row"><span>Компактные карточки<small>Больше уроков на экране</small></span><input type="checkbox" class="sw" data-set="compact"></label>
     <label class="row"><span>Приветствие</span><input type="checkbox" class="sw" data-set="greet"></label>
     <label class="row mega-only-row"><span>Непрозрачные налимы<small>Только для темы «Налим»</small></span><input type="checkbox" class="sw" data-set="megaOpaque"></label>
-    <div class="row mega-only-row mega-slider-row"><div class="ms-head"><span>🐟 Шкала налимов<small>Налимы, судаки и лещи на фоне (100% — одни рыбы!)</small></span><b id="megaFishVal">35%</b></div><input type="range" id="megaFishSlider" min="0" max="100" step="5" value="35"></div>
+    <div class="row mega-only-row mega-slider-row"><div class="ms-head"><span>🐟 Шкала налимов<small>Налимы, судаки и лещи (15 видов!)</small></span><b id="megaFishVal">35%</b></div><input type="range" id="megaFishSlider" min="0" max="100" step="5" value="35"><div class="ms-react" id="megaFishReact"></div><div class="ms-hour" id="megaFishHour"></div></div>
     <div class="row"><span>Размер</span><div class="seg" id="seg"><span class="si"></span><button data-size="s">Мельче</button><button data-size="m">Обычный</button><button data-size="l">Крупнее</button></div></div>
   </div></div>
   <div class="grp" id="appGrp" style="--g:4"><div class="gl">📲 Ярлык на экран</div><div class="box"><button type="button" class="row clickable" id="pwaInstallBtn"><span>Добавить ярлык<small id="pwaInstallHint">На весь экран, своя иконка, работает без интернета</small></span><span class="apk-ic" id="pwaInstallIc">📲</span></button></div></div>
@@ -1216,10 +1226,48 @@ function renderHero(st){
     upd=()=>{const w=$('hWait');if(w)w.textContent=dur(wait);};}
   else{sig='done'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 Свобода · на дно!':'🎉 Свобода')+'</span><div class="h-big">'+(isM?'Налимы отплыли домой!':'Уроки закончились!')+'</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. '+(isM?'Клёвого вечера! 🎣':'Хорошего вечера!')+'</div></div>'+statRing(real.length+'/'+real.length,isM?'на дно':'готово',1)+'</div>';
     const key='sched-party-'+SEL;if(!localStorage.getItem(key)){try{localStorage.setItem(key,'1');}catch(e){}setTimeout(()=>{const r=$('hero').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,140);},700);}}
-  sig+='|'+CUR_THEME.id;
+  const curFishHr=Math.floor(Date.now()/3600000);
+  sig+='|'+CUR_THEME.id+(isM?'|'+curFishHr:'');
   if(HERO_SIG===sig){if(upd)upd();return;}
-  HERO_SIG=sig;box.innerHTML='<div class="h-in">'+html+'</div>';
+  HERO_SIG=sig;
+  const heroEl=$('hero');
+  if(heroEl){
+    heroEl.classList.remove('f-nalim','f-sudak','f-lesh');
+    if(isM){
+      const hf=pickCardFish(SEL+'|'+CLS,curFishHr);
+      heroEl.style.setProperty('--fish-bg',"url('"+hf.src+"')");
+      heroEl.classList.add('f-'+hf.k);
+    }else{
+      heroEl.style.removeProperty('--fish-bg');
+    }
+  }
+  box.innerHTML='<div class="h-in">'+html+'</div>';
   const b=$('hLeft');if(b&&S.anim&&!document.documentElement.classList.contains('settled')){const to=+b.dataset.to;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);const e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e);if(k<1&&b.isConnected)requestAnimationFrame(step);};b.textContent='0';requestAnimationFrame(step);}
+}
+
+const FISH_CAT=[
+  {src:'assets/nalim-cutout.webp',k:'nalim',r:.30,nm:'Налим'},
+  {src:'assets/nalim2-cutout.webp',k:'nalim',r:.32,nm:'Налим'},
+  {src:'assets/nalim3-cutout.webp',k:'nalim',r:.26,nm:'Налим'},
+  {src:'assets/nalim4-cutout.webp',k:'nalim',r:.28,nm:'Налим'},
+  {src:'assets/nalim5-cutout.webp',k:'nalim',r:.22,nm:'Налим'},
+  {src:'assets/sudak-cutout.webp',k:'sudak',r:.40,nm:'Судак'},
+  {src:'assets/sudak2-cutout.webp',k:'sudak',r:.40,nm:'Судак'},
+  {src:'assets/sudak3-cutout.webp',k:'sudak',r:.39,nm:'Судак'},
+  {src:'assets/sudak4-cutout.webp',k:'sudak',r:.39,nm:'Судак'},
+  {src:'assets/sudak5-cutout.webp',k:'sudak',r:.39,nm:'Судак'},
+  {src:'assets/lesh-cutout.webp',k:'lesh',r:.55,nm:'Лещ'},
+  {src:'assets/lesh2-cutout.webp',k:'lesh',r:.38,nm:'Лещ'},
+  {src:'assets/lesh3-cutout.webp',k:'lesh',r:.52,nm:'Лещ'},
+  {src:'assets/lesh4-cutout.webp',k:'lesh',r:.53,nm:'Лещ'},
+  {src:'assets/lesh5-cutout.webp',k:'lesh',r:.52,nm:'Лещ'}
+];
+function fishHash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function pickCardFish(seed,idx){
+  const h=fishHash(seed);
+  const sp=(h+idx)%3;
+  const v=(Math.floor(h/3)+idx*2)%5;
+  return FISH_CAT[sp*5+v];
 }
 
 function renderList(st){
@@ -1241,7 +1289,10 @@ function renderList(st){
     if(i>0){const p=ls[i-1];if(p.time&&l.time){const g=l.time.start-p.time.end;if(g>0)out+='<li class="br'+(g>=15?' big':'')+'" style="--i:'+n+'" aria-hidden="true"><span></span><span class="bt">'+(isMega?'<b>🫧 клёв '+g+' мин 🎣</b>':(g>=15?'🥪 перемена '+g+' мин':'перемена '+g+' мин'))+'</span></li>';}}
     const tm='<div class="tm">'+(l.time?'<b>'+fmt(l.time.start)+'</b><span>'+fmt(l.time.end)+'</span>':'<b>'+esc(l.num)+'</b>')+'</div>';
     const len=l.time?(l.time.end-l.time.start)+' мин':'';
-    if(!l.info){out+='<li class="ls win" style="--i:'+(n++)+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+(isMega?'🐟':(S.emoji?'☕':'—'))+'</span><span class="bd"><span class="sj">'+(isMega?'Налим отдыхает (Окно)':'Окно')+'</span><span class="mt">'+esc(l.num)+' урок · свободно</span></span><span></span></button></li>';return;}
+    const cf=isMega?pickCardFish(SEL+'|'+CLS,i):null;
+    const cfCls=cf?(' f-'+cf.k):'';
+    const cfSty=cf?(' style="--fish-bg:url(\''+cf.src+'\')"'):'';
+    if(!l.info){out+='<li class="ls win" style="--i:'+(n++)+'">'+tm+'<button class="card glass'+cfCls+'"'+cfSty+' data-i="'+i+'"><span class="ic">'+(isMega?'🐟':(S.emoji?'☕':'—'))+'</span><span class="bd"><span class="sj">'+(isMega?(cf.nm+' отдыхает (Окно)'):'Окно')+'</span><span class="mt">'+esc(l.num)+' урок · свободно</span></span><span></span></button></li>';return;}
     const inf=l.info;let cls='ls';
     if(live&&l.time){if(i===cur)cls+=' now';else if(nm>=l.time.end)cls+=' done';else if(i===nxt&&cur<0)cls+=' next';}
     const c=col(inf.ci);
@@ -1253,7 +1304,7 @@ function renderList(st){
     const nhw=getNextHwForLesson(SEL,CLS,l);
     const hwBadge=hw?(hw.done?'<span class="hw-tag done">✓ ДЗ</span>':(hw.remindAt?'<span class="hw-tag rem">📝 ⏰ '+esc(fmtRemindShort(hw.remindAt))+'</span>':'<span class="hw-tag">📝 ДЗ</span>')):(nhw.length?'<span class="hw-tag rem">📝 ДЗ</span>':'');
     const icon=S.emoji?icHtml(inf.icon):esc(inf.title.charAt(0));
-    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
+    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass'+cfCls+'"'+cfSty+' data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
   });
   ol.innerHTML=out;
 }
@@ -1274,7 +1325,7 @@ function renderMeta(){
 let OPEN=null;
 function syncMegaVideo(){const mv=$('megaBg');if(!mv)return;if(CUR_THEME.id==='mega'&&!OPEN&&!document.hidden){try{mv.play().catch(()=>{});}catch(e){}}else{try{mv.pause();}catch(e){}}}
 function openSheet(id){closeSheet(true);const s=$(id);OPEN=s;s.style.transform='';s.setAttribute('aria-hidden','false');s.classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';document.body.classList.add('sheet-open');syncMegaVideo();buzz();}
-function closeSheet(quiet){if(!OPEN)return;const was=OPEN;OPEN.style.transform='';OPEN.classList.remove('on','drag');OPEN.setAttribute('aria-hidden','true');OPEN=null;$('scrim').classList.remove('on');document.body.style.overflow='';document.body.classList.remove('sheet-open');syncMegaVideo();if(was.dataset&&was.dataset.ephemeral)setTimeout(()=>{if(was.parentNode&&!was.classList.contains('on'))was.parentNode.removeChild(was);},420);}
+function closeSheet(quiet){if(!OPEN)return;const was=OPEN;OPEN.style.transform='';OPEN.classList.remove('on','drag');OPEN.setAttribute('aria-hidden','true');OPEN=null;$('scrim').classList.remove('on');document.body.style.overflow='';document.body.classList.remove('sheet-open');syncMegaVideo();if(typeof resumeFx==='function')resumeFx();if(was.dataset&&was.dataset.ephemeral)setTimeout(()=>{if(was.parentNode&&!was.classList.contains('on'))was.parentNode.removeChild(was);},420);}
 $('scrim').onclick=()=>closeSheet();
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();closeSheet();}));
 document.addEventListener('keydown',e=>{
@@ -1343,13 +1394,118 @@ $('themes').onclick=e=>{
   }
   const r=b.getBoundingClientRect();setTheme(b.dataset.theme,r.left+r.width/2,r.top+r.height/2);
 };
-function syncSwitches(){document.querySelectorAll('[data-set]').forEach(i=>i.checked=!!S[i.dataset.set]);const seg=$('seg');const idx=['s','m','l'].indexOf(S.size);seg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===idx));seg.querySelector('.si').style.transform='translateX('+(idx*100)+'%)';const mf=$('megaFishSlider'),mv=$('megaFishVal');const v=Math.max(0,Math.min(100,S.megaFish==null?35:+S.megaFish));if(mf)mf.value=v;if(mv)mv.textContent=v>=100?'100% · ЗАТОПЛЕНИЕ!':(v+'%');syncMegaBgOpacity();}
+const FISH_HOUR_MOODS=[
+  'Налим проспал будильник — судаки дежурят вместо него',
+  'Лещ открыл ларёк с мотылём прямо за школьной столовой',
+  'Судак сдал контрольную по плаванию на 5+ и важничает',
+  'Совет Пруда временно запретил двойки и унылые лица',
+  'Налим поспорил с лещом кто толще — весы сломались',
+  'Судаки тестируют школьный Wi-Fi через мокрые жабры',
+  'Лещ объявил налоговый сбор в виде школьных сухариков',
+  'В омуте час турбо-клёва: налимы катаются по течению',
+  'Налим записался на допы по физике, чтобы победить гравитацию',
+  'Судак прикинулся дежурным и всех пускает без сменки',
+  'Лещи устроили тихий час под корягой (не будить!)',
+  'Налим требует внести «Бульканье» в ЕГЭ как обязательный предмет',
+  'Судак украл указку и дирижирует хором из 15 рыб',
+  'Метеоцентр Пруда обещает осадки из чешуи и удачи',
+  'Лещ стал старостой аквариума и отменил домашку на час',
+  'Налим застрял в учебнике геометрии и стал прямоугольным',
+  'Судаки гоняют пузырьки по коридору быстрее звонка',
+  'Налим изобрёл вечный двигатель из хвоста и перемены',
+  'Лещ провёл перепись класса — всех записал как «караси»',
+  'Судак раздаёт автографы плавником в раздевалке',
+  'Налим включил ночной жор — берегите бутерброды в портфеле',
+  'Лещи переплыли на золотой уровень и светятся в темноте',
+  'Судак объявил внезапный чемпионат по гляделкам на уроке',
+  'В пруду идеальный баланс: 5 налимов, 5 судаков, 5 лещей!'
+];
+const FISH_TIERS=[
+  {max:0,tags:['0% · Пруд высох','0% · Тишина','0% · Забастовка'],
+   reacts:['🏜️ Все рыбы обиделись и уплыли в соседний пруд!','🕳️ Налим выключил свет и спит в иле. Тишина…','🚫 0%: Судак ушёл на больничный, лещ — на диету.','😶 Ни одной чешуйки! Даже пузырьки в шоке.','🪑 Пруд на проветривании — рыбы ждут, пока покрутишь шкалу.']},
+  {max:20,tags:['штиль','разведка','лещ бдит'],
+   reacts:['🐟 Пара сонных налимов проверяет, не забыл ли ты ДЗ.','👀 Из-за коряги выглянул лещ и строго на тебя смотрит.','🫧 Тихий омут: 1 судак дежурит, остальные в столовой.','🎣 Клёв слабый — рыбы пока только разминают плавники.','😴 Налимы плывут на первой передаче, экономят батарейку.']},
+  {max:45,tags:['клёв идёт','косяк бодр','омут жив'],
+   reacts:['🐠 Судаки вышли на патруль — уроки под охраной!','🐡 Лещи собрали совет и одобрили твоё расписание.','🐟 Нормальный такой клёв: налим машет хвостом!','🌊 Косяк бодро кружит вокруг оценок и отгоняет тройки.','✨ Все 15 видов по очереди здороваются с экраном!']},
+  {max:70,tags:['жор пошёл!','рыбный час','движуха'],
+   reacts:['⚡ ВНИМАНИЕ: в пруду началась рыбная дискотека!','🐟 Налимы, судаки и лещи спорят, кто главнее на фоне!','🌪️ Плотность чешуи растёт — телефон скоро станет аквариумом!','🎺 Оркестр лещей играет марш перед звонком!','🔥 Судаки разогнались до сверхзвукового бульканья!']},
+  {max:95,tags:['ПЕРЕГРУЗ!','шторм рыб','аквариум!'],
+   reacts:['🚨 ОСТОРОЖНО: гифка уже почти сдалась под напором налимов!','🌊 ЦУНАМИ ИЗ ЛЕЩЕЙ! Экрана почти не видно — красота!','🐟 Налимы захватили 90% сайта и требуют прибавку к корму!','😵 Судаки обплывают друг друга как профи в час пик!','🤯 Столько рыбы, что даже браузер пахнет речкой!']},
+  {max:100,tags:['100% · ЗАТОПЛЕНИЕ!','100% · ПОЛНЫЙ ОМУТ!','100% · ЦАРЬ ПРУДА!'],
+   reacts:['🌊 100% ЗАТОПЛЕНИЕ! Заднего фона больше нет — ТОЛЬКО РЫБЫ!','👑 АБСОЛЮТНЫЙ НАЛИМ-МАКСИМУМ! 15 видов правят экраном!','🚨 ТРЕВОГА: сайт официально признан водохранилищем!','🐟🐠🐡 БЕСКОНЕЧНЫЙ КОСЯК! Налимы, судаки и лещи победили!','🏆 МЕДАЛЬ ЗА ОТВАГУ: ты выкрутил шкалу рыб на максимум!']}
+];
+const FISH_EGGS={
+  50:'⚖️ Ровно 50% — идеальный баланс между налимом и судаком по заветам Леща!',
+  65:'🎣 65% — секретный уровень дедушки-налима: клёв пятёрок +200%!',
+  85:'🌊 85% — порог затопления пройден! Гифка начинает уходить под воду…'
+};
+let FISH_REACT_SEQ=0,FISH_LAST_TIER=-1,FISH_LAST_TOAST=0;
+function hourlyFishLevel(hr){
+  const steps=[15,25,35,45,55,65,75,85,95,100];
+  const h=fishHash('pond-hr-'+hr);
+  return steps[h%steps.length];
+}
+function pickFishReaction(v,rotate){
+  let ti=0;for(let i=0;i<FISH_TIERS.length;i++){if(v<=FISH_TIERS[i].max){ti=i;break;}}
+  const tier=FISH_TIERS[ti];
+  const hr=Math.floor(Date.now()/3600000);
+  if(rotate)FISH_REACT_SEQ++;
+  const rIdx=(hr+FISH_REACT_SEQ)%tier.reacts.length;
+  const tIdx=(hr+FISH_REACT_SEQ)%tier.tags.length;
+  const tag=v===0||v>=100?tier.tags[tIdx]:(v+'% · '+tier.tags[tIdx]);
+  const msg=(!rotate&&FISH_EGGS[v])?FISH_EGGS[v]:((rotate&&FISH_EGGS[v]&&FISH_REACT_SEQ%2===0)?FISH_EGGS[v]:tier.reacts[rIdx]);
+  return{ti,tag,msg};
+}
+function renderFishScaleUi(rotate){
+  const v=Math.max(0,Math.min(100,S.megaFish==null?35:+S.megaFish));
+  const mf=$('megaFishSlider'),mv=$('megaFishVal'),mr=$('megaFishReact'),mh=$('megaFishHour');
+  if(mf)mf.value=v;
+  const info=pickFishReaction(v,rotate);
+  if(mv)mv.textContent=info.tag;
+  if(mr){
+    mr.textContent=info.msg;
+    if(rotate){mr.classList.remove('pop');void mr.offsetWidth;mr.classList.add('pop');}
+  }
+  if(mh){
+    const d=new Date(),hr=Math.floor(d.getTime()/3600000);
+    const leftM=Math.max(1,60-d.getMinutes());
+    const mood=FISH_HOUR_MOODS[hr%FISH_HOUR_MOODS.length];
+    mh.innerHTML='<span>🕐 '+esc(mood)+'</span><b>обновится через '+leftM+' мин</b>';
+  }
+  return info;
+}
+function checkFishHour(silent){
+  const curHr=Math.floor(Date.now()/3600000);
+  if(S.megaFishHr===curHr){
+    if(OPEN&&OPEN.id==='settings')renderFishScaleUi(false);
+    return false;
+  }
+  const hadPrev=!!S.megaFishHr;
+  S.megaFishHr=curHr;
+  S.megaFish=hourlyFishLevel(curHr);
+  saveS();
+  const info=renderFishScaleUi(true);
+  syncMegaBgOpacity();
+  if(CUR_THEME.id==='mega'){
+    HERO_SIG='';render();startFx();
+    if(hadPrev&&!silent&&!document.hidden)toast('🕐 Новый час пруда! Шкала → '+S.megaFish+'%');
+  }
+  return true;
+}
+function syncSwitches(){document.querySelectorAll('[data-set]').forEach(i=>i.checked=!!S[i.dataset.set]);const seg=$('seg');const idx=['s','m','l'].indexOf(S.size);seg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===idx));seg.querySelector('.si').style.transform='translateX('+(idx*100)+'%)';renderFishScaleUi(false);syncMegaBgOpacity();}
 function syncMegaBgOpacity(){const bg=$('megaBg');if(!bg)return;const v=Math.max(0,Math.min(100,S.megaFish==null?35:+S.megaFish));if(CUR_THEME.id==='mega'&&v>=85){bg.style.opacity=String(Math.max(0,(.82*(100-v))/15).toFixed(2));}else{bg.style.opacity='';}}
 if($('megaFishSlider')){
   $('megaFishSlider').oninput=e=>{
     S.megaFish=Math.max(0,Math.min(100,+e.target.value||0));
-    const mv=$('megaFishVal');if(mv)mv.textContent=S.megaFish>=100?'100% · ЗАТОПЛЕНИЕ!':(S.megaFish+'%');
+    S.megaFishHr=Math.floor(Date.now()/3600000);
+    const info=renderFishScaleUi(true);
     syncMegaBgOpacity();saveS();if(CUR_THEME.id==='mega')startFx();
+    const nowT=Date.now();
+    if(info.ti!==FISH_LAST_TIER&&(S.megaFish===0||S.megaFish===100||nowT-FISH_LAST_TOAST>2600)){
+      FISH_LAST_TIER=info.ti;FISH_LAST_TOAST=nowT;
+      if(S.megaFish===100||S.megaFish===0)buzz();
+      toast(info.msg);
+    }
   };
 }
 document.querySelectorAll('[data-set]').forEach(i=>i.onchange=()=>{S[i.dataset.set]=i.checked;saveS();applyPrefs();buzz();HERO_SIG='';LIST_SIG='';render();startFx();});
@@ -1638,6 +1794,8 @@ if($('donateBtn'))$('donateBtn').onclick=()=>{
 document.addEventListener('visibilitychange',()=>{
   syncMegaVideo();
   if(!document.hidden){
+    if(typeof resumeFx==='function')resumeFx();
+    if(typeof checkFishHour==='function')checkFishHour(false);
     if(S.vipPendingOrder)checkPendingOrder(S.vipPendingOrder,true);
     consumeDonateThanks();
   }else{
@@ -2470,29 +2628,34 @@ let RSZ_T=0;addEventListener('resize',()=>{placeInd();sizeFx();buildGarland();cl
 /* ---------- live background FX ---------- */
 const IS_MOBILE=matchMedia('(pointer: coarse)').matches||innerWidth<520;
 const FX=$('fx'),fctx=FX.getContext('2d');let P=[],SHOOT=[],FX_RAF=0,FW=0,FH=0,DPR=1,LOWDPR=false;
-const FISH_SRCS=['assets/nalim-cutout.webp','assets/nalim2-cutout.webp','assets/sudak-cutout.webp','assets/lesh-cutout.webp'];
-const FISH_SPRS=[null,null,null,null];
+const FISH_SPRS=new Array(FISH_CAT.length);
+const FISH_RATIOS=FISH_CAT.map(f=>f.r);
 let FISH_INIT=false;
 function ensureFishImgs(){
   if(FISH_INIT)return;FISH_INIT=true;
-  FISH_SRCS.forEach((src,idx)=>{
+  const maxW=IS_MOBILE?136:168;
+  FISH_CAT.forEach((item,idx)=>{
     const im=new Image();
+    im.decoding='async';
     im.onload=()=>{
-      const w=168,h=Math.max(1,Math.round(w*(im.naturalHeight/im.naturalWidth)));
+      const w=maxW,h=Math.max(1,Math.round(w*(im.naturalHeight/im.naturalWidth)));
       const cv=document.createElement('canvas');cv.width=w;cv.height=h;
       cv.getContext('2d').drawImage(im,0,0,w,h);
       FISH_SPRS[idx]=cv;
+      FISH_RATIOS[idx]=h/w;
     };
-    im.src=src;
+    im.src=item.src;
   });
 }
 const NALIM_WORDS=['буль','налим','судак','лещ','клёв!','омут','🐟','🎣','🫧'];
 function sizeFx(){const maxDpr=(CUR_THEME.id==='mega'||IS_MOBILE)?1:1.5;DPR=LOWDPR?1:Math.min(maxDpr,devicePixelRatio||1);FW=innerWidth;FH=innerHeight;for(const c of[FX,CF]){c.width=Math.round(FW*DPR);c.height=Math.round(FH*DPR);c.style.width=FW+'px';c.style.height=FH+'px';}fctx.setTransform(DPR,0,0,DPR,0,0);cctx.setTransform(DPR,0,0,DPR,0,0);}
 const COUNTS={stars:90,embers:45,bubbles:30,fireflies:28,petals:24,snow:70,neon:40,ny:75,vip:46,mega:18,graphite:38};
+let FISH_SPAWN_SEQ=0;
 function mkMegaFish(init,lv){
   ensureFishImgs();
-  const spIdx=Math.floor(Math.random()*FISH_SRCS.length);
-  const ratio=spIdx===3?0.55:(spIdx===2?0.40:0.35);
+  // Round-robin + shuffled index across all 15 unique variants (5 nalim, 5 sudak, 5 lesh)
+  const spIdx=(FISH_SPAWN_SEQ++)%FISH_CAT.length;
+  const ratio=FISH_RATIOS[spIdx]||0.38;
   const k=lv/100;
   const minW=IS_MOBILE?(48+k*26):(62+k*36);
   const maxW=IS_MOBILE?(102+k*56):(132+k*86);
@@ -2519,15 +2682,18 @@ function mk(type,init){const p={x:R(0,FW),y:init?R(0,FH):0,t:R(0,6.28)};
     case'mega':{const q=Math.random();p.k=q<.32?'word':'bub';if(p.k==='word'){p.txt=NALIM_WORDS[Math.floor(Math.random()*NALIM_WORDS.length)];p.vy=-R(.3,.65);p.a=R(.28,.55);p.sz=R(12,17);if(!init)p.y=FH+24;}else{p.r=R(3,9);p.vy=-R(.3,.85);p.vx=R(-.1,.1);p.a=R(.18,.42);if(!init)p.y=FH+15;}break;}
     case'graphite':{p.r=R(1,2.4);p.vy=-R(.12,.35);p.vx=R(-.1,.1);p.a=R(.18,.55);p.s=R(.6,1.8);if(!init)p.y=FH+10;break;}
   }return p;}
-function startFx(){cancelAnimationFrame(FX_RAF);fctx.clearRect(0,0,FW,FH);P=[];SHOOT=[];
+let FX_LOOP_FN=null;
+function resumeFx(){if(!FX_RAF&&FX_LOOP_FN&&!document.hidden&&!OPEN&&S.fx&&S.anim)FX_RAF=requestAnimationFrame(FX_LOOP_FN);}
+function startFx(){cancelAnimationFrame(FX_RAF);FX_RAF=0;FX_LOOP_FN=null;fctx.clearRect(0,0,FW,FH);P=[];SHOOT=[];
   if(typeof syncMegaBgOpacity==='function')syncMegaBgOpacity();
   const show=S.fx&&S.anim;FX.style.opacity=show?1:0;if(!show)return;
   const t=CUR_THEME.fx;
   if(t==='mega'){
     ensureFishImgs();
     const lv=Math.max(0,Math.min(100,S.megaFish==null?35:+S.megaFish));
-    const maxFish=IS_MOBILE?78:155;
+    const maxFish=IS_MOBILE?72:145;
     const nFish=lv===0?0:Math.max(3,Math.round((lv/100)*(lv/100)*maxFish*0.72+(lv/100)*maxFish*0.28));
+    FISH_SPAWN_SEQ=Math.floor(Math.random()*FISH_CAT.length);
     const fishList=[];
     for(let i=0;i<nFish;i++){
       const f=mkMegaFish(true,lv);
@@ -2543,73 +2709,84 @@ function startFx(){cancelAnimationFrame(FX_RAF);fctx.clearRect(0,0,FW,FH);P=[];S
       }
       fishList.push(f);P.push(f);
     }
-    const nAmb=lv>=90?6:12;
+    const nAmb=lv>=90?5:10;
     for(let i=0;i<nAmb;i++)P.push(mk('mega',true));
   }else{
     const n=Math.round(COUNTS[t]*(IS_MOBILE?.65:FW<420?1:1.4));for(let i=0;i<n;i++)P.push(mk(t,true));
   }
   let last=performance.now();
   const t0=last;let fc=0,fsum=0,tuned=false,skip=0;
-  const loop=now2=>{if(document.hidden){FX_RAF=0;return;}FX_RAF=requestAnimationFrame(loop);const raw=(now2-last)/16.7;
-    if(OPEN)return;
+  const loop=now2=>{
+    if(document.hidden||OPEN){FX_RAF=0;return;}
+    FX_RAF=requestAnimationFrame(loop);
+    const raw=(now2-last)/16.7;
     if(t==='mega'&&((++skip)&1))return;
     const dt=Math.min(3,raw);last=now2;
     if(!tuned&&t!=='mega'&&now2-t0>1500){fc++;fsum+=Math.min(raw,6);if(fc>=60){tuned=true;if(fsum/fc>1.45){P.length=Math.round(P.length*.55);document.documentElement.classList.add('lowfx');if(!LOWDPR&&DPR>1){LOWDPR=true;sizeFx();}}}}
     drawFx(t,dt,now2/1000);};
-  FX_RAF=requestAnimationFrame(loop);}
+  FX_LOOP_FN=loop;
+  if(!document.hidden&&!OPEN)FX_RAF=requestAnimationFrame(loop);
+  else if(!document.hidden&&t==='mega')drawFx(t,0.1,performance.now()/1000);}
 const SPR={};
 function spr(col,kind){const key=col+kind;if(SPR[key])return SPR[key];const cv=document.createElement('canvas');
   if(kind===2){cv.width=4;cv.height=128;const x=cv.getContext('2d');const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,rgba(col,0));g.addColorStop(1,rgba(col,1));x.fillStyle=g;x.fillRect(0,0,4,128);}
   else{const s=96;cv.width=cv.height=s;const x=cv.getContext('2d');const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,rgba(col,1));if(kind===1)g.addColorStop(.3,rgba(col,.35));g.addColorStop(1,rgba(col,0));x.fillStyle=g;x.fillRect(0,0,s,s);}
   SPR[key]=cv;return cv;}
+const FGRID_MASK=511,FGRID_HEAD=new Int16Array(512),FGRID_NEXT=new Int16Array(256),FGRID_BUF=[];
 function stepMegaFish(dt){
-  const cell=115,grid={};
-  const fishes=[];
+  const invCell=1/115;
+  FGRID_HEAD.fill(-1);
+  FGRID_BUF.length=0;
   for(let i=0;i<P.length;i++){
     const p=P[i];if(p.k!=='fish')continue;
-    fishes.push(p);
-    const gx=Math.floor(p.x/cell),gy=Math.floor(p.y/cell),gk=gx+','+gy;
-    if(!grid[gk])grid[gk]=[p];else grid[gk].push(p);
+    const fi=FGRID_BUF.length;
+    if(fi>=256)break;
+    FGRID_BUF.push(p);
+    const gx=(p.x*invCell)|0,gy=(p.y*invCell)|0;
+    const bk=((gx*73856093)^(gy*19349663))&FGRID_MASK;
+    FGRID_NEXT[fi]=FGRID_HEAD[bk];
+    FGRID_HEAD[bk]=fi;
   }
   const lv=Math.max(0,Math.min(100,S.megaFish==null?35:+S.megaFish));
   const sepScale=lv>=85?0.84:0.98;
-  for(let i=0;i<fishes.length;i++){
-    const p=fishes[i];
-    const gx=Math.floor(p.x/cell),gy=Math.floor(p.y/cell);
+  const dampY=Math.pow(0.95,dt);
+  for(let i=0;i<FGRID_BUF.length;i++){
+    const p=FGRID_BUF[i];
+    const gx=(p.x*invCell)|0,gy=(p.y*invCell)|0;
     let sx=0,sy=0;
     for(let ox=-1;ox<=1;ox++){
+      const hx=(gx+ox)*73856093;
       for(let oy=-1;oy<=1;oy++){
-        const bucket=grid[(gx+ox)+','+(gy+oy)];
-        if(!bucket)continue;
-        for(let j=0;j<bucket.length;j++){
-          const q=bucket[j];if(q===p)continue;
-          const dx=p.x-q.x,dy=p.y-q.y;
-          const minD=(p.rad+q.rad)*sepScale;
-          const d2=dx*dx+dy*dy;
-          if(d2>0.01&&d2<minD*minD){
-            const dist=Math.sqrt(d2);
-            const force=(minD-dist)/minD;
-            const nx=dx/dist,ny=dy/dist;
-            // Repel + gentle perpendicular sidestep so fish smoothly curve around each other
-            sx+=(nx*0.82-ny*0.26)*force;
-            sy+=(ny*0.95+nx*0.26)*force;
+        let j=FGRID_HEAD[(hx^((gy+oy)*19349663))&FGRID_MASK];
+        while(j!==-1){
+          if(j!==i){
+            const q=FGRID_BUF[j];
+            const dx=p.x-q.x,dy=p.y-q.y;
+            const minD=(p.rad+q.rad)*sepScale;
+            const d2=dx*dx+dy*dy;
+            if(d2>0.01&&d2<minD*minD){
+              const dist=Math.sqrt(d2);
+              const force=(minD-dist)/minD;
+              const nx=dx/dist,ny=dy/dist;
+              sx+=(nx*0.82-ny*0.26)*force;
+              sy+=(ny*0.95+nx*0.26)*force;
+            }
           }
+          j=FGRID_NEXT[j];
         }
       }
     }
     p.vx+=sx*0.26*dt;
     p.vy+=sy*0.30*dt;
-    // Gentle return toward horizontal cruise so fish keep swimming gracefully
-    p.vy*=Math.pow(0.95,dt);
+    p.vy*=dampY;
     const wantVx=(p.vx>=0?1:-1)*p.speed;
     p.vx+=(wantVx-p.vx)*0.035*dt;
-    const spd=Math.hypot(p.vx,p.vy)||0.01;
+    const spd=Math.sqrt(p.vx*p.vx+p.vy*p.vy)||0.01;
     const maxSpd=p.speed*1.65,minSpd=p.speed*0.55;
-    if(spd>maxSpd){p.vx=p.vx/spd*maxSpd;p.vy=p.vy/spd*maxSpd;}
-    else if(spd<minSpd){p.vx=p.vx/spd*minSpd;p.vy=p.vy/spd*minSpd;}
+    if(spd>maxSpd){const s=maxSpd/spd;p.vx*=s;p.vy*=s;}
+    else if(spd<minSpd){const s=minSpd/spd;p.vx*=s;p.vy*=s;}
     p.x+=p.vx*dt;
     p.y+=(p.vy+Math.sin(p.t*1.8)*.16)*dt;
-    // Wrap horizontally and keep smoothly inside vertical bounds
     if(p.x>FW+p.w*.65)p.x=-p.w*.6;
     else if(p.x<-p.w*.65)p.x=FW+p.w*.6;
     const padY=p.h*.45;
@@ -2649,19 +2826,21 @@ function drawFx(type,dt,T){
         if(p.k==='fish'){
           const sp=FISH_SPRS[p.spIdx]||FISH_SPRS[0];
           if(sp){
-            const h=p.w*(sp.height/sp.width);
-            c.save();c.translate(p.x,p.y);
-            if(p.vx>0)c.scale(-1,1);
-            c.rotate(p.ang+Math.sin(p.t*3.2)*.07);
+            const h=p.w*(FISH_RATIOS[p.spIdx]||0.38);
+            const ang=p.ang+Math.sin(p.t*3.2)*.07;
+            const cs=Math.cos(ang)*DPR,sn=Math.sin(ang)*DPR;
+            const sx=p.vx>0?-1:1;
+            c.setTransform(cs*sx,sn,-sn*sx,cs,p.x*DPR,p.y*DPR);
             c.globalAlpha=p.a;
-            c.drawImage(sp,-p.w/2,-h/2,p.w,h);
-            c.restore();
+            c.drawImage(sp,-p.w*.5,-h*.5,p.w,h);
           }
         }else if(p.k==='word'){
+          c.setTransform(DPR,0,0,DPR,0,0);
           p.y+=p.vy*dt;p.x+=Math.sin(p.t*1.4)*.3*dt;
           if(p.y<-28)P[i]=mk(type,false);
           c.globalAlpha=p.a;c.font='800 '+p.sz+'px Manrope,sans-serif';c.fillStyle='#BAE6FD';c.textAlign='center';c.fillText(p.txt,p.x,p.y);
         }else{
+          c.setTransform(DPR,0,0,DPR,0,0);
           p.y+=p.vy*dt;p.x+=Math.sin(p.t*1.5)*.25*dt;if(p.y<-15)P[i]=mk(type,false);c.globalAlpha=p.a;c.strokeStyle=C1;c.lineWidth=1.1;c.beginPath();c.arc(p.x,p.y,p.r,0,6.28);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(p.x-p.r*.3,p.y-p.r*.3,p.r*.22,0,6.28);c.fill();
         }
         break;}
@@ -2671,6 +2850,7 @@ function drawFx(type,dt,T){
     }}
   if(CUR_THEME.shoot){if(Math.random()<.004*dt&&SHOOT.length<2)SHOOT.push({x:R(FW*.2,FW),y:R(0,FH*.4),v:R(7,11),l:0});
     SHOOT=SHOOT.filter(s=>{s.x-=s.v*dt;s.y+=s.v*.45*dt;s.l=Math.min(120,s.l+8*dt);const g=c.createLinearGradient(s.x,s.y,s.x+s.l,s.y-s.l*.45);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');c.globalAlpha=1;c.strokeStyle=g;c.lineWidth=1.6;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x+s.l,s.y-s.l*.45);c.stroke();return s.x>-150&&s.y<FH+50;});}
+  c.setTransform(DPR,0,0,DPR,0,0);
   c.globalAlpha=1;
 }
 
@@ -2871,9 +3051,10 @@ sizeFx();
 if(!SEL)seedAll();
 pruneOldWeeks();
 SEL=autoKey()||SEL;
+checkFishHour(true);
 render();startFx();
 document.documentElement.dataset.app='ok';setTimeout(function(){document.documentElement.classList.add('settled');},1900);
-setInterval(()=>{autoSel();render();checkLessonNotif();checkHwReminders();},20000);setInterval(tickClock,10000);
+setInterval(()=>{autoSel();checkFishHour(false);render();checkLessonNotif();checkHwReminders();},20000);setInterval(tickClock,10000);
 checkHwReminders();
 setInterval(()=>{if(!document.hidden)load();},5*60e3);
 load();
