@@ -787,6 +787,14 @@ const SHEET_ID='1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE';
 const DEFAULT_CLASS='8Г';
 const SNAPSHOT=",,,,9 ноября,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n,,5А,5Б,5В,5Г,5Д,5Е,5 3,7Ф,8А,8Б,8В,8Г,8Ф,9А,9Б,9В,9Г,9Ф,10А,10Е,10Ф,11А,11Ф,,,,,,,,,,,,\n1,8.00-8.40,РоВ 305,,РоВ 309,РоВ 326,матем 144,РоВ 144,РоВ 308,ВиС 407,,музык 106,,химия 205,русск 307,русск 410,РоВ 409,РоВ 313,РоВ 423,РоВ 128,ВиС Б 408,Всероссийский,РоВ   305,алгебр П,информ Б,1,,,,,,,,,,,\n2,8.50-9.30,русск 308,РоВ  207,русск 307,музык 106,англ113/128,матем 144,физкульт,физ310/алг 407,биолог 323,инф/труд 423,алгебр 409,истор 326,физ305/алг 209,англ221/208,русск 410,инф/труд,истор 313,русский 309,РоВ   305,налоговый,химия 205,алгебр П Б,,2,,,,,,,,,,,\n3,9.45-10.25,литер 308,литер 307,матем 207,истор 326,биолог 323,географ 323,матем 144,физ310/алг 407,алгебра 408,инф/труд 423,физкульт,алгебр 409,физ305/алг 209,литер 410,англ201/308,инф/труд,физкульт,истор 313,англ208/319,марафон,алгебр 208,истор П Б,русск 309,3 4Б,,,,,,,,,,,\n4,10.40-11.20,труд144/---,матем 207,ш.Ньют 313,физкульт,истор 326,биолог 323,русск 308,англ 113/308,англ221/208,алгебр 409,географ326,англ319/307,проект 310,инф/труд,литер 410,алгебра 408,алгебр 209,физ305/алг 407,географ 323,химия 205,алгебр 208,истор П Б,русск 309,4 4Г,,,,,,,,,,,\n5,11.35-12.15,матем 208,русск 410,труд144/---,матем 207,русск 308,русск 307,биолог 323,физкульт,истор 306,русск 243,инф/труд 423,алгебр 409,географ326,инф/труд,истор 313,англ201/308,географ 323,физ305/алг 407,физкульт,англ208/319,история 305,русск 309,химия 205,5 4Д,,,,,,,,,,,\n6,12.25-13.05,труд144/---,биолог 323,труд144/---,русск 307,РоВ 308,англ128/207,истор 326,русск 243,ВиС 408,ОБЗР 302,инф/труд 423,,англ113/319,алгебр 407,физика 324,истор 313,русск 410,географ 323,химия 205,физкульт,история 305,русск 309,алгебр 208,6,,,,,,,,,,,\n7,13.15-13.55,алгорит405,англ128/207,,,,,литер 308,РоВ 306,РоВ 106,РоВ 303,РоВ   302,РоВ 323,РоВ   204,истор 313,алгебр 407,,литер 410,ОБЗР 302,история П,РоВ 323/ВиС Б,физкульт,англП/химП,алгебр 208,7,,,,,,,,,,,\n8,14.00-14.40,,,,,,,,,,,,,,\"В/Д  география (9А, 9Б, 9Ф), физика (9А, 9Б, 9В, 9Г) 323, 324\",,,,,история П,химия (эл) 205,,англ П 208,,8,,,,,,,,,,,\n9,,,,,,,,,,,,,,,,,,,,,,,,,9,,,,,,,,,,,\n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n,,6А,6Б,6В,6Г,6Д,6Е,7А,7Б,7В,7Г,,,,,,,,,,,,,,,,,,,,,,,,,\n0,13.15-13.55,,алгорит 114,РоВ 307,РоВ 113,русск 243,труд 144,англ221/308,,русский 409,,7,,,,,,,,,,,,,,,,,,,,,,,,\n1,14.00-14.40,РоВ 305,РоВ 302,англ221/128,русск 308,РоВ 209,труд 144,РоВ 306,англ303/308,РоВ 408,РоВ 113,1,,,,,,,,,,,,,,,,,,,,,,,, \n2,14.55-15.35,русск 309,музыка 106,русск 243,истор 306,матем 209,англ221/128,русск 308,русский 410,англ303/инф,русский 307,2 2А,,,,,,,,,,,,,,,,,,,,,,,,\n3,15.50-16.30,англ113/128,истор 306,литерат 243,литерат 308,история 326,матем 209,ИЗО 117,истор 408,англ308/инф,физика 305,3 2Д,,,,,,,,,,,,,,,,,,,,,,,,\n4,16.45-17.25,литерат 309,матем 208,физкульт,англ113/128,литерат 243,эврика 209,истор 306,литерат 410,ИЗО 117,истор 408,4 2В,,,,,,,,,,,,,,,,,,,,,,,,\n5,17.35-18.15,матем 208,,,матем 209,музыка 106,,физкульт,хим П 205,,ИЗО 117,5 3А,,,,,,,,,,,,,,,,,,,,,,,,\n6,18.20-19.00,истор 306,,,,,,хим П 205,ИЗО 117,,,6,,,,,,,,,,,,,,,,,,,,,,,,\n";
 const API_BASE=(self.SCHEDULE_CONFIG&&self.SCHEDULE_CONFIG.apiBase)||'';
+const API_BASES=(function(){
+  const a=[];
+  const ex=self.SCHEDULE_CONFIG&&self.SCHEDULE_CONFIG.apiBases;
+  if(Array.isArray(ex))for(let i=0;i<ex.length;i++){if(ex[i]&&a.indexOf(ex[i])===-1)a.push(ex[i]);}
+  if(API_BASE&&a.indexOf(API_BASE)===-1)a.push(API_BASE);
+  return a;
+})();
+let PUSH_BASE=API_BASES[0]||'';
 const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const WEEKDAYS=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
 const WD_SHORT=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
@@ -1590,7 +1598,35 @@ function markNotifSent(key){
   const ks=Object.keys(NOTIF_SENT);if(ks.length>80){ks.sort((a,b)=>NOTIF_SENT[a]-NOTIF_SENT[b]).slice(0,ks.length-50).forEach(k=>delete NOTIF_SENT[k]);}
   try{localStorage.setItem(LS_NOTIF_SENT,JSON.stringify(NOTIF_SENT));}catch(e){}
 }
-async function pushPost(path,data){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:c.signal});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'Сервер недоступен');return j;}finally{clearTimeout(t);}}
+async function pushPostTo(base,path,data,ms){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||9000);
+  try{
+    const r=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:c.signal});
+    const j=await r.json();
+    if(!r.ok||!j.ok)throw new Error(j.error||'Сервер недоступен');
+    return j;
+  }finally{clearTimeout(t);}
+}
+async function pushPost(path,data){
+  const order=PUSH_BASE?[PUSH_BASE].concat(API_BASES.filter(b=>b!==PUSH_BASE)):API_BASES.slice();
+  let lastErr=null;
+  for(let i=0;i<order.length;i++){
+    try{
+      const res=await pushPostTo(order[i],path,data,8500);
+      PUSH_BASE=order[i];
+      return res;
+    }catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error('Сервер недоступен');
+}
+async function fetchPushKey(){
+  const order=PUSH_BASE?[PUSH_BASE].concat(API_BASES.filter(b=>b!==PUSH_BASE)):API_BASES.slice();
+  for(let i=0;i<order.length;i++){
+    const key=await fetchJ(order[i]+'/api/push/key',6500);
+    if(key&&key.supported&&key.key){PUSH_BASE=order[i];return key;}
+  }
+  return null;
+}
 function webStatus(msg){const el=$('webState');if(el)el.textContent=msg;}
 async function notifySys(title,body,tag){
   if(!('Notification' in window)||Notification.permission!=='granted')return false;
@@ -1649,7 +1685,7 @@ function queuePushSync(){
   PUSH_SYNC_T=setTimeout(()=>{syncWebPush(needsBgPush()).then(()=>syncWebNotifUi());},350);
 }
 async function syncWebPush(enable){
-  if(!API_BASE){PUSH_STATE={ok:false,reason:'none'};return false;}
+  if(!API_BASES.length){PUSH_STATE={ok:false,reason:'none'};return false;}
   if(!webReg&&'serviceWorker' in navigator&&window.isSecureContext){
     try{webReg=await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),2500))]);}catch(e){}
   }
@@ -1661,7 +1697,7 @@ async function syncWebPush(enable){
       if(sub){pushPost('/api/push/unsubscribe',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe().catch(()=>{});}
       return true;
     }
-    const key=await fetchJ(API_BASE+'/api/push/key',8000);
+    const key=await fetchPushKey();
     if(!key||!key.supported||!key.key){PUSH_STATE={ok:false,reason:'server'};return false;}
     const bytes=Uint8Array.from(atob(key.key.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-key.key.length%4)%4)),c=>c.charCodeAt(0));
     const oldKey=sub&&sub.options.applicationServerKey;
@@ -1768,7 +1804,7 @@ function syncWebNotifUi(){
   wNew.checked=!!S.notifNew;wLes.checked=!!S.notifLes;if(wBrk)wBrk.checked=!!S.notifBreak;
   const anyOn=needsBgPush();
   if(anyOn&&PUSH_STATE.ok)webStatus('✅ Фоновые push работают даже при закрытом сайте · '+CLS);
-  else if(anyOn&&PUSH_STATE.reason==='server')webStatus('⚠️ Нет связи с push-сервером — пока только при открытом сайте');
+  else if(anyOn&&PUSH_STATE.reason==='server')webStatus('⚠️ Нет связи с push-сервером (провайдер режет workers.dev) — нажми сюда для повтора');
   else if(anyOn&&PUSH_STATE.reason==='unsupported')webStatus('⚠️ Браузер не поддерживает фоновые push (на iPhone добавь на экран Домой)');
   else if(anyOn)webStatus('⏳ Подключаю фоновые уведомления для '+CLS+'…');
   else webStatus('Разрешены · включи переключатели выше или запиши ДЗ');
@@ -1785,6 +1821,8 @@ async function initWeb(){
   }
   syncWebNotifUi();
   if(('Notification' in window)&&Notification.permission==='granted'&&needsBgPush()){syncWebPush(true).then(()=>syncWebNotifUi());}
+  window.addEventListener('online',()=>{if(('Notification' in window)&&Notification.permission==='granted'&&needsBgPush()&&!PUSH_STATE.ok){syncWebPush(true).then(()=>syncWebNotifUi());}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&('Notification' in window)&&Notification.permission==='granted'&&needsBgPush()&&!PUSH_STATE.ok){syncWebPush(true).then(()=>syncWebNotifUi());}});
   const toggle=async(key,el)=>{
     buzz();
     if(!el.checked){

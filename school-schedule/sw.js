@@ -1,4 +1,4 @@
-const CACHE='schedule-v343';
+const CACHE='schedule-v344';
 const FILES=['./','index.html','manifest.json','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png','offline-data.js','config.js','ai-schedule.json','sheet-data.json','assets/fonts/manrope-cyrillic-400-800-normal.woff2','assets/fonts/manrope-latin-400-800-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(FILES.map(f=>c.add(f)))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&/^schedule|^sch[-_]/.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
@@ -36,7 +36,7 @@ self.addEventListener('fetch',e=>{
 });
 self.addEventListener('push',e=>{let d={};try{d=e.data.json();}catch(x){d={body:e.data?e.data.text():''};}
  const home=new URL('./',self.registration.scope);let target=new URL(d.url||'./',home);if(target.origin!==home.origin||!target.pathname.startsWith(home.pathname))target=home;
- e.waitUntil(self.registration.showNotification(d.title||'Расписание',{body:d.body||'Расписание обновилось',icon:new URL('icon-192.png',home).href,badge:new URL('icon-192.png',home).href,tag:d.tag||'schedule',renotify:true,vibrate:[150,70,150],data:{url:target.href}}));
+ e.waitUntil(self.registration.showNotification(d.title||'Расписание',{body:d.body||'Расписание обновилось',icon:new URL('icon-192.png',home).href,badge:new URL('icon-192.png',home).href,tag:d.tag||('schedule-'+Date.now()),renotify:true,silent:false,vibrate:[150,70,150],data:{url:target.href}}));
 });
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=e.notification.data&&e.notification.data.url||self.registration.scope;const target=new URL(u,self.registration.scope);e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){try{const cu=new URL(c.url);if(cu.origin===target.origin&&cu.pathname===target.pathname&&'focus' in c)return c.focus();}catch(x){}}return self.clients.openWindow(target.href);}));});
 self.addEventListener('pushsubscriptionchange',e=>{e.waitUntil((async()=>{try{const opts=e.oldSubscription&&e.oldSubscription.options||{userVisibleOnly:true};const sub=e.newSubscription||await self.registration.pushManager.subscribe(opts);const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const c of cs)c.postMessage({type:'push-resubscribe',subscription:sub.toJSON()});}catch(x){}})());});
