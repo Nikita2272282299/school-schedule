@@ -1804,7 +1804,7 @@ function syncWebNotifUi(){
   wNew.checked=!!S.notifNew;wLes.checked=!!S.notifLes;if(wBrk)wBrk.checked=!!S.notifBreak;
   const anyOn=needsBgPush();
   if(anyOn&&PUSH_STATE.ok)webStatus('✅ Фоновые push работают даже при закрытом сайте · '+CLS);
-  else if(anyOn&&PUSH_STATE.reason==='server')webStatus('⚠️ Нет связи с push-сервером (провайдер режет workers.dev) — нажми сюда для повтора');
+  else if(anyOn&&PUSH_STATE.reason==='server')webStatus('⚠️ Нет связи с push-сервером — нажми «Проверить уведомление» для повтора');
   else if(anyOn&&PUSH_STATE.reason==='unsupported')webStatus('⚠️ Браузер не поддерживает фоновые push (на iPhone добавь на экран Домой)');
   else if(anyOn)webStatus('⏳ Подключаю фоновые уведомления для '+CLS+'…');
   else webStatus('Разрешены · включи переключатели выше или запиши ДЗ');
