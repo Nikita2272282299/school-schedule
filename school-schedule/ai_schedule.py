@@ -194,9 +194,11 @@ def call_ai(rows, today):
 
     headers = {
         "Content-Type": "application/json",
-        "Accept": "application/json",
-        "User-Agent": "school-schedule-ai/2.0",
+        "Accept": "application/vnd.github+json" if url == GITHUB_MODELS_URL else "application/json",
+        "User-Agent": "school-schedule-ai/2.1",
     }
+    if url == GITHUB_MODELS_URL:
+        headers["X-GitHub-Api-Version"] = "2022-11-28"
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
@@ -392,13 +394,20 @@ def build_rules_pond_news(days):
         news.append(f"🐟 СЕНСАЦИЯ: У {d_cls} СРАЗУ {d_cnt}× «{d_subj.upper()}» — НАЛИМ В ШОКЕ!")
     if total_lessons:
         wd = (day.get("weekday") or "СЕГОДНЯ").upper()
-        news.append(f"🎣 {wd} В ШКОЛЕ {total_lessons} УРОКОВ НА ВСЕХ — КЛЁВ ПЯТЁРОК РЕКОРДНЫЙ!")
-    news.extend([
-        "🫧 СРОЧНО: НАЛИМ ПРОГЛОТИЛ ЗВОНОК — ПЕРЕМЕНА ПРОДЛЕНА НА ПОЛСЕКУНДЫ",
-        "🐠 КОСЯК СУДАКОВ ЗАНЯЛ СТОЛОВУЮ И ТРЕБУЕТ КОМПОТ ИЗ ВОДОРОСЛЕЙ",
-        "🐡 ЛЕЩ НАУЧИЛСЯ РЕШАТЬ УРАВНЕНИЯ ХВОСТОМ И ПОЛУЧИЛ 5+",
-        "🐟 НАЛИМ ПРЕДУПРЕЖДАЕТ: КТО НЕ ВЫУЧИТ ДЗ, ТОТ ПЛЫВЁТ ПРОТИВ ТЕЧЕНИЯ",
-    ])
+        news.append(f"🎣 {wd}: В ШКОЛЕ {total_lessons} УРОКОВ НА ВСЕХ — КЛЁВ ПЯТЁРОК РЕКОРДНЫЙ!")
+    seed_int = int(hashlib.sha256((latest_iso + str(total_lessons)).encode("utf-8")).hexdigest()[:8], 16)
+    actors = ("НАЛИМ", "СУДАК", "ЛЕЩ", "ДЕДУШКА-НАЛИМ", "СОВЕТ ПРУДА", "ПРОФЕССОР НАЛИМ")
+    verbs = ("ПОДПИСАЛ УКАЗ ПРО", "ТАЙНО ИЗОБРЁЛ", "СДАЛ НА 5+", "ОДОБРИЛ ПЛАВНИКОМ", "ОБМЕНЯЛ НА СУХАРИКИ", "ПРОВЕРИЛ ЧЕРЕЗ ЖАБРЫ")
+    objs = ("ВЕЧНУЮ ПЕРЕМЕНУ", "WI-FI ИЗ ВОДОРОСЛЕЙ", "ПОРТАЛ В СТОЛОВУЮ", "КОНТРОЛЬНУЮ ПО БУЛЬКАНЬЮ", "ТУРБО-ЗВОНОК", "НАЛОГ В ВИДЕ БУТЕРБРОДОВ")
+    twists = ("КЛЁВ ВЫРОС НА 200%", "СУДАКИ В ЛЁГКОМ ШОКЕ", "ЛЕЩИ АПЛОДИРУЮТ ПЛАВНИКАМИ", "ДАЖЕ ЗВОНОК РАСТЕРЯЛСЯ", "ОДОБРЕНО БЕЗ ВОПРОСОВ", "КОРЯГА В ВОСТОРГЕ")
+    for k in range(4):
+        s = seed_int + k * 7919
+        a = actors[s % len(actors)]
+        v = verbs[(s // 7) % len(verbs)]
+        o = objs[(s // 43) % len(objs)]
+        tw = twists[(s // 257) % len(twists)]
+        em = ("🐟", "🐠", "🐡", "🫧")[k % 4]
+        news.append(f"{em} СРОЧНО: {a} {v} {o} — {tw}!")
     return news
 
 

@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  models: read
 concurrency:
   group: schedule-pages
   cancel-in-progress: false
