@@ -6,7 +6,7 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1797318361,
+  "updated": 1797330633,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
     {
@@ -44,7 +44,64 @@ self.SCHEDULE_SNAPSHOT = {
       ],
       "first": 0,
       "changed": 0
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": "Среда",
+      "lessons": [
+        {
+          "n": 1,
+          "time": "8:00-8:40",
+          "subject": "англ",
+          "room": "319/113",
+          "raw": "англ319/113"
+        },
+        {
+          "n": 2,
+          "time": "8:50-9:30",
+          "subject": "музык",
+          "room": "106",
+          "raw": "музык 106"
+        },
+        {
+          "n": 3,
+          "time": "9:45-10:25",
+          "subject": "музык",
+          "room": "106",
+          "raw": "музык 106"
+        },
+        {
+          "n": 4,
+          "time": "10:40-11:20",
+          "subject": "история",
+          "room": "326",
+          "raw": "история 326"
+        },
+        {
+          "n": 5,
+          "time": "11:35-12:15",
+          "subject": "химия",
+          "room": "205",
+          "raw": "химия 205"
+        },
+        {
+          "n": 6,
+          "time": "12:25-13:05",
+          "subject": "химия (профиль)",
+          "room": "205",
+          "raw": "химия (профиль) 205"
+        },
+        {
+          "n": 7,
+          "time": "13:15-13:55",
+          "subject": "химия (профиль)",
+          "room": "205",
+          "raw": "химия (профиль) 205"
+        }
+      ],
+      "first": 0,
+      "changed": 0
     }
   ],
-  "saved_at": 1797318361
+  "saved_at": 1797330633
 };
