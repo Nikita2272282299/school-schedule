@@ -6,45 +6,9 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1797389773,
+  "updated": 1797430254,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
-    {
-      "date": "2026-12-15",
-      "weekday": "Вторник",
-      "lessons": [
-        {
-          "n": 1,
-          "time": "8:00-8:40",
-          "subject": "ОБЗР",
-          "room": "302",
-          "raw": "ОБЗР 302"
-        },
-        {
-          "n": 2,
-          "time": "8:50-9:30",
-          "subject": "физика",
-          "room": "310",
-          "raw": "физика 310"
-        },
-        {
-          "n": 3,
-          "time": "9:45-10:25",
-          "subject": "физкульт",
-          "room": "",
-          "raw": "физкульт"
-        },
-        {
-          "n": 4,
-          "time": "10:40-11:20",
-          "subject": "географ",
-          "room": "323",
-          "raw": "географ323"
-        }
-      ],
-      "first": 0,
-      "changed": 0
-    },
     {
       "date": "2026-12-16",
       "weekday": "Среда",
@@ -101,7 +65,43 @@ self.SCHEDULE_SNAPSHOT = {
       ],
       "first": 0,
       "changed": 0
+    },
+    {
+      "date": "2026-12-17",
+      "weekday": "Четверг",
+      "lessons": [
+        {
+          "n": 1,
+          "time": "8:00-8:40",
+          "subject": "",
+          "room": "",
+          "raw": ""
+        },
+        {
+          "n": 2,
+          "time": "8:50-9:30",
+          "subject": "9.00 - экзамен",
+          "room": "",
+          "raw": "9.00 - экзамен"
+        },
+        {
+          "n": 3,
+          "time": "9:45-10:25",
+          "subject": "по русск. языку",
+          "room": "",
+          "raw": "по русск. языку"
+        },
+        {
+          "n": 4,
+          "time": "10:40-11:20",
+          "subject": "каб.",
+          "room": "409",
+          "raw": "каб. 409"
+        }
+      ],
+      "first": 0,
+      "changed": 0
     }
   ],
-  "saved_at": 1797389773
+  "saved_at": 1797430254
 };
