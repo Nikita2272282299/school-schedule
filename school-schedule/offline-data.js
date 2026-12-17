@@ -6,7 +6,7 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1797521847,
+  "updated": 1797537571,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
     {
@@ -52,9 +52,9 @@ self.SCHEDULE_SNAPSHOT = {
         {
           "n": 3,
           "time": "9:45-10:25",
-          "subject": "геометр",
+          "subject": "русский",
           "room": "410",
-          "raw": "геометр 410"
+          "raw": "русский 410"
         },
         {
           "n": 4,
@@ -89,5 +89,5 @@ self.SCHEDULE_SNAPSHOT = {
       "changed": 0
     }
   ],
-  "saved_at": 1797521847
+  "saved_at": 1797537571
 };
