@@ -29,6 +29,10 @@ import app
 GITHUB_MODELS_URL = "https://models.github.ai/inference/chat/completions"
 DEFAULT_MODEL = "openai/gpt-4o-mini"
 FALLBACK_MODELS = ("openai/gpt-4.1-mini", "openai/gpt-4o-mini")
+WORKERS_AI_NEWS_URLS = (
+    "https://school-sched-push.netlify.app/api/ai/pond-news",
+    "https://school-schedule-vip.nikitapazdnikov29-d7e.workers.dev/api/ai/pond-news",
+)
 
 # Фразы, которые в таблице пишут в ячейке урока, но это объявление/заметка, а не урок.
 NOTE_PATTERNS = (
@@ -93,7 +97,7 @@ def normalize_lesson_raw(text):
 def is_note_cell(text):
     """Определяет, является ли ячейка текстовой заметкой/объявлением, а не уроком."""
     s = re.sub(r"\s+", " ", (text or "")).strip()
-    if not s:
+    if not s or app.EXAM_START_RE.search(s):
         return False
     return any(p.search(s) for p in NOTE_PATTERNS)
 
@@ -176,63 +180,128 @@ def compact_rows_for_prompt(rows, today):
     return "\n".join(lines)
 
 
-def call_ai(rows, today):
-    """Вызывает Groq, GitHub Models или кастомный OpenAI-совместимый API. Возвращает (data, source) или (None, reason)."""
+def _build_facts_for_pond_ai(days):
+    if not days:
+        return ""
+    latest_iso = sorted(days.keys())[-1]
+    day = days[latest_iso]
+    classes = day.get("classes") or {}
+    lines = [f"День: {day.get('weekday') or latest_iso} ({latest_iso})"]
+    exams, stats, lates = [], [], []
+    for cls, entry in classes.items():
+        ls = [l for l in (entry.get("lessons") or []) if (l.get("raw") or "").strip()]
+        if not ls:
+            continue
+        stats.append((len(ls), cls, ls))
+        for l in ls:
+            raw = str(l.get("raw") or "").strip()
+            if app.EXAM_START_RE.search(raw):
+                tm = str(l.get("time") or "").strip()
+                exams.append(f"{cls}: {raw}" + (f" ({tm})" if tm else ""))
+        fn = re.match(r"\d+", str(ls[0].get("n") or ""))
+        ft = str(ls[0].get("time") or "").split("-")[0].strip()
+        if fn and int(fn.group(0)) >= 2 and ft:
+            lates.append(f"{cls} приходит к {ft}")
+    if exams:
+        lines.append("ЭКЗАМЕНЫ СЕГОДНЯ: " + "; ".join(exams[:8]))
+    if stats:
+        stats.sort(key=lambda x: (x[0], x[1]))
+        lines.append(f"Меньше всего уроков: {stats[0][1]} ({stats[0][0]}). Больше всего: {stats[-1][1]} ({stats[-1][0]}).")
+    if lates:
+        lines.append("Спят дольше всех: " + ", ".join(lates[:4]))
+    return "\n".join(lines)[:1500]
+
+
+def call_workers_ai_pond_news(days, today):
+    """Запрашивает свежие AI-заголовки ПРУД ТВ через наш Cloudflare Workers AI (Llama 3.3 70B)."""
+    if not days or os.getenv("AI_DISABLED", "").strip() in ("1", "true", "yes"):
+        return None, "disabled"
+    latest_iso = sorted(days.keys())[-1]
+    day = days[latest_iso]
+    payload = {
+        "date": latest_iso,
+        "weekday": day.get("weekday") or "",
+        "cls": "8Г",
+        "facts": _build_facts_for_pond_ai(days),
+        "fresh": True,
+    }
+    raw_body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    headers = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "school-schedule-ai/2.2"}
+    last_err = "workers_ai_unreachable"
+    for url in WORKERS_AI_NEWS_URLS:
+        req = urllib.request.Request(url, data=raw_body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=22) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            news = data.get("news") if isinstance(data, dict) else None
+            if data.get("ok") and isinstance(news, list) and len(news) >= 4:
+                return news, f"workers-ai:{data.get('model') or 'llama-3.3-70b'}"
+        except Exception as e:
+            last_err = f"workers_ai:{type(e).__name__}"
+    return None, last_err
+
+
+def call_ai(rows, today, rules_days=None):
+    """Вызывает Groq, GitHub Models или кастомный OpenAI-совместимый API, с резервом Cloudflare Workers AI."""
     if os.getenv("AI_DISABLED", "").strip() in ("1", "true", "yes"):
         return None, "disabled"
 
     url, token, model = _resolve_ai_endpoint()
-    if not url or not token:
-        return None, "no_token"
+    last_err = "no_token"
+    if url and token:
+        prompt_text = compact_rows_for_prompt(rows, today)
+        models_to_try = [model]
+        if url == GITHUB_MODELS_URL and not os.getenv("AI_MODEL", "").strip():
+            for fm in FALLBACK_MODELS:
+                if fm not in models_to_try:
+                    models_to_try.append(fm)
 
-    prompt_text = compact_rows_for_prompt(rows, today)
-    models_to_try = [model]
-    if url == GITHUB_MODELS_URL and not os.getenv("AI_MODEL", "").strip():
-        for fm in FALLBACK_MODELS:
-            if fm not in models_to_try:
-                models_to_try.append(fm)
-
-    headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/vnd.github+json" if url == GITHUB_MODELS_URL else "application/json",
-        "User-Agent": "school-schedule-ai/2.1",
-    }
-    if url == GITHUB_MODELS_URL:
-        headers["X-GitHub-Api-Version"] = "2022-11-28"
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-
-    timeout = int(os.getenv("AI_TIMEOUT", "45"))
-    last_err = "unknown"
-    for mdl in models_to_try:
-        payload = {
-            "model": mdl,
-            "temperature": 0,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": prompt_text},
-            ],
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/vnd.github+json" if url == GITHUB_MODELS_URL else "application/json",
+            "User-Agent": "school-schedule-ai/2.1",
         }
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            content = body["choices"][0]["message"]["content"]
-            m = re.search(r"\{[\s\S]*\}", content)
-            if not m:
-                last_err = "invalid_json"
+        if url == GITHUB_MODELS_URL:
+            headers["X-GitHub-Api-Version"] = "2022-11-28"
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+
+        timeout = int(os.getenv("AI_TIMEOUT", "45"))
+        for mdl in models_to_try:
+            payload = {
+                "model": mdl,
+                "temperature": 0,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": prompt_text},
+                ],
+            }
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                content = body["choices"][0]["message"]["content"]
+                m = re.search(r"\{[\s\S]*\}", content)
+                if not m:
+                    last_err = "invalid_json"
+                    continue
+                parsed = json.loads(m.group(0))
+                return parsed, f"ai:{mdl}"
+            except (urllib.error.URLError, urllib.error.HTTPError, KeyError, IndexError, ValueError, TimeoutError) as e:
+                last_err = f"error:{type(e).__name__}:{e}"
                 continue
-            parsed = json.loads(m.group(0))
-            return parsed, f"ai:{mdl}"
-        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, IndexError, ValueError, TimeoutError) as e:
-            last_err = f"error:{type(e).__name__}:{e}"
-            continue
+
+    # Резерв: реальная нейросеть Cloudflare Workers AI для ПРУД ТВ + чистый детерминированный разбор уроков.
+    if rules_days:
+        w_news, w_src = call_workers_ai_pond_news(rules_days, today)
+        if w_news:
+            return {"days": rules_days, "pond_news": w_news}, w_src
     return None, last_err
 
 
@@ -301,6 +370,7 @@ def merge_and_validate(ai_data, rules_days):
                 clean_lessons.pop()
             while clean_lessons and not clean_lessons[0]["raw"]:
                 clean_lessons.pop(0)
+            clean_lessons = app.merge_exam_lessons(clean_lessons)
 
             if clean_lessons or notes:
                 day_classes[cls] = {"notes": notes, "lessons": clean_lessons}
@@ -412,13 +482,15 @@ def build_rules_pond_news(days):
 
 
 def extract_pond_news(ai_data, days):
-    """Собирает новости пруда от ИИ и дополняет динамическими новостями по реальному расписанию."""
+    """Собирает новости пруда от ИИ; шаблоны использует только если ИИ не вернул достаточно заголовков."""
     out = []
     if isinstance(ai_data, dict) and isinstance(ai_data.get("pond_news"), list):
         for item in ai_data["pond_news"]:
-            s = re.sub(r"\s+", " ", str(item or "")).strip()
-            if 10 <= len(s) <= 160 and s not in out:
+            s = re.sub(r"\s+", " ", str(item or "")).strip(" ,;")
+            if 10 <= len(s) <= 170 and s not in out:
                 out.append(s)
+    if len(out) >= 5:
+        return out[:14]
     for item in build_rules_pond_news(days):
         if item not in out:
             out.append(item)
@@ -441,7 +513,7 @@ def compile_schedule(rows, out_path, today=None, force=False):
             pass
 
     rules_days = build_rules_schedule(rows, today)
-    ai_raw, ai_source = call_ai(rows, today)
+    ai_raw, ai_source = call_ai(rows, today, rules_days=rules_days)
 
     if ai_raw is not None:
         days, ok = merge_and_validate(ai_raw, rules_days)

@@ -261,6 +261,9 @@ ol{list-style:none;margin:0;padding:0}
 .ls.done{opacity:.45}
 .ls.done .ic{filter:saturate(.4)}
 .ls.done .ic::after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:#22C55E;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.ls.exam .card{background:linear-gradient(135deg,var(--c2),var(--card) 78%);box-shadow:inset 0 0 0 1px var(--c3),var(--shadow)}
+.badge.exam-b{background:var(--c2);color:var(--c);border:1px solid var(--c3)}
+.mega .badge.exam-b{background:rgba(251,146,60,.25);color:#FED7AA;border:1px solid rgba(251,146,60,.55)}
 .ls.win .card{background:transparent;border:1.5px dashed var(--line);box-shadow:none;}
 .ls.win .ic{background:var(--pill);box-shadow:none}
 .ls.win .sj{color:var(--muted)}
@@ -666,7 +669,7 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 
   <div class="weekwrap glass"><span class="wk-ind" id="wkInd"></span><nav class="week" id="week" aria-label="Дни недели"></nav></div>
 
-  <div class="mega-ticker" id="megaTicker" title="Лента новостей пруда — нажми для свежей порции"><span class="mega-tv-badge"><i></i>ПРУД ТВ</span><div class="mega-ticker-view"><div class="mega-ticker-track" id="megaTickerTrack"></div></div></div>
+  <div class="mega-ticker" id="megaTicker" title="ПРУД ТВ (нейросеть) — нажми для свежего выпуска"><span class="mega-tv-badge" id="megaTvBadge"><i></i>ПРУД ТВ</span><div class="mega-ticker-view"><div class="mega-ticker-track" id="megaTickerTrack"></div></div></div>
 
   <main id="dayView">
     <section class="hero" id="hero" aria-live="polite"><span class="hbg"></span><span class="hdeco" id="hdeco"></span><span class="snowcap"></span><span class="shine"></span><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span><div id="heroIn"></div></section>
@@ -758,6 +761,7 @@ html.noanim .mega-ticker-track,html.noanim .mega .hero,html.noanim .mega-tv-badg
 
 <div class="toast glass" id="toast"></div>
 
+<script src="config.js"></script>
 <script>/*BOOT:SNAPSHOT*/self.SCHEDULE_SNAPSHOT = {"class": "8Г", "ok": true, "error": "", "updated": 1797474818, "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit", "days": [{"date": "2026-12-16", "weekday": "Среда", "lessons": [{"n": 1, "time": "8:00-8:40", "subject": "англ", "room": "319/113", "raw": "англ319/113"}, {"n": 2, "time": "8:50-9:30", "subject": "музык", "room": "106", "raw": "музык 106"}, {"n": 3, "time": "9:45-10:25", "subject": "музык", "room": "106", "raw": "музык 106"}, {"n": 4, "time": "10:40-11:20", "subject": "история", "room": "326", "raw": "история 326"}, {"n": 5, "time": "11:35-12:15", "subject": "химия", "room": "205", "raw": "химия 205"}, {"n": 6, "time": "12:25-13:05", "subject": "химия (профиль)", "room": "205", "raw": "химия (профиль) 205"}, {"n": 7, "time": "13:15-13:55", "subject": "химия (профиль)", "room": "205", "raw": "химия (профиль) 205"}], "first": 0, "changed": 0}, {"date": "2026-12-17", "weekday": "Четверг", "lessons": [{"n": 1, "time": "8:00-8:40", "subject": "", "room": "", "raw": ""}, {"n": 2, "time": "8:50-9:30", "subject": "9.00 - экзамен", "room": "", "raw": "9.00 - экзамен"}, {"n": 3, "time": "9:45-10:25", "subject": "по русск. языку", "room": "", "raw": "по русск. языку"}, {"n": 4, "time": "10:40-11:20", "subject": "каб.", "room": "409", "raw": "каб. 409"}], "first": 0, "changed": 0}], "saved_at": 1797474818};/*BOOT:SNAPSHOT:END*/</script>
 <script>
 (function(){
@@ -778,7 +782,7 @@ const WEEKDAYS=['Воскресенье','Понедельник','Вторни�
 const WD_SHORT=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
 const PAL_D=['#8B9CFF','#FFC857','#4ADE80','#C084FC','#FB923C','#F472B6','#22D3EE','#F87171'];
 const PAL_L=['#4F63E0','#B7791F','#15803D','#9333EA','#EA580C','#DB2777','#0E7490','#DC2626'];
-const SUBJECTS=[['ров','Разговоры о важном',0,'💬'],['разг','Разговоры о важном',0,'💬'],['русс','Русский язык',7,'📝'],['лит','Литература',5,'📚'],['алгор','Алгоритмика',6,'🧩'],['алг','Алгебра',0,'➗'],['геом','Геометрия',6,'📐'],['матем','Математика',0,'🔢'],['англ','Английский',3,'🇬🇧'],['ист','История',4,'🏛️'],['общ','Обществознание',4,'⚖️'],['физк','Физкультура',2,'⚽'],['физ-р','Физкультура',2,'⚽'],['физ','Физика',6,'⚛️'],['хим','Химия',1,'🧪'],['биол','Биология',2,'🧬'],['геог','География',2,'🌍'],['инф','Информатика',6,'💻'],['труд','Труд',4,'🛠️'],['муз','Музыка',5,'🎵'],['изо','ИЗО',5,'🎨'],['обзр','ОБЗР',7,'🛡️'],['обж','ОБЖ',7,'🛡️'],['вис','Вероятность и статистика',3,'🎲'],['проект','Проект',1,'🚀'],['эврик','Эврика',1,'💡'],['ш.нью','Школа Ньютона',6,'🍎'],['в/д','Внеурочка',1,'✨'],['тренинг','Тренинг',3,'🎯'],['экскурс','Экскурсия',2,'🚌'],['классн','Классный час',0,'🗣️'],['концерт','Концерт',5,'🎭'],['линейк','Линейка',4,'🚩'],['олимпиад','Олимпиада',1,'🏆'],['соревнов','Соревнования',2,'🏅']];
+const SUBJECTS=[['экзам','Экзамен',4,'🎓'],['огэ','ОГЭ',4,'🎓'],['егэ','ЕГЭ',4,'🎓'],['впр','ВПР',4,'📝'],['собесед','Собеседование',4,'🎙️'],['диагност','Диагностика',4,'📝'],['пробн','Пробный экзамен',4,'🎓'],['зач','Зачёт',4,'🎓'],['ров','Разговоры о важном',0,'💬'],['разг','Разговоры о важном',0,'💬'],['русс','Русский язык',7,'📝'],['лит','Литература',5,'📚'],['алгор','Алгоритмика',6,'🧩'],['алг','Алгебра',0,'➗'],['геом','Геометрия',6,'📐'],['матем','Математика',0,'🔢'],['англ','Английский',3,'🇬🇧'],['ист','История',4,'🏛️'],['общ','Обществознание',4,'⚖️'],['физк','Физкультура',2,'⚽'],['физ-р','Физкультура',2,'⚽'],['физ','Физика',6,'⚛️'],['хим','Химия',1,'🧪'],['биол','Биология',2,'🧬'],['геог','География',2,'🌍'],['инф','Информатика',6,'💻'],['труд','Труд',4,'🛠️'],['муз','Музыка',5,'🎵'],['изо','ИЗО',5,'🎨'],['обзр','ОБЗР',7,'🛡️'],['обж','ОБЖ',7,'🛡️'],['вис','Вероятность и статистика',3,'🎲'],['проект','Проект',1,'🚀'],['эврик','Эврика',1,'💡'],['ш.нью','Школа Ньютона',6,'🍎'],['в/д','Внеурочка',1,'✨'],['тренинг','Тренинг',3,'🎯'],['экскурс','Экскурсия',2,'🚌'],['классн','Классный час',0,'🗣️'],['концерт','Концерт',5,'🎭'],['линейк','Линейка',4,'🚩'],['олимпиад','Олимпиада',1,'🏆'],['соревнов','Соревнования',2,'🏅']];
 
 const params=new URLSearchParams(location.search);
 const FAKE_NOW=params.get('now');
@@ -804,10 +808,84 @@ function parseTime(s){const m=(s||'').match(/(\d{1,2})[.:](\d{2})\s*[-–—]\s*
 const fmt=m=>Math.floor(m/60)+':'+pad(Math.round(m%60));
 function lookup(word){const w=word.toLowerCase();for(const[k,v,c,e]of SUBJECTS)if(w.startsWith(k))return{name:v,ci:c,icon:e};let h=0;for(const ch of w)h=(h*31+ch.charCodeAt(0))>>>0;return{name:word.charAt(0).toUpperCase()+word.slice(1),ci:h%8,icon:'📘'};}
 
+const EXAM_START_RE=/(?:экзамен|огэ|егэ|впр|собеседован|олимпиад|диагностик|зач[её]т|пробн\w*\s+(?:экзамен|огэ|егэ)|итогов\w*\s+(?:собеседован|сочинен|аттестац)|защит\w*\s+проект)/i;
+const ROOM_ONLY_RE=/^(?:в\s+)?(?:каб(?:инет[еа]?)?\.?|ауд(?:итори[яи])?\.?)\s*(\d{2,4}[а-яa-z]?(?:\s*[/,]\s*\d{2,4}[а-яa-z]?)*)\.?$/i;
+const EXAM_CONT_RE=/^(?:по|на|в|с|до|к|для|и|или|каб\.?|ауд\.?|кабинет|аудитор|актов|спортзал|библиотек|\d{1,2}[:.]\d{2})(?=$|\s|\.)/i;
+const EXAM_BARE_RE=/^(?:(?:\d{1,2}[:.]\d{2}\s*[-–—]?\s*)|(?:с\s+\d{1,2}[:.]\d{2}\s*))?(?:экзамен|огэ|егэ|впр|пробн\w*\s+экзамен|зач[её]т|олимпиада|собеседование)\.?$/i;
+function expandExamText(s){
+  return (' '+s+' ')
+    .replace(/(\sпо\s+)русск(?:\.|ому)?(?:\s+(?:язык[уе]?|яз\.?))?(?=[\s,.)])/gi,'$1русскому языку')
+    .replace(/(\sпо\s+)матем(?:ат)?\.?(?=[\s,.)])/gi,'$1математике')
+    .replace(/(\sпо\s+)англ(?:\.|ийскому)?(?:\s+яз\.?)?(?=[\s,.)])/gi,'$1английскому языку')
+    .replace(/(\sпо\s+)общ(?:еств)?\.?(?=[\s,.)])/gi,'$1обществознанию')
+    .replace(/(\sпо\s+)инф(?:орм)?\.?(?=[\s,.)])/gi,'$1информатике')
+    .replace(/(\sпо\s+)истор\.?(?=[\s,.)])/gi,'$1истории')
+    .replace(/(\sпо\s+)геогр(?:аф)?\.?(?=[\s,.)])/gi,'$1географии')
+    .replace(/(\sпо\s+)биол(?:ог)?\.?(?=[\s,.)])/gi,'$1биологии')
+    .replace(/(\sпо\s+)литер(?:ат)?\.?(?=[\s,.)])/gi,'$1литературе')
+    .replace(/(\sпо\s+)физ\.?(?=[\s,.)])/gi,'$1физике')
+    .replace(/(\sпо\s+)хим\.?(?=[\s,.)])/gi,'$1химии')
+    .replace(/(\sпо\s+)алгебр?\.?(?=[\s,.)])/gi,'$1алгебре')
+    .replace(/(\sпо\s+)геом(?:етр)?\.?(?=[\s,.)])/gi,'$1геометрии')
+    .trim();
+}
+function parseExamInfo(s){
+  if(!EXAM_START_RE.test(s))return null;
+  let explicitStart=null,explicitEnd=null;
+  let txt=s;
+  const rngM=txt.match(/(?:с\s+)?(\d{1,2})[:.](\d{2})\s*(?:[-–—]|до)\s*(\d{1,2})[:.](\d{2})/i);
+  if(rngM){
+    explicitStart=+rngM[1]*60+ +rngM[2];
+    explicitEnd=+rngM[3]*60+ +rngM[4];
+    txt=txt.replace(rngM[0],' ');
+  }else{
+    const stM=txt.match(/(?:^|\s)(?:с\s+|в\s+)?(\d{1,2})[:.](\d{2})\s*[-–—:]?\s*/i);
+    if(stM){
+      const hh=+stM[1],mm=+stM[2];
+      if(hh>=7&&hh<=21&&mm<60){
+        explicitStart=hh*60+mm;
+        txt=txt.replace(stM[0],' ');
+      }
+    }
+    const enM=txt.match(/(?:^|\s)до\s+(\d{1,2})[:.](\d{2})(?=$|\s|[,.)])/i);
+    if(enM){
+      const hh=+enM[1],mm=+enM[2];
+      if(hh>=7&&hh<=22&&mm<60){
+        explicitEnd=hh*60+mm;
+        txt=txt.replace(enM[0],' ');
+      }
+    }
+  }
+  const rooms=[];
+  const addRooms=rStr=>{
+    for(const p of String(rStr||'').split(/\s*[,/]\s*/)){
+      const v=p.trim();
+      if(v&&rooms.indexOf(v)===-1)rooms.push(v);
+    }
+  };
+  txt=txt.replace(/(?:^|\s)(?:в\s+)?(?:каб(?:инет[еа]?)?\.?|ауд(?:итори[яи])?\.?)\s*(\d{2,4}[а-яa-z]?(?:\s*[/,]\s*\d{2,4}[а-яa-z]?)*)\.?(?=$|\s|[,.)])/gi,(_,r)=>{addRooms(r);return ' ';});
+  txt=txt.replace(/(?:^|\s)в\s+(\d{2,4}[а-яa-z]?)\s*(?:каб(?:инет[еа]?)?\.?|ауд\.?)(?=$|\s|[,.)])/gi,(_,r)=>{addRooms(r);return ' ';});
+  if(!rooms.length){
+    const tailM=txt.match(/^(.*?)\s+(\d{3,4}[а-яa-z]?(?:\s*[/,]\s*\d{3,4}[а-яa-z]?)*)$/);
+    if(tailM&&tailM[1].trim().length>=4){addRooms(tailM[2]);txt=tailM[1];}
+  }
+  txt=expandExamText(txt).replace(/^[\s\-–—:,;]+|[\s\-–—:,;]+$/g,'').replace(/\s+/g,' ').trim();
+  if(!txt)txt='Экзамен';
+  txt=txt.charAt(0).toUpperCase()+txt.slice(1);
+  const low=txt.toLowerCase();
+  const icon=low.includes('олимпиад')?'🏆':(low.includes('собесед')?'🎙️':((low.includes('впр')||low.includes('диагност'))?'📝':'🎓'));
+  const ci=low.includes('олимпиад')?1:4;
+  return{title:txt,rooms,groups:null,note:'',ci,icon,exam:true,explicitStart,explicitEnd,raw:s};
+}
+
 function parseCell(raw){
   let s=(raw||'').replace(/\s+/g,' ').trim();
   if(!s||/^[-–—\s]+$/.test(s))return null;
   s=s.replace(/(?:^|\s)((?:[А-ЯЁа-яё]\s+){3,}[А-ЯЁа-яё])(?=\s|$)/g,(m,g)=>m.slice(0,m.length-g.length)+g.replace(/\s+/g,'').toLowerCase().replace(/^./,c=>c.toUpperCase()));
+  const exInfo=parseExamInfo(s);
+  if(exInfo)return exInfo;
+  const rmOnly=s.match(ROOM_ONLY_RE);
+  if(rmOnly)return{title:'Кабинет '+rmOnly[1],rooms:rmOnly[1].split(/\s*[,/]\s*/),groups:null,note:'',ci:4,icon:'🚪',roomOnly:true,raw:s};
   // Extract room annotations before splitting subgroups: англ319/308(1).
   const complex=s.match(/^(.*?)\s*(?:каб\.?\s*)?(\d{2,4}[а-яa-z]?(?:\(\d+\))?(?:\s*[/,]\s*\d{2,4}[а-яa-z]?(?:\(\d+\))?)*)$/i);
   const bracket=s.match(/^(.*?)\s*\((\d{2,4}[\dа-яa-z(),/\s]*)\)$/i);
@@ -835,6 +913,44 @@ function parseCell(raw){
   return{title:subs.join(' / ')||s,rooms,groups,note:notes.join(' '),ci:first.ci||0,icon:first.icon||'📘',raw:s};
 }
 
+function mergeMultiRowEvents(ls){
+  if(!Array.isArray(ls)||!ls.length)return ls||[];
+  const out=[];
+  for(let i=0;i<ls.length;i++){
+    const cur=ls[i];
+    if(!cur||!cur.info||!cur.info.exam){out.push(cur);continue;}
+    const parts=[cur.info.raw];
+    let last=cur,j=i+1,hasSubj=!EXAM_BARE_RE.test(cur.info.raw);
+    while(j<ls.length){
+      const nxt=ls[j];
+      if(!nxt||!nxt.info||nxt.info.exam)break;
+      const nr=(nxt.info.raw||'').trim();
+      const isRoom=ROOM_ONLY_RE.test(nr);
+      const isCont=EXAM_CONT_RE.test(nr);
+      const isBareSubj=!hasSubj&&!(nxt.info.rooms&&nxt.info.rooms.length)&&nr.length<=36;
+      if(!isRoom&&!isCont&&!isBareSubj)break;
+      parts.push(nr);
+      if(!isRoom)hasSubj=true;
+      last=nxt;
+      j++;
+    }
+    const mergedRaw=parts.join(' ');
+    const info=parseExamInfo(mergedRaw)||cur.info;
+    let time=cur.time?{start:cur.time.start,end:(last.time?last.time.end:cur.time.end)}:null;
+    if(info.explicitStart!=null||info.explicitEnd!=null){
+      const st=info.explicitStart!=null?info.explicitStart:(time?time.start:540);
+      let en=info.explicitEnd!=null?info.explicitEnd:(time?time.end:(st+40));
+      if(en<=st)en=last.time&&last.time.end>st?last.time.end:(st+40);
+      time={start:st,end:en};
+    }
+    const n1=String(cur.num||'').trim(),n2=String(last.num||'').trim();
+    const num=(n1&&n2&&n1!==n2&&n1.indexOf('–')<0&&n1.indexOf('-')<0)?(n1+'–'+n2):(n1||n2);
+    out.push({num,time,info});
+    i=j-1;
+  }
+  return out;
+}
+
 const MON_RE=/(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)/;
 const DOT_RE=/^(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?$/;
 const TIME_RE=/(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/;
@@ -849,7 +965,7 @@ function dayHeader(r){if(!r||r.slice(0,4).some(c=>TIME_RE.test(c||'')))return nu
     for(let i=0;i<7;i++){const n=WD_LC[i];if(low===n||low.startsWith(n+','))fw=i;}}
   return fd||(fw>=0?closestWeekday(fw):null);}
 const NOTE_CELL_RES=[/^\s*с\s+\d{1,2}[:.]\d{2}\b/i,/^\s*к\s+\d{1,2}[:.]\d{2}\b/i,/^\s*(приходить|приходим|сбор|линейка|медосмотр|экскурси|собрание|родительск)/i,/\bв\s+\d{2,3}\s*каб(?:инет[еа]?)?\.?\s*$/i];
-function isNoteText(s){const t=(s||'').replace(/\s+/g,' ').trim();return !!t&&NOTE_CELL_RES.some(r=>r.test(t));}
+function isNoteText(s){const t=(s||'').replace(/\s+/g,' ').trim();if(!t||EXAM_START_RE.test(t))return false;return NOTE_CELL_RES.some(r=>r.test(t));}
 function normNote(s){const t=(s||'').replace(/\s+/g,' ').trim().replace(/\b(\d{1,2})\.(\d{2})\b/g,'$1:$2');return t?t.charAt(0).toUpperCase()+t.slice(1):'';}
 /* таблица может содержать несколько дней подряд (сегодня + завтра) — разбираем все */
 function parseSheetDays(rows){
@@ -876,7 +992,7 @@ function parseSheetDays(rows){
         ls.push({num:x.num,time:x.time,info:parseCell(raw)});}
       while(ls.length&&!ls[ls.length-1].info)ls.pop();
       while(ls.length&&!ls[0].info)ls.shift();
-      cur.classes[name]=mergeLessons(cur.classes[name]||[],ls);}
+      cur.classes[name]=mergeMultiRowEvents(mergeLessons(cur.classes[name]||[],ls));}
   }
   return out.filter(x=>Object.values(x.classes).some(ls=>ls.length)||Object.values(x.notes||{}).some(ns=>ns.length));
 }
@@ -926,7 +1042,7 @@ function putDay(k,cl,at,mode,notes){const old=DAYS[k];
 function addCsv(txt,at,mode){let ds;try{ds=parseSheetDays(Array.isArray(txt)?txt:(/^\s*</.test(txt)?parseSheetHTML(txt):parseCSV(txt)));}catch(e){return 0;}
   const by={},bn={};for(const x of ds){const k=x.d?iso(x.d):iso(now());const o=by[k]||(by[k]={});const no=bn[k]||(bn[k]={});for(const n in x.classes)o[n]=mergeLessons(o[n]||[],x.classes[n]);for(const n in (x.notes||{})){const a=no[n]||(no[n]=[]);for(const nt of x.notes[n])if(!a.includes(nt))a.push(nt);}}
   let n=0;for(const k in by){putDay(k,by[k],at,mode||'replace',bn[k]);n++;}if(n)saveDays();return n;}
-function jsonLessons(ls){const a=(ls||[]).map(l=>({num:String(l.n==null?'':l.n),time:parseTime(l.time||''),info:parseCell(l.raw||((l.subject||'')+' '+(l.room||'')))}));while(a.length&&!a[a.length-1].info)a.pop();while(a.length&&!a[0].info)a.shift();return a;}
+function jsonLessons(ls){const a=(ls||[]).map(l=>({num:String(l.n==null?'':l.n),time:parseTime(l.time||''),info:parseCell(l.raw||((l.subject||'')+' '+(l.room||'')))}));while(a.length&&!a[a.length-1].info)a.pop();while(a.length&&!a[0].info)a.shift();return mergeMultiRowEvents(a);}
 function addJson(j,mode){if(!j||!Array.isArray(j.days))return 0;const at=(+j.updated||+j.saved_at||0)*1000;const cls=norm(j['class']||DEFAULT_CLASS);let n=0;
   for(const d of j.days){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.date||''))continue;const ls=jsonLessons(d.lessons);if(!ls.length&&!(d.notes&&d.notes.length))continue;const o={};o[cls]=ls;const no={};if(d.notes&&d.notes.length)no[cls]=d.notes;putDay(d.date,o,at,mode,no);n++;}
   if(n)saveDays();return n;}
@@ -956,7 +1072,7 @@ function addAiJson(j,mode){if(!j||!j.days||typeof j.days!=='object')return 0;con
   if(n)saveDays();
   if(newsChanged&&typeof refreshMegaTicker==='function'&&CUR_THEME.id==='mega')refreshMegaTicker(true,true);
   return n;}
-function getDay(k){const o=k&&DAYS[k];if(!o)return null;if(!PARSED[k]){const c={};for(const n in o.c)c[n]=o.c[n].map(a=>({num:a[0],time:a[1]>=0?{start:a[1],end:a[2]}:null,info:parseCell(a[3])}));PARSED[k]={classes:c,notes:o.n||{}};}return PARSED[k];}
+function getDay(k){const o=k&&DAYS[k];if(!o)return null;if(!PARSED[k]){const c={};for(const n in o.c)c[n]=mergeMultiRowEvents(o.c[n].map(a=>({num:a[0],time:a[1]>=0?{start:a[1],end:a[2]}:null,info:parseCell(a[3])})));PARSED[k]={classes:c,notes:o.n||{}};}return PARSED[k];}
 const keysSorted=()=>Object.keys(DAYS).sort();
 const latestKey=()=>keysSorted().pop();
 function seedAll(){addCsv(SNAPSHOT,0,'seed');try{addJson(self.SCHEDULE_SNAPSHOT,'merge');}catch(e){}}
@@ -1069,7 +1185,8 @@ function render(){
   buildGarland();
   let sumTxt='';
   if(st.real.length){
-    sumTxt=lessonsWord(st.real.length)+(st.first?' · '+fmt(st.first.time.start)+'–'+fmt(st.last.time.end):'');
+    const onlyExam=st.real.length===1&&st.real[0].info&&st.real[0].info.exam;
+    sumTxt=(onlyExam?'Экзамен':lessonsWord(st.real.length))+(st.first?' · '+fmt(st.first.time.start)+'–'+fmt(st.last.time.end):'');
     if(st.live){
       const remN=st.real.filter(l=>l.time&&st.nm<l.time.end).length;
       if(remN>0&&remN<st.real.length)sumTxt+=' · осталось '+remN;
@@ -1091,7 +1208,7 @@ function renderWeek(d){
   const w=$('week');w.style.setProperty('--n',days.length);
   const todayK=iso(now());
   const html=days.map(x=>{const k=iso(x);const dd=getDay(k);let info='—';
-    if(dd){const n=(dd.classes[CLS]||[]).filter(l=>l.info).length;info=n?n+' ур.':'вых.';}
+    if(dd){const realD=(dd.classes[CLS]||[]).filter(l=>l.info);const n=realD.length;info=n===1&&realD[0].info.exam?'экз.':(n?n+' ур.':'вых.');}
     return '<button class="wd'+(dd?' has':'')+(k===SEL?' sel':'')+(k===todayK?' today':'')+'" data-k="'+k+'"'+(dd?'':' disabled')+'><small>'+WD_SHORT[x.getDay()]+'</small><b>'+x.getDate()+'</b><i>'+info+'</i></button>';}).join('');
   if(w.dataset.h!==html){w.innerHTML=html;w.dataset.h=html;}
   requestAnimationFrame(placeInd);
@@ -1188,12 +1305,15 @@ function renderHero(st){
   else if(diff<0){sig='past'+SEL+isLatest;html='<div class="h-grid"><div><span class="h-lab">'+(isLatest?(isM?'🎣 Ждём свежий улов':'⏳ Ждём новое расписание'):(isM?'🫧 Архив пруда':'🗂️ Архив'))+'</span><div class="h-big">'+(isLatest?(isM?'Налим ещё плывёт с расписанием':'Новое расписание ещё не выложили'):(isM?'Улов за '+d.getDate()+' '+MONTHS[d.getMonth()]:'Расписание за '+d.getDate()+' '+MONTHS[d.getMonth()]))+'</div><div class="h-sub">'+(isLatest?(isM?'Как только доплывёт — сразу выскочит из воды':'Как только его выложат, оно появится здесь само'):'Сохранённая версия дня · '+lessonsWord(real.length))+'</div></div>'+statRing(String(real.length),lesLbl(real.length),1)+'</div>';}
   else if(diff>0){const when=diff===1?'Завтра':WEEKDAYS[d.getDay()];const f=first||real[0];sig='fut'+SEL+CLS+S.emoji;
     html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 ':'🗓️ ')+when+' · '+lessonsWord(real.length)+'</span><div class="h-big">'+(first?'К '+fmt(first.time.start)+' — '+esc(first.info.title):esc(f.info.title))+'</div><div class="h-sub">'+(first?roomTxt(first):'')+'</div></div>'+statRing(String(real.length),lesLbl(real.length),.78)+'</div>'+(first?'<div class="h-chips"><span style="--k:0">🔔 '+fmt(first.time.start)+' – '+fmt(last.time.end)+'</span><span style="--k:1">'+(isM?'🐟 ':'🎒 ')+lessonsWord(real.length)+'</span>'+(ls.some(l=>!l.info)?'<span style="--k:2">'+(isM?'🫧 есть окно':'☕ есть окно')+'</span>':'')+'</div>':'');}
-  else if(cur>=0){const l=ls[cur];const left=Math.max(1,Math.ceil(l.time.end-nm));const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));const C=2*Math.PI*38;const off=(C*(1-p)).toFixed(1);const nx=ls.slice(cur+1).find(x=>x.info);sig='now'+SEL+CLS+cur+S.emoji;
-    html='<div class="h-grid"><div><span class="h-lab"><span class="dot"></span>'+(isM?'🎣 Клюёт · ':'Сейчас · ')+esc(l.num)+' урок</span><div class="h-big">'+(S.emoji?icHtml(l.info.icon)+' ':'')+esc(l.info.title)+'</div><div class="h-sub">'+roomTxt(l)+(roomTxt(l)?' · ':'')+'до '+fmt(l.time.end)+'</div></div><div class="ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg>'+ringDecoSvg()+'<div class="c"><b id="hLeft" data-to="'+left+'">'+left+'</b><small>'+(isM?'буль':'мин')+'</small></div></div></div>'+(nx?'<div class="h-next"><span class="e">'+em(nx)+'</span><div><span class="o">Дальше:</span> '+esc(nx.info.title)+(nx.info.rooms.length?' · '+(isM?'омут ':'каб. ')+esc(nx.info.rooms.join(' / ')):'')+'</div></div>':'<div class="h-next"><span class="e">'+(isM?'🐟':'🏁')+'</span><div>'+(isM?'Последний налим дня — скоро в пруд!':'Последний урок — ещё чуть-чуть!')+'</div></div>');
+  else if(cur>=0){const l=ls[cur];const left=Math.max(1,Math.ceil(l.time.end-nm));const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));const C=2*Math.PI*38;const off=(C*(1-p)).toFixed(1);const nx=ls.slice(cur+1).find(x=>x.info);const isEx=!!l.info.exam;sig='now'+SEL+CLS+cur+S.emoji+(isEx?'e':'');
+    const labMid=isEx?(isM?'🎣 Клюёт · Экзамен':'Сейчас · Экзамен'):((isM?'🎣 Клюёт · ':'Сейчас · ')+esc(l.num)+' урок');
+    const subMid=isEx?(roomTxt(l)+(roomTxt(l)?' · ':'')+'с '+fmt(l.time.start)+' до '+fmt(l.time.end)):(roomTxt(l)+(roomTxt(l)?' · ':'')+'до '+fmt(l.time.end));
+    html='<div class="h-grid"><div><span class="h-lab"><span class="dot"></span>'+labMid+'</span><div class="h-big">'+(S.emoji?icHtml(l.info.icon)+' ':'')+esc(l.info.title)+'</div><div class="h-sub">'+subMid+'</div></div><div class="ring" data-party><svg viewBox="0 0 86 86"><circle class="bg2" cx="43" cy="43" r="38"/><circle class="fg" id="hFg" cx="43" cy="43" r="38" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off+';--C:'+C.toFixed(1)+'"/></svg>'+ringDecoSvg()+'<div class="c"><b id="hLeft" data-to="'+left+'">'+left+'</b><small>'+(isM?'буль':'мин')+'</small></div></div></div>'+(nx?'<div class="h-next"><span class="e">'+em(nx)+'</span><div><span class="o">Дальше:</span> '+esc(nx.info.title)+(nx.info.rooms.length?' · '+(isM?'омут ':'каб. ')+esc(nx.info.rooms.join(' / ')):'')+'</div></div>':'<div class="h-next"><span class="e">'+(isEx?'🎓':(isM?'🐟':'🏁'))+'</span><div>'+(isEx?'Ни пуха ни пера! После экзамена можно отдыхать':(isM?'Последний налим дня — скоро в пруд!':'Последний урок — ещё чуть-чуть!'))+'</div></div>');
     upd=()=>{const fg=$('hFg');if(fg)fg.style.strokeDashoffset=off;const b=$('hLeft');if(b){b.textContent=left;b.dataset.to=left;}};}
-  else if(nxt>=0){const l=ls[nxt];const wait=Math.ceil(l.time.start-nm);const before=l===first;sig='wait'+SEL+CLS+nxt+S.emoji;
+  else if(nxt>=0){const l=ls[nxt];const wait=Math.ceil(l.time.start-nm);const before=l===first;const isEx=!!l.info.exam;sig='wait'+SEL+CLS+nxt+S.emoji+(isEx?'e':'');
     const waitRing=wait<=99?statRing(String(wait),isM?'клёв':'мин',Math.max(.1,1-wait/60)):statRing(String(real.length),lesLbl(real.length),.78);
-    html='<div class="h-grid"><div><span class="h-lab">'+(before?(isM?'🐟 Налимы собираются':'☀️ Скоро уроки'):(isM?'🫧 Перемена · поплыли!':'🔔 Перемена'))+'</span><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):'')+'</div></div>'+waitRing+'</div>';
+    const waitSub=isEx?('с '+fmt(l.time.start)+' до '+fmt(l.time.end)+(l.info.rooms.length?' · '+roomTxt(l):'')):(esc(l.num)+' урок в '+fmt(l.time.start)+(l.info.rooms.length?' · '+roomTxt(l):''));
+    html='<div class="h-grid"><div><span class="h-lab">'+(isEx?'🎓 Скоро экзамен':(before?(isM?'🐟 Налимы собираются':'☀️ Скоро уроки'):(isM?'🫧 Перемена · поплыли!':'🔔 Перемена')))+'</span><div class="h-big">'+esc(l.info.title)+' через <span id="hWait">'+dur(wait)+'</span></div><div class="h-sub">'+waitSub+'</div></div>'+waitRing+'</div>';
     upd=()=>{const w=$('hWait');if(w)w.textContent=dur(wait);};}
   else{sig='done'+SEL+CLS;html='<div class="h-grid"><div><span class="h-lab">'+(isM?'🐟 Свобода · на дно!':'🎉 Свобода')+'</span><div class="h-big">'+(isM?'Налимы отплыли домой!':'Уроки закончились!')+'</div><div class="h-sub">Последний звонок был в '+(last?fmt(last.time.end):'')+'. '+(isM?'Клёвого вечера! 🎣':'Хорошего вечера!')+'</div></div>'+statRing(real.length+'/'+real.length,isM?'на дно':'готово',1)+'</div>';
     const key='sched-party-'+SEL;if(!localStorage.getItem(key)){try{localStorage.setItem(key,'1');}catch(e){}setTimeout(()=>{const r=$('hero').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,140);},700);}}
@@ -1240,20 +1360,25 @@ function renderList(st){
   ls.forEach((l,i)=>{
     if(i>0){const p=ls[i-1];if(p.time&&l.time){const g=l.time.start-p.time.end;if(g>0)out+='<li class="br'+(g>=15?' big':'')+'" style="--i:'+n+'" aria-hidden="true"><span></span><span class="bt">'+(isMega?'<b>🫧 клёв '+g+' мин 🎣</b>':(g>=15?'🥪 перемена '+g+' мин':'перемена '+g+' мин'))+'</span></li>';}}
     const tm='<div class="tm">'+(l.time?'<b>'+fmt(l.time.start)+'</b><span>'+fmt(l.time.end)+'</span>':'<b>'+esc(l.num)+'</b>')+'</div>';
-    const len=l.time?(l.time.end-l.time.start)+' мин':'';
+    const mins=l.time?(l.time.end-l.time.start):0;
+    const len=mins?(mins>=60?dur(mins):(mins+' мин')):'';
     if(!l.info){out+='<li class="ls win" style="--i:'+(n++)+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+(isMega?'🐟':(S.emoji?'☕':'—'))+'</span><span class="bd"><span class="sj">'+(isMega?'Налим отдыхает (Окно)':'Окно')+'</span><span class="mt">'+esc(l.num)+' урок · свободно</span></span><span></span></button></li>';return;}
-    const inf=l.info;let cls='ls';
+    const inf=l.info;let cls='ls'+(inf.exam?' exam':'');
     if(live&&l.time){if(i===cur)cls+=' now';else if(nm>=l.time.end)cls+=' done';else if(i===nxt&&cur<0)cls+=' next';}
     const c=col(inf.ci);
     const sty='--i:'+(n++)+';--c:'+c+';--c2:'+rgba(c,CUR_THEME.dark?.16:.12)+';--c3:'+rgba(c,CUR_THEME.dark?.38:.3);
     const room=inf.rooms.length?'<span class="rm"><small>'+(isMega?'омут':'каб.')+'</small><b class="'+(inf.rooms.length>1?'two':'')+'">'+inf.rooms.map(esc).join('<br>')+'</b></span>':'<span></span>';
     let pg='';if(cls.includes('now')){const p=Math.min(1,Math.max(0,(nm-l.time.start)/(l.time.end-l.time.start)));pg='<span class="pg"><i id="pgNow" style="width:'+(p*100).toFixed(1)+'%"></i></span>';}
-    const badge=cls.includes('now')?'<span class="badge">сейчас</span>':cls.includes('next')?'<span class="badge">далее</span>':'';
+    const badge=cls.includes('now')?'<span class="badge">сейчас</span>':cls.includes('next')?'<span class="badge">далее</span>':(inf.exam?'<span class="badge exam-b">экзамен</span>':'');
     const hw=getHw(SEL,CLS,l.num);
     const nhw=getNextHwForLesson(SEL,CLS,l);
     const hwBadge=hw?(hw.done?'<span class="hw-tag done">✓ ДЗ</span>':(hw.remindAt?'<span class="hw-tag rem">📝 ⏰ '+esc(fmtRemindShort(hw.remindAt))+'</span>':'<span class="hw-tag">📝 ДЗ</span>')):(nhw.length?'<span class="hw-tag rem">📝 ДЗ</span>':'');
     const icon=S.emoji?icHtml(inf.icon):esc(inf.title.charAt(0));
-    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+esc(l.num)+' урок'+(len?' · '+len:'')+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
+    const isRange=String(l.num||'').indexOf('–')>=0||String(l.num||'').indexOf('-')>=0;
+    const metaTxt=inf.exam
+      ?((l.time?('с '+fmt(l.time.start)+' до '+fmt(l.time.end)):'Экзамен')+(len?' · '+len:'')+(l.num?(' · '+esc(l.num)+(isRange?' уроки':' урок')):''))
+      :(esc(l.num)+(isRange?' уроки':' урок')+(len?' · '+len:''));
+    out+='<li class="'+cls+'" style="'+sty+'">'+tm+'<button class="card glass" data-i="'+i+'"><span class="ic">'+icon+'</span><span class="bd"><span class="sj">'+esc(inf.title)+(inf.note?'<span class="note">'+esc(inf.note)+'</span>':'')+badge+hwBadge+'</span><span class="mt">'+metaTxt+'</span>'+(inf.groups?'<span class="gr">'+inf.groups.map(g=>'<span>'+esc(g)+'</span>').join('')+'</span>':'')+'</span>'+room+pg+'</button></li>';
   });
   ol.innerHTML=out;
 }
@@ -2209,8 +2334,8 @@ function openLessonDetail(idx){
   const existing=HW[hk]||null;
   const matchedNhw=getNextHwForLesson(SEL,CLS,l);
   const subjName=inf?inf.title:'Окно';
-  $('dtHead').textContent=l.num+' урок';
-  $('dtBody').innerHTML='<div class="dt-hero" style="--c:'+c+';--c2:'+rgba(c,.18)+';--c3:'+rgba(c,.4)+'"><div class="dt-emoji">'+(inf?icHtml(inf.icon):'☕')+'</div><div class="dt-t">'+esc(subjName)+'</div><div class="dt-s">'+(l.time?fmt(l.time.start)+' – '+fmt(l.time.end)+' · '+(l.time.end-l.time.start)+' мин':'')+'</div></div>'+
+  $('dtHead').textContent=(inf&&inf.exam)?'🎓 Экзамен':(l.num+' урок');
+  $('dtBody').innerHTML='<div class="dt-hero" style="--c:'+c+';--c2:'+rgba(c,.18)+';--c3:'+rgba(c,.4)+'"><div class="dt-emoji">'+(inf?icHtml(inf.icon):'☕')+'</div><div class="dt-t">'+esc(subjName)+'</div><div class="dt-s">'+(l.time?('с '+fmt(l.time.start)+' до '+fmt(l.time.end)+' · '+dur(l.time.end-l.time.start)):'')+'</div></div>'+
     '<div class="dt-grid"><div class="dt-box"><small>Кабинет</small><b>'+(inf&&inf.rooms.length?esc(inf.rooms.join(' / ')):'—')+'</b></div><div class="dt-box"><small>День</small><b>'+WD_SHORT[st.d.getDay()]+', '+st.d.getDate()+' '+MONTHS[st.d.getMonth()]+'</b></div></div>'+
     (status?'<div class="dt-box wide">'+status+'</div>':'')+
     (inf&&inf.groups?'<div class="dt-box wide"><small>Группы</small>'+inf.groups.map(g=>'<div>'+esc(g)+'</div>').join('')+'</div>':'')+
@@ -2352,7 +2477,7 @@ function buildLocalSchedNews(){
   if(!day||!day.classes)return out;
   const rng=fishRng(fishHash('tv-live-'+dk+'-'+(++TICKER_SEQ)+'-'+Date.now()%9973));
   const pick=a=>a[Math.floor(rng()*a.length)];
-  const stats=[],doubles=[],lates=[],rooms=[];
+  const stats=[],doubles=[],lates=[],rooms=[],exams=[];
   let total=0;
   for(const cls in day.classes){
     const ls=(day.classes[cls]||[]).filter(l=>l&&l.info);
@@ -2360,14 +2485,20 @@ function buildLocalSchedNews(){
     total+=ls.length;
     stats.push({n:ls.length,cls,ls});
     const first=ls.find(l=>l.time);
-    if(first&&Number(first.num)>=2)lates.push({num:+first.num,cls,t:fmt(first.time.start)});
+    const fn=parseInt(first&&first.num,10);
+    if(first&&fn>=2)lates.push({num:fn,cls,t:fmt(first.time.start)});
     const cnt={};
     for(const l of ls){
       const nm=l.info.title.split('/')[0].trim();
+      if(l.info.exam)exams.push({cls,nm,rm:(l.info.rooms&&l.info.rooms[0])||'',tm:l.time?(fmt(l.time.start)+'–'+fmt(l.time.end)):''});
       cnt[nm]=(cnt[nm]||0)+1;
       if(l.info.rooms&&l.info.rooms.length)rooms.push({cls,nm,rm:l.info.rooms[0]});
     }
     for(const nm in cnt){if(cnt[nm]>=2)doubles.push({c:cnt[nm],cls,nm});}
+  }
+  if(exams.length){
+    const ex=pick(exams);
+    out.push('🎓 ПРУД ТВ: У '+ex.cls+' СЕГОДНЯ '+ex.nm.toUpperCase()+(ex.tm?' ('+ex.tm+')':'')+(ex.rm?' В ОМУТЕ '+ex.rm:'')+' — НАЛИМ ДЕРЖИТ ПЛАВНИКИ!');
   }
   const dObj=dk?fromIso(dk):null;
   const wd=dObj?WEEKDAYS[dObj.getDay()].toUpperCase():'СЕГОДНЯ';
@@ -2425,33 +2556,159 @@ function genAbsurdNews(count){
   }
   return out;
 }
+const LS_LIVE_AI_NEWS='sched-ai-tv-v1';
+let LIVE_AI_NEWS={date:'',cls:'',hr:0,model:'',items:[]};
+let LIVE_AI_BUSY=false,LIVE_AI_ERR_AT=0;
+try{
+  const p=JSON.parse(localStorage.getItem(LS_LIVE_AI_NEWS)||'null');
+  if(p&&Array.isArray(p.items))LIVE_AI_NEWS={date:String(p.date||''),cls:String(p.cls||''),hr:+p.hr||0,model:String(p.model||''),items:p.items};
+}catch(e){}
+function setTvBadge(mode){
+  const b=$('megaTvBadge');if(!b)return;
+  if(mode==='load')b.innerHTML='<i></i>AI ПРУД…';
+  else if(mode==='ai')b.innerHTML='<i></i>ПРУД ТВ · AI';
+  else b.innerHTML='<i></i>ПРУД ТВ';
+}
+function buildAiScheduleFacts(dk){
+  const day=getDay(dk);
+  if(!day||!day.classes)return '';
+  const dObj=dk?fromIso(dk):null;
+  const wd=dObj?WEEKDAYS[dObj.getDay()]:'';
+  const lines=['День: '+wd+' ('+dk+')'];
+  const exams=[],stats=[],lates=[],doubles=[];
+  for(const cls in day.classes){
+    const ls=(day.classes[cls]||[]).filter(l=>l&&l.info);
+    if(!ls.length)continue;
+    stats.push({n:ls.length,cls,ls});
+    for(const l of ls){
+      if(l.info.exam){
+        const tm=l.time?(fmt(l.time.start)+'–'+fmt(l.time.end)):'';
+        const rm=l.info.rooms&&l.info.rooms.length?('каб. '+l.info.rooms.join('/')):'';
+        exams.push(cls+': '+l.info.title+(tm?' ('+tm+(rm?', '+rm:'')+')':(rm?' ('+rm+')':'')));
+      }
+    }
+    const first=ls.find(l=>l.time);
+    const fn=parseInt(first&&first.num,10);
+    if(first&&fn>=2)lates.push(cls+' приходит только в '+fmt(first.time.start));
+    const cnt={};
+    for(const l of ls){const nm=l.info.title.split('/')[0].trim();cnt[nm]=(cnt[nm]||0)+1;}
+    for(const nm in cnt){if(cnt[nm]>=2)doubles.push(cls+': '+cnt[nm]+'x '+nm);}
+  }
+  if(exams.length)lines.push('ЭКЗАМЕНЫ СЕГОДНЯ: '+exams.slice(0,8).join('; '));
+  const mine=stats.find(s=>s.cls===CLS);
+  if(mine){
+    const mDesc=mine.ls.map(l=>l.info.title+(l.time?' ('+fmt(l.time.start)+'–'+fmt(l.time.end)+')':'')+(l.info.rooms&&l.info.rooms.length?' каб.'+l.info.rooms[0]:'')).join(', ');
+    lines.push('Класс зрителя '+CLS+' ('+mine.n+'): '+mDesc);
+  }
+  if(stats.length){
+    stats.sort((a,b)=>a.n-b.n||a.cls.localeCompare(b.cls,'ru'));
+    const mn=stats[0],mx=stats[stats.length-1];
+    lines.push('Меньше всего уроков: '+mn.cls+' ('+mn.n+'). Больше всего: '+mx.cls+' ('+mx.n+').');
+  }
+  if(lates.length)lines.push('Спят дольше всех: '+lates.slice(0,4).join(', '));
+  if(doubles.length)lines.push('Сдвоенные уроки: '+doubles.slice(0,4).join(', '));
+  return lines.join('\n').slice(0,1500);
+}
+async function fetchLiveAiNews(fresh){
+  if(OFFLINE||!API_BASES.length||LIVE_AI_BUSY)return false;
+  if(navigator.onLine===false)return false;
+  const dk=(SEL&&DAYS[SEL])?SEL:latestKey();
+  if(!dk)return false;
+  const curHr=Math.floor(Date.now()/3600000);
+  if(!fresh&&LIVE_AI_NEWS.date===dk&&LIVE_AI_NEWS.cls===CLS&&LIVE_AI_NEWS.hr===curHr&&LIVE_AI_NEWS.items.length>=5){
+    setTvBadge('ai');
+    return true;
+  }
+  if(!fresh&&LIVE_AI_ERR_AT&&Date.now()-LIVE_AI_ERR_AT<45000)return false;
+  LIVE_AI_BUSY=true;
+  setTvBadge('load');
+  const dObj=fromIso(dk);
+  const payload={
+    date:dk,
+    weekday:dObj?WEEKDAYS[dObj.getDay()]:'',
+    cls:CLS,
+    facts:buildAiScheduleFacts(dk),
+    avoid:SEEN_TICKER_NEWS.slice(-10),
+    fresh:!!fresh
+  };
+  const order=PUSH_BASE?[PUSH_BASE].concat(API_BASES.filter(b=>b!==PUSH_BASE)):API_BASES.slice();
+  let got=null;
+  for(let i=0;i<order.length;i++){
+    const c=new AbortController();const t=setTimeout(()=>c.abort(),16000);
+    try{
+      const r=await fetch(order[i]+'/api/ai/pond-news',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:c.signal});
+      const j=await r.json();
+      if(r.ok&&j&&j.ok&&Array.isArray(j.news)&&j.news.length){
+        PUSH_BASE=order[i];
+        got=j;
+        break;
+      }
+    }catch(e){}finally{clearTimeout(t);}
+  }
+  LIVE_AI_BUSY=false;
+  if(got&&got.news&&got.news.length){
+    LIVE_AI_ERR_AT=0;
+    const cleanItems=got.news.map(s=>String(s||'').replace(/[\s,;]+$/,'').trim()).filter(Boolean).slice(0,12);
+    if(cleanItems.length){
+      LIVE_AI_NEWS={date:dk,cls:CLS,hr:curHr,model:String(got.model||'ai'),items:cleanItems};
+      try{localStorage.setItem(LS_LIVE_AI_NEWS,JSON.stringify(LIVE_AI_NEWS));}catch(e){}
+      setTvBadge('ai');
+      if(CUR_THEME.id==='mega')refreshMegaTicker(true,true);
+      if(fresh)toast(got.throttled?'🐟 Обновлено из свежего выпуска нейросети!':'🤖 ПРУД ТВ: нейросеть написала новый выпуск!');
+      return true;
+    }
+  }
+  LIVE_AI_ERR_AT=Date.now();
+  setTvBadge(LIVE_AI_NEWS.items.length?'ai':'');
+  if(fresh)toast('🐟 Нейросеть занята — листаем свежий архив пруда');
+  return false;
+}
 function refreshMegaTicker(force,restart){
   const tr=$('megaTickerTrack');if(!tr)return;
   if(MEGA_TICKER_INIT&&!force)return;
   MEGA_TICKER_INIT=true;
   TICKER_LAST_AT=Date.now();
   const dk=(SEL&&DAYS[SEL])?SEL:latestKey();
-  const seen=new Set(),realPool=[],absurdPool=[];
+  const curHr=Math.floor(Date.now()/3600000);
+  const seen=new Set(),aiPool=[],realPool=[],absurdPool=[];
   const addTo=(arr,s)=>{if(s&&!seen.has(s)){seen.add(s);arr.push(s);}};
-  // Only include AI_POND_NEWS if it matches the currently viewed schedule date (never leak yesterday's news!)
-  if(AI_POND_NEWS&&Array.isArray(AI_POND_NEWS.items)&&(!AI_POND_NEWS.date||!dk||AI_POND_NEWS.date===dk)){
-    for(const s of AI_POND_NEWS.items)addTo(realPool,s);
+  // 1. Live Workers AI LLM headlines (highest priority — truly fresh AI comedy about today's schedule!)
+  const hasFreshLive=LIVE_AI_NEWS&&Array.isArray(LIVE_AI_NEWS.items)&&LIVE_AI_NEWS.items.length>=3&&(!dk||LIVE_AI_NEWS.date===dk);
+  if(hasFreshLive){
+    for(const s of LIVE_AI_NEWS.items)addTo(aiPool,s);
+    setTvBadge('ai');
+  }else{
+    setTvBadge(LIVE_AI_BUSY?'load':'');
   }
-  for(const s of buildLocalSchedNews())addTo(realPool,s);
-  for(const s of genAbsurdNews(6))addTo(absurdPool,s);
-  for(const s of MEGA_NEWS)addTo(absurdPool,s);
+  // 2. Compiled AI headlines from ai-schedule.json for the same date
+  if(AI_POND_NEWS&&Array.isArray(AI_POND_NEWS.items)&&(!AI_POND_NEWS.date||!dk||AI_POND_NEWS.date===dk)){
+    for(const s of AI_POND_NEWS.items)addTo(aiPool,s);
+  }
+  // Automatically request live Workers AI headlines whenever Mega theme is visible and hourly cache is stale
+  if(CUR_THEME.id==='mega'&&dk&&(!hasFreshLive||LIVE_AI_NEWS.cls!==CLS||LIVE_AI_NEWS.hr!==curHr)){
+    fetchLiveAiNews(false);
+  }
   const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
   const freshFirst=a=>{
     const f=[],old=[];
     for(const x of a){if(SEEN_TICKER_NEWS.indexOf(x)===-1)f.push(x);else old.push(x);}
     return shuf(f).concat(shuf(old));
   };
-  const rPick=freshFirst(realPool).slice(0,4);
-  const aPick=freshFirst(absurdPool).slice(0,3);
-  const picked=shuf(rPick.concat(aPick));
+  let picked=[];
+  if(aiPool.length>=4){
+    picked=freshFirst(aiPool).slice(0,6);
+  }else{
+    for(const s of buildLocalSchedNews())addTo(realPool,s);
+    for(const s of genAbsurdNews(4))addTo(absurdPool,s);
+    for(const s of MEGA_NEWS)addTo(absurdPool,s);
+    const aPick=freshFirst(aiPool).slice(0,3);
+    const rPick=freshFirst(realPool).slice(0,Math.max(1,4-aPick.length));
+    const fPick=freshFirst(absurdPool).slice(0,2);
+    picked=shuf(aPick.concat(rPick).concat(fPick));
+  }
   for(const x of picked){SEEN_TICKER_NEWS.push(x);if(SEEN_TICKER_NEWS.length>60)SEEN_TICKER_NEWS.shift();}
   const line=picked.join('  •  ')+'  •  ';
-  const durSec=Math.max(22,Math.min(44,Math.round(line.length*0.092)));
+  const durSec=Math.max(24,Math.min(48,Math.round(line.length*0.092)));
   tr.style.animationDuration=durSec+'s';
   tr.innerHTML='<span>'+esc(line)+'</span><span>'+esc(line)+'</span>';
   if(restart){
@@ -2462,7 +2719,16 @@ function refreshMegaTicker(force,restart){
   }
 }
 if($('megaTickerTrack'))$('megaTickerTrack').addEventListener('animationiteration',()=>{if(CUR_THEME.id==='mega')refreshMegaTicker(true,false);});
-if($('megaTicker'))$('megaTicker').onclick=()=>{buzz();refreshMegaTicker(true,true);toast('🐟 Свежий выпуск ПРУД ТВ!');};
+if($('megaTicker'))$('megaTicker').onclick=()=>{
+  buzz();
+  refreshMegaTicker(true,true);
+  if(!OFFLINE&&navigator.onLine!==false&&API_BASES.length){
+    toast('🤖 Нейросеть пишет свежий выпуск ПРУД ТВ…');
+    fetchLiveAiNews(true);
+  }else{
+    toast('🐟 Свежий выпуск ПРУД ТВ!');
+  }
+};
 setInterval(()=>{
   if(CUR_THEME.id==='mega'&&!OPEN&&!document.hidden&&Date.now()-TICKER_LAST_AT>45000){
     refreshMegaTicker(true,false);
@@ -2898,7 +3164,7 @@ async function load(manual){
   finally{
     LIVE=ok?'live':(mirror==='partial'?'partial':(mirror?'mirror':false));LOADING=false;rb.classList.remove('spin');
     if(CHANGED){HERO_SIG=LIST_SIG='';MEGA_TICKER_INIT=false;}
-    try{autoSel();render();if(CHANGED&&CUR_THEME.id==='mega')refreshMegaTicker(true,true);notifyScheduleDiff(prevSnap);checkHwReminders();}catch(e){}
+    try{autoSel();render();if(CHANGED&&CUR_THEME.id==='mega'){refreshMegaTicker(true,true);fetchLiveAiNews(true);}notifyScheduleDiff(prevSnap);checkHwReminders();}catch(e){}
     pushNative();
   }
   if(manual)toast(ok?'✅ Расписание из таблицы':mirror==='partial'?'⚠️ Данные могут быть неполными':mirror?'✅ Обновлено с сервера':'📡 Нет связи — показываю сохранённое');

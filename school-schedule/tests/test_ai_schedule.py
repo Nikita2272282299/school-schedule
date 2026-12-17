@@ -77,6 +77,42 @@ class AiScheduleTests(unittest.TestCase):
             saved = json.loads(out.read_text(encoding="utf-8"))
             self.assertEqual(saved["source"], "ai:openai/gpt-4o-mini")
 
+    def test_multi_row_exam_merged_cleanly(self):
+        exam_rows = [
+            ["17 декабря", "Четверг"],
+            ["", "", "8В", "8Г", "9А"],
+            ["1", "8.00-8.40", "", "", "русский 410"],
+            ["2", "8.50-9.30", "9.00 - экзамен", "9.00 - экзамен", "алгебра 407"],
+            ["3", "9.45-10.25", "по русск. языку", "по русск. языку", "физика 310"],
+            ["4", "10.40-11.20", "каб. 409", "каб. 409", ""],
+            ["5", "11.35-12.15", "химия (профиль) 205", "", ""],
+        ]
+        days_8g, found = app.parse_sheet(exam_rows, "8Г", date(2026, 12, 17))
+        self.assertTrue(found)
+        ls_8g = [l for l in days_8g["2026-12-17"]["lessons"] if l["raw"]]
+        self.assertEqual(len(ls_8g), 1)
+        self.assertEqual(ls_8g[0]["n"], "2–4")
+        self.assertEqual(ls_8g[0]["time"], "9:00-11:20")
+        self.assertEqual(ls_8g[0]["subject"], "Экзамен по русскому языку")
+        self.assertEqual(ls_8g[0]["room"], "409")
+
+        days_8v, _ = app.parse_sheet(exam_rows, "8В", date(2026, 12, 17))
+        ls_8v = [l for l in days_8v["2026-12-17"]["lessons"] if l["raw"]]
+        self.assertEqual(len(ls_8v), 2)
+        self.assertEqual(ls_8v[0]["subject"], "Экзамен по русскому языку")
+        self.assertEqual(ls_8v[0]["time"], "9:00-11:20")
+        self.assertEqual(ls_8v[0]["room"], "409")
+        self.assertEqual(ls_8v[1]["subject"], "химия (профиль)")
+        self.assertEqual(ls_8v[1]["room"], "205")
+
+        rules = ai_schedule.build_rules_schedule(exam_rows, date(2026, 12, 17))
+        ai_8g = rules["2026-12-17"]["classes"]["8Г"]["lessons"]
+        self.assertEqual(len(ai_8g), 1)
+        self.assertEqual(ai_8g[0]["n"], "2–4")
+        self.assertEqual(ai_8g[0]["time"], "9:00-11:20")
+        self.assertIn("Экзамен по русскому языку", ai_8g[0]["raw"])
+        self.assertIn("409", ai_8g[0]["raw"])
+
 
 if __name__ == "__main__":
     unittest.main()

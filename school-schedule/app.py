@@ -188,9 +188,188 @@ NOTE_CELL_RE = (
 )
 
 
+EXAM_START_RE = re.compile(
+    r"(?:экзамен|огэ|егэ|впр|собеседован|олимпиад|диагностик|зач[её]т|"
+    r"пробн\w*\s+(?:экзамен|огэ|егэ)|итогов\w*\s+(?:собеседован|сочинен|аттестац)|защит\w*\s+проект)",
+    re.I,
+)
+ROOM_ONLY_RE = re.compile(
+    r"^(?:в\s+)?(?:каб(?:инет[еа]?)?\.?|ауд(?:итори[яи])?\.?)\s*"
+    r"(\d{2,4}[а-яa-z]?(?:\s*[/,]\s*\d{2,4}[а-яa-z]?)*)\.?$",
+    re.I,
+)
+EXAM_CONT_RE = re.compile(
+    r"^(?:по|на|в|с|до|к|для|и|или|каб\.?|ауд\.?|кабинет|аудитор|актов|спортзал|библиотек|\d{1,2}[:.]\d{2})\b",
+    re.I,
+)
+EXAM_BARE_RE = re.compile(
+    r"^(?:(?:\d{1,2}[:.]\d{2}\s*[-–—]?\s*)|(?:с\s+\d{1,2}[:.]\d{2}\s*))?"
+    r"(?:экзамен|огэ|егэ|впр|пробн\w*\s+экзамен|зач[её]т|олимпиада|собеседование)\.?$",
+    re.I,
+)
+EXAM_EXPAND = (
+    (re.compile(r"\bпо\s+русск(?:\.|ому)?\s*(?:язык[уе]?|яз\.?)?\b", re.I), "по русскому языку"),
+    (re.compile(r"\bпо\s+матем(?:ат)?\.?(?!\w)", re.I), "по математике"),
+    (re.compile(r"\bпо\s+англ(?:\.|ийскому)?(?:\s*яз\.?)?(?!\w)", re.I), "по английскому языку"),
+    (re.compile(r"\bпо\s+общ(?:еств)?\.?(?!\w)", re.I), "по обществознанию"),
+    (re.compile(r"\bпо\s+инф(?:орм)?\.?(?!\w)", re.I), "по информатике"),
+    (re.compile(r"\bпо\s+истор\.?(?!\w)", re.I), "по истории"),
+    (re.compile(r"\bпо\s+геогр(?:аф)?\.?(?!\w)", re.I), "по географии"),
+    (re.compile(r"\bпо\s+биол(?:ог)?\.?(?!\w)", re.I), "по биологии"),
+    (re.compile(r"\bпо\s+литер(?:ат)?\.?(?!\w)", re.I), "по литературе"),
+    (re.compile(r"\bпо\s+физ\.?(?!\w)", re.I), "по физике"),
+    (re.compile(r"\bпо\s+хим\.?(?!\w)", re.I), "по химии"),
+    (re.compile(r"\bпо\s+алгебр?\.?(?!\w)", re.I), "по алгебре"),
+    (re.compile(r"\bпо\s+геом(?:етр)?\.?(?!\w)", re.I), "по геометрии"),
+)
+
+
+def _fmt_hm(total_mins):
+    return f"{total_mins // 60}:{total_mins % 60:02d}"
+
+
+def _parse_time_bounds(time_str):
+    m = TIME_RE.search(time_str or "")
+    if not m:
+        return None, None
+    return int(m.group(1)) * 60 + int(m.group(2)), int(m.group(3)) * 60 + int(m.group(4))
+
+
+def parse_exam_text(text):
+    """Разбирает строку экзамена/события в (subject, room, explicit_start, explicit_end)."""
+    s = re.sub(r"\s+", " ", (text or "")).strip()
+    if not s or not EXAM_START_RE.search(s):
+        return None
+    exp_start = None
+    exp_end = None
+    txt = s
+    rng = re.search(r"(?:с\s+)?(\d{1,2})[:.](\d{2})\s*(?:[-–—]|до)\s*(\d{1,2})[:.](\d{2})", txt, re.I)
+    if rng:
+        exp_start = int(rng.group(1)) * 60 + int(rng.group(2))
+        exp_end = int(rng.group(3)) * 60 + int(rng.group(4))
+        txt = txt.replace(rng.group(0), " ", 1)
+    else:
+        st_m = re.search(r"(?:^|\s)(?:с\s+|в\s+)?(\d{1,2})[:.](\d{2})\s*[-–—:]?\s*", txt, re.I)
+        if st_m:
+            hh, mm = int(st_m.group(1)), int(st_m.group(2))
+            if 7 <= hh <= 21 and mm < 60:
+                exp_start = hh * 60 + mm
+                txt = txt.replace(st_m.group(0), " ", 1)
+        en_m = re.search(r"\bдо\s+(\d{1,2})[:.](\d{2})\b", txt, re.I)
+        if en_m:
+            hh, mm = int(en_m.group(1)), int(en_m.group(2))
+            if 7 <= hh <= 22 and mm < 60:
+                exp_end = hh * 60 + mm
+                txt = txt.replace(en_m.group(0), " ", 1)
+    rooms = []
+
+    def _collect(m):
+        for p in re.split(r"\s*[,/]\s*", m.group(1)):
+            v = p.strip()
+            if v and v not in rooms:
+                rooms.append(v)
+        return " "
+
+    txt = re.sub(
+        r"(?:в\s+)?(?:каб(?:инет[еа]?)?\.?|ауд(?:итори[яи])?\.?)\s*"
+        r"(\d{2,4}[а-яa-z]?(?:\s*[/,]\s*\d{2,4}[а-яa-z]?)*)\.?\b",
+        _collect,
+        txt,
+        flags=re.I,
+    )
+    txt = re.sub(
+        r"\bв\s+(\d{2,4}[а-яa-z]?)\s*(?:каб(?:инет[еа]?)?\.?|ауд\.?)\b",
+        _collect,
+        txt,
+        flags=re.I,
+    )
+    if not rooms:
+        tm = re.match(r"^(.*?)\s+(\d{3,4}[а-яa-z]?(?:\s*[/,]\s*\d{3,4}[а-яa-z]?)*)$", txt)
+        if tm and len(tm.group(1).strip()) >= 4:
+            for p in re.split(r"\s*[,/]\s*", tm.group(2)):
+                v = p.strip()
+                if v and v not in rooms:
+                    rooms.append(v)
+            txt = tm.group(1)
+    for pat, repl in EXAM_EXPAND:
+        txt = pat.sub(repl, txt)
+    txt = re.sub(r"\s+", " ", txt).strip(" -–—:,;")
+    if not txt:
+        txt = "Экзамен"
+    txt = txt[0].upper() + txt[1:]
+    return txt, "/".join(rooms), exp_start, exp_end
+
+
+def merge_exam_lessons(lessons):
+    """Склеивает многострочные экзамены/события («9.00 - экзамен» + «по русск. языку» + «каб. 409»)."""
+    if not lessons:
+        return lessons
+    out = []
+    i = 0
+    while i < len(lessons):
+        cur = lessons[i]
+        raw = (cur.get("raw") or "").strip()
+        if not raw or not EXAM_START_RE.search(raw):
+            out.append(cur)
+            i += 1
+            continue
+        parts = [raw]
+        last = cur
+        j = i + 1
+        has_subj = not bool(EXAM_BARE_RE.match(raw))
+        while j < len(lessons):
+            nxt = lessons[j]
+            nr = (nxt.get("raw") or "").strip()
+            if not nr or EXAM_START_RE.search(nr):
+                break
+            is_room = bool(ROOM_ONLY_RE.match(nr))
+            is_cont = bool(EXAM_CONT_RE.match(nr))
+            _, nxt_room = split_lesson(nr)
+            is_bare_subj = (not has_subj) and (not nxt_room) and len(nr) <= 36
+            if not (is_room or is_cont or is_bare_subj):
+                break
+            parts.append(nr)
+            if not is_room:
+                has_subj = True
+            last = nxt
+            j += 1
+        merged_raw = " ".join(parts)
+        parsed = parse_exam_text(merged_raw)
+        if parsed:
+            subj, room, exp_start, exp_end = parsed
+            c_start, c_end = _parse_time_bounds(cur.get("time", ""))
+            _, l_end = _parse_time_bounds(last.get("time", ""))
+            st = exp_start if exp_start is not None else c_start
+            en = exp_end if exp_end is not None else (l_end if l_end is not None else c_end)
+            if st is not None and en is not None and en <= st:
+                en = l_end if (l_end is not None and l_end > st) else (st + 40)
+            time_str = f"{_fmt_hm(st)}-{_fmt_hm(en)}" if (st is not None and en is not None) else cur.get("time", "")
+            n1 = str(cur.get("n", "")).strip()
+            n2 = str(last.get("n", "")).strip()
+            if n1 and n2 and n1 != n2 and "–" not in n1 and "-" not in n1:
+                num_val = f"{n1}–{n2}"
+            else:
+                num_val = cur.get("n")
+            clean_raw = f"{subj} каб. {room}" if room else subj
+            entry = dict(cur)
+            entry["n"] = num_val
+            entry["time"] = time_str
+            entry["raw"] = clean_raw
+            if "subject" in cur or "room" in cur:
+                entry["subject"] = subj
+                entry["room"] = room
+            out.append(entry)
+        else:
+            out.append(cur)
+        i = j
+    return out
+
+
 def is_note_cell(text):
     s = re.sub(r"\s+", " ", (text or "")).strip()
-    return bool(s and any(p.search(s) for p in NOTE_CELL_RE))
+    if not s or EXAM_START_RE.search(s):
+        return False
+    return any(p.search(s) for p in NOTE_CELL_RE)
 
 
 def parse_sheet(rows, class_code, today):
@@ -214,18 +393,20 @@ def parse_sheet(rows, class_code, today):
         iso = day["date"].isoformat()
         old = days.get(iso)
         if old is not None:
-            by = {l["n"]: l for l in old["lessons"]}
+            by = {str(l["n"]): l for l in old["lessons"]}
             for l in lessons:
-                prev = by.get(l["n"])
+                k = str(l["n"])
+                prev = by.get(k)
                 if prev and prev["raw"] and l["raw"] and prev["raw"] != l["raw"]:
                     l = dict(l, raw=prev["raw"] + " / " + l["raw"])
                     l["subject"], l["room"] = split_lesson(l["raw"])
                 if l["raw"] or not prev:
-                    by[l["n"]] = l
-            lessons = [by[n] for n in sorted(by)]
+                    by[k] = l
+            lessons = sorted(by.values(), key=lambda x: (int(re.match(r"\d+", str(x["n"])).group(0)) if re.match(r"\d+", str(x["n"])) else 99, str(x["n"])))
             for nt in old.get("notes", []):
                 if nt not in notes:
                     notes.append(nt)
+        lessons = merge_exam_lessons(lessons)
         if old is None or lessons or notes or not old["lessons"]:
             entry = {
                 "date": iso,
