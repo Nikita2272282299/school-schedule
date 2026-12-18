@@ -6,31 +6,9 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1797561783,
+  "updated": 1797584040,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
-    {
-      "date": "2026-12-17",
-      "weekday": "Четверг",
-      "lessons": [
-        {
-          "n": 1,
-          "time": "8:00-8:40",
-          "subject": "",
-          "room": "",
-          "raw": ""
-        },
-        {
-          "n": "2–4",
-          "time": "9:00-11:20",
-          "subject": "Экзамен по русскому языку",
-          "room": "409",
-          "raw": "Экзамен по русскому языку каб. 409"
-        }
-      ],
-      "first": 0,
-      "changed": 0
-    },
     {
       "date": "2026-12-18",
       "weekday": "Пятница",
@@ -89,5 +67,5 @@ self.SCHEDULE_SNAPSHOT = {
       "changed": 0
     }
   ],
-  "saved_at": 1797561783
+  "saved_at": 1797584040
 };
