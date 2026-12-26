@@ -6,66 +6,66 @@ self.SCHEDULE_SNAPSHOT = {
   "class": "8Г",
   "ok": true,
   "error": "",
-  "updated": 1798292655,
+  "updated": 1798309736,
   "sheet_url": "https://docs.google.com/spreadsheets/d/1OtsY3sw2MqQXUg9FA0GXNbYboSwTw33og-rAn9CofOE/edit",
   "days": [
     {
-      "date": "2026-12-25",
-      "weekday": "Пятница",
+      "date": "2026-12-28",
+      "weekday": "Понедельник",
       "lessons": [
         {
           "n": 1,
           "time": "8:00-8:40",
-          "subject": "инф/труд",
-          "room": "423",
-          "raw": "инф/труд 423"
+          "subject": "химия",
+          "room": "205",
+          "raw": "химия 205"
         },
         {
           "n": 2,
           "time": "8:50-9:30",
-          "subject": "биолог",
-          "room": "323",
-          "raw": "биолог 323"
+          "subject": "истор",
+          "room": "303",
+          "raw": "истор 303"
         },
         {
           "n": 3,
           "time": "9:45-10:25",
-          "subject": "русск",
-          "room": "410",
-          "raw": "русск 410"
+          "subject": "географ",
+          "room": "326",
+          "raw": "географ326"
         },
         {
           "n": 4,
           "time": "10:40-11:20",
-          "subject": "инф/труд",
-          "room": "423",
-          "raw": "инф/труд 423"
+          "subject": "англ 319/ ---",
+          "room": "",
+          "raw": "англ 319/ ---"
         },
         {
           "n": 5,
           "time": "11:35-12:15",
+          "subject": "англ113/ ---",
+          "room": "",
+          "raw": "англ113/ ---"
+        },
+        {
+          "n": 6,
+          "time": "12:25-13:05",
           "subject": "русск",
           "room": "409",
           "raw": "русск 409"
         },
         {
-          "n": 6,
-          "time": "12:25-13:05",
-          "subject": "физика",
-          "room": "303",
-          "raw": "физика 303"
-        },
-        {
           "n": 7,
           "time": "13:15-13:55",
-          "subject": "химия (профиль)",
-          "room": "205",
-          "raw": "химия (профиль) 205"
+          "subject": "РоВ",
+          "room": "323",
+          "raw": "РоВ   323"
         }
       ],
       "first": 0,
       "changed": 0
     }
   ],
-  "saved_at": 1798292655
+  "saved_at": 1798309736
 };
