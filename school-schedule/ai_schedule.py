@@ -186,29 +186,48 @@ def _build_facts_for_pond_ai(days):
     latest_iso = sorted(days.keys())[-1]
     day = days[latest_iso]
     classes = day.get("classes") or {}
-    lines = [f"День: {day.get('weekday') or latest_iso} ({latest_iso})"]
-    exams, stats, lates = [], [], []
+    lines = [f"День: {day.get('weekday') or latest_iso} ({latest_iso}), классов в таблице: {len(classes)}"]
+    exams, stats, lates, doubles, events = [], [], [], [], []
     for cls, entry in classes.items():
         ls = [l for l in (entry.get("lessons") or []) if (l.get("raw") or "").strip()]
         if not ls:
             continue
         stats.append((len(ls), cls, ls))
+        seen_subj = {}
         for l in ls:
             raw = str(l.get("raw") or "").strip()
             if app.EXAM_START_RE.search(raw):
                 tm = str(l.get("time") or "").strip()
                 exams.append(f"{cls}: {raw}" + (f" ({tm})" if tm else ""))
+            if re.search(r"спектакл|концерт|линейк|соревнован|экскурс|праздник|ёлка|елка", raw, re.I):
+                events.append(f"{cls}: {raw}")
+            w = re.sub(r"\d+.*$", "", raw).strip().split("/")[0].strip()
+            if len(w) >= 3:
+                k = w.lower()[:5]
+                seen_subj[k] = (seen_subj.get(k, (0, w))[0] + 1, w)
+        for cnt, w in seen_subj.values():
+            if cnt >= 2:
+                doubles.append(f"{cls}: {cnt}× {w}")
         fn = re.match(r"\d+", str(ls[0].get("n") or ""))
         ft = str(ls[0].get("time") or "").split("-")[0].strip()
         if fn and int(fn.group(0)) >= 2 and ft:
             lates.append(f"{cls} приходит к {ft}")
     if exams:
         lines.append("ЭКЗАМЕНЫ СЕГОДНЯ: " + "; ".join(exams[:8]))
+    if events:
+        lines.append("СОБЫТИЯ СЕГОДНЯ: " + "; ".join(events[:6]))
     if stats:
         stats.sort(key=lambda x: (x[0], x[1]))
         lines.append(f"Меньше всего уроков: {stats[0][1]} ({stats[0][0]}). Больше всего: {stats[-1][1]} ({stats[-1][0]}).")
+        # Передаём срез по разным параллелям, чтобы новости охватывали всю школу, а не один класс.
+        step = max(1, len(stats) // 6)
+        sample = [f"{c} ({n} ур., старт: {ls[0].get('raw', '')})" for n, c, ls in stats[::step][:6]]
+        lines.append("Примеры разных классов: " + "; ".join(sample))
     if lates:
-        lines.append("Спят дольше всех: " + ", ".join(lates[:4]))
+        lines.append("Спят дольше всех: " + ", ".join(lates[:5]))
+    if doubles:
+        lines.append("Сдвоенные уроки: " + ", ".join(doubles[:5]))
+    lines.append("Важно: пиши про РАЗНЫЕ классы школы из списка выше, не зацикливайся на одном классе.")
     return "\n".join(lines)[:1500]
 
 
@@ -221,7 +240,7 @@ def call_workers_ai_pond_news(days, today):
     payload = {
         "date": latest_iso,
         "weekday": day.get("weekday") or "",
-        "cls": "8Г",
+        "cls": "вся школа",
         "facts": _build_facts_for_pond_ai(days),
         "fresh": True,
     }

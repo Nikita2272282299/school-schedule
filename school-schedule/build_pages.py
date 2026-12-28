@@ -1,8 +1,12 @@
 """Create a public artifact from an explicit allowlist, never from the repo root."""
+import json
 from pathlib import Path
+import re
 import shutil
 
 import version_stamp
+
+BOOT_ALL_RE = re.compile(r"/\*BOOT:ALL\*/.*?/\*BOOT:ALL:END\*/", re.S)
 
 PUBLIC = ('index.html', 'config.js', 'offline-data.js', 'sheet-data.json', 'ai-schedule.json', 'sw.js', 'manifest.json',
           'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
@@ -49,6 +53,20 @@ if __name__ == '__main__':
         dst = OUT / name
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(BASE / name, dst)
+    # Вшиваем свежий ai-schedule.json (все классы) прямо в index.html для мгновенного показа без ожидания сети.
+    ai_path = BASE / 'ai-schedule.json'
+    html_out = OUT / 'index.html'
+    if ai_path.is_file() and html_out.is_file():
+        try:
+            ai_obj = json.loads(ai_path.read_text(encoding='utf-8'))
+            if isinstance(ai_obj, dict) and ai_obj.get('days'):
+                ai_inline = '/*BOOT:ALL*/self.SCHEDULE_AI_BOOT = ' + json.dumps(ai_obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';/*BOOT:ALL:END*/'
+                src = html_out.read_text(encoding='utf-8')
+                out_src, n = BOOT_ALL_RE.subn(lambda _: ai_inline, src, count=1)
+                if n:
+                    html_out.write_text(out_src, encoding='utf-8')
+        except Exception as e:
+            print('не удалось вшить ai-schedule.json:', e)
     (OUT / '.nojekyll').touch()
     number = version_stamp.build_number()
     if number:

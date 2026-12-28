@@ -34,3 +34,11 @@ assert.equal(cell('Т Р Е Н И Н Г').icon,'🎯');
 assert.equal(cell('англ319').title,'Английский');
 assert.equal(cell('англ319').icon,'🇬🇧');
 assert.equal(JSON.stringify(cell('англ319').rooms),'["319"]');
+assert.equal(cell('НОВОГОДНИЙ СПЕКТАКЛЬ (актовый зал)').title,'Новогодний спектакль');
+assert.equal(cell('НОВОГОДНИЙ СПЕКТАКЛЬ (актовый зал)').icon,'🎭');
+assert.equal(JSON.stringify(cell('НОВОГОДНИЙ СПЕКТАКЛЬ (актовый зал)').rooms),'["Акт. зал"]');
+assert(html.includes('/*BOOT:ALL*/')&&html.includes('/*BOOT:ALL:END*/'),'Missing BOOT:ALL marker');
+// Ensure checkFishHour never overwrites user's S.megaFish slider value.
+const fishHourFn=html.match(/function checkFishHour\(silent\)\{[\s\S]*?\n\}/);
+assert(fishHourFn,'checkFishHour not found');
+assert(!fishHourFn[0].includes('S.megaFish='),'checkFishHour must not overwrite S.megaFish');

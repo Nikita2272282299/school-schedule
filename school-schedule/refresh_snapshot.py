@@ -19,8 +19,9 @@ import re
 import time
 import urllib.request
 
-# Встроенная копия в index.html (между маркерами) обновляется вместе с файлом.
+# Встроенные копии в index.html (между маркерами) обновляются вместе с файлом.
 BOOT_RE = re.compile(r"/\*BOOT:SNAPSHOT\*/.*?/\*BOOT:SNAPSHOT:END\*/", re.S)
+BOOT_ALL_RE = re.compile(r"/\*BOOT:ALL\*/.*?/\*BOOT:ALL:END\*/", re.S)
 
 BASE = pathlib.Path(__file__).resolve().parent
 DEFAULT_API = ""
@@ -147,7 +148,16 @@ def main():
               "   скриптом refresh_snapshot.py. Файл нужен, чтобы сайт показывал расписание\n"
               "   даже при первом запуске без интернета, в том числе с file://. */\n")
     text = header + "self.SCHEDULE_SNAPSHOT = " + json.dumps(snap, ensure_ascii=False, indent=2) + ";\n"
-    inline = "/*BOOT:SNAPSHOT*/self.SCHEDULE_SNAPSHOT = " + json.dumps(snap, ensure_ascii=False) + ";/*BOOT:SNAPSHOT:END*/"
+    inline = "/*BOOT:SNAPSHOT*/self.SCHEDULE_SNAPSHOT = " + json.dumps(snap, ensure_ascii=False).replace("</", "<\\/") + ";/*BOOT:SNAPSHOT:END*/"
+    ai_inline = None
+    ai_path = BASE / "ai-schedule.json"
+    if ai_path.is_file():
+        try:
+            ai_obj = json.loads(ai_path.read_text(encoding="utf-8"))
+            if isinstance(ai_obj, dict) and ai_obj.get("days"):
+                ai_inline = "/*BOOT:ALL*/self.SCHEDULE_AI_BOOT = " + json.dumps(ai_obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";/*BOOT:ALL:END*/"
+        except Exception as e:
+            print("пропущен встроенный ai-schedule.json:", e)
     for rel in TARGETS:
         folder = BASE / rel
         if rel != "." and not folder.exists():
@@ -158,7 +168,10 @@ def main():
         if html.is_file():
             src = html.read_text(encoding="utf-8")
             out, n = BOOT_RE.subn(lambda _: inline, src, count=1)
-            if n:
+            n2 = 0
+            if ai_inline:
+                out, n2 = BOOT_ALL_RE.subn(lambda _: ai_inline, out, count=1)
+            if n or n2:
                 html.write_text(out, encoding="utf-8")
                 print("обновлён встроенный снимок", html.relative_to(BASE))
     print("Источник:", source, "| дней:", len(snap["days"]))
