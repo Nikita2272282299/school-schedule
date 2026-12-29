@@ -37,7 +37,18 @@ assert.equal(JSON.stringify(cell('англ319').rooms),'["319"]');
 assert.equal(cell('НОВОГОДНИЙ СПЕКТАКЛЬ (актовый зал)').title,'Новогодний спектакль');
 assert.equal(cell('НОВОГОДНИЙ СПЕКТАКЛЬ (актовый зал)').icon,'🎭');
 assert.equal(JSON.stringify(cell('НОВОГОДНИЙ СПЕКТАКЛЬ (актовый зал)').rooms),'["Акт. зал"]');
+assert.equal(cell('информ(все)').title,'Информатика');
+assert.equal(cell('информ(все)').icon,'💻');
+assert.equal(cell('информ(все)').note,'все');
+assert.equal(cell('матем (в/д)').title,'Математика');
+assert.equal(cell('матем (в/д)').note,'в/д');
+assert.equal(cell('кл. час').title,'Классный час');
+assert.equal(cell('(в/д) 144').title,'Внеурочка');
+assert.equal(JSON.stringify(cell('(в/д) 144').rooms),'["144"]');
 assert(html.includes('/*BOOT:ALL*/')&&html.includes('/*BOOT:ALL:END*/'),'Missing BOOT:ALL marker');
+// Ensure syncMegaVideo is called during init so Nalim background video loads immediately on reload.
+const initTail=html.slice(html.indexOf('APP_BOOTED=true;'));
+assert(initTail.includes('syncMegaVideo();'),'syncMegaVideo() must run during init');
 // Ensure checkFishHour never overwrites user's S.megaFish slider value.
 const fishHourFn=html.match(/function checkFishHour\(silent\)\{[\s\S]*?\n\}/);
 assert(fishHourFn,'checkFishHour not found');
